@@ -669,17 +669,6 @@
       window.print();
     });
 
-    // Botón de video de Etapa 6
-    const videoBtn = document.getElementById("btn-enlace-video");
-    videoBtn?.addEventListener("click", () => {
-      const url = videoBtn.dataset.videoUrl?.trim();
-      if (url) {
-        window.open(url, "_blank", "noopener,noreferrer");
-      } else {
-        showToast("Cuando suban el video a YouTube o Drive, agrega el enlace en data-video-url.");
-      }
-    });
-
     if (viewers.length === 0) return;
 
     const updateParentLinks = (viewer, url) => {

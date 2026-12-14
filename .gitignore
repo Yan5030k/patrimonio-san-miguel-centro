@@ -10,3 +10,6 @@ entregables/etapa-6-cierre/Guion del video.pdf
 entregables/etapa-6-cierre/_video/
 entregables/etapa-6-cierre/*.ogg
 entregables/etapa-6-cierre/*.mp4
+
+# Único video publicado en la web (Etapa 6), versión optimizada
+!entregables/etapa-6-cierre/video-cierre-etapa-6.mp4

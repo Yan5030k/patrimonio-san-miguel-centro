@@ -356,23 +356,31 @@
             <header class="stage-doc-header">
               <div class="stage-doc-info">
                 <div class="stage-meta-row">
-                  <span class="stage-pill">Etapa 6</span>
+                  <span class="stage-pill stage-pill--done">Etapa 6 · Disponible</span>
                   <span class="points-pill">1.0 puntos</span>
                 </div>
-                <h2>Video de cierre (3–5 min) y autoevaluación del equipo</h2>
+                <h2>Video de cierre y autoevaluación del equipo</h2>
                 <p>Video grupal con pantalla compartida y participación con voz de los 6 integrantes, acompañado de la autoevaluación del equipo (tabla de tareas, porcentaje de participación y reflexión de ~5 líneas).</p>
+                <p class="deliverable-path">Archivo vinculado: <code>entregables/etapa-6-cierre/video-cierre-etapa-6.mp4</code></p>
+              </div>
+              <div class="stage-doc-actions">
+                <a class="btn btn-outline btn-sm" href="entregables/etapa-6-cierre/video-cierre-etapa-6.mp4" target="_blank" rel="noopener noreferrer">Abrir ↗</a>
+                <a class="btn btn-primary btn-sm" href="entregables/etapa-6-cierre/video-cierre-etapa-6.mp4" download="Video de cierre - Patrimonio San Miguel Centro.mp4">Descargar video</a>
               </div>
             </header>
 
-            <div class="link-slot-card">
-              <div class="link-slot-card__info">
-                <span class="link-slot-card__label">Enlace del video de cierre (YouTube no listado / Google Drive)</span>
-                <p class="link-slot-card__url"><code>Pendiente — pegar enlace del video en data-video-url</code></p>
+            <!-- Reproductor directo del video de cierre (alojado en el propio repositorio) -->
+            <figure class="closing-video">
+              <div class="closing-video__frame">
+                <video controls playsinline preload="metadata" poster="entregables/etapa-6-cierre/video-cierre-portada.jpg" title="Video de cierre — Patrimonio Natural y Cultural de San Miguel Centro">
+                  <source src="entregables/etapa-6-cierre/video-cierre-etapa-6.mp4" type="video/mp4">
+                  Tu navegador no puede reproducir este video. <a href="entregables/etapa-6-cierre/video-cierre-etapa-6.mp4">Descárgalo aquí</a>.
+                </video>
               </div>
-              <button type="button" class="btn btn-primary btn-sm" id="btn-enlace-video" data-video-url="">
-                Abrir video de cierre ↗
-              </button>
-            </div>
+              <figcaption class="closing-video__caption">
+                Recorrido narrado por el sitio: inicio y navegación, ficha natural, ficha cultural, hallazgos de campo, propuesta de conservación y fuentes · Sociología, Parcial 3 (diciembre de 2026).
+              </figcaption>
+            </figure>
 
             <!-- Tabla modelo de autoevaluación lista para imprimir en PDF -->
             <div id="tabla-autoevaluacion" class="self-eval-panel self-eval-panel--embedded">
