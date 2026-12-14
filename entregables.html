@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="es-SV">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Entregables por etapa del proyecto de Sociología (10 puntos): visualización directa en página de PDF y Word, descarga y autoevaluación del equipo.">
+  <title>Entregables por Etapa | Patrimonio de San Miguel Centro</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Merriweather:ital,wght@0,400;0,700;0,900;1,400&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body data-ambient="inicio">
+  <a class="skip-link" href="#contenido-principal">Saltar al contenido principal</a>
+
+  <div class="scroll-progress-track" aria-hidden="true">
+    <div class="scroll-progress-bar" id="barra-progreso"></div>
+  </div>
+
+  <header class="site-header" id="encabezado-sitio">
+    <div class="header-inner container">
+      <a class="site-logo" href="index.html" aria-label="Inicio — Patrimonio de San Miguel Centro">
+        <span class="logo-emblem" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+        </span>
+        <span class="logo-text">
+          <span class="logo-title">San Miguel Centro</span>
+          <span class="logo-subtitle">Entregables por Etapa</span>
+        </span>
+      </a>
+
+      <nav class="site-nav" aria-label="Navegación principal">
+        <button class="menu-button" type="button" popovertarget="site-menu" popovertargetaction="toggle" aria-controls="site-menu">
+          <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+          <span>Menú</span>
+        </button>
+
+        <ul id="site-menu" class="site-menu" popover="auto">
+          <li><a class="nav-link" href="index.html">Inicio</a></li>
+          <li class="nav-dropdown">
+            <button class="dropdown-trigger nav-link" type="button" aria-expanded="false" aria-controls="patrimonio-menu" popovertarget="patrimonio-menu">
+              <span>Patrimonio</span>
+              <svg class="dropdown-chevron" aria-hidden="true" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+            </button>
+            <ul id="patrimonio-menu" class="dropdown-list">
+              <li><a class="dropdown-link" href="patrimonio-natural.html"><span class="dropdown-stage dropdown-stage--natural">Natural</span> Turicentro El Capulín (Cuevas)</a></li>
+              <li><a class="dropdown-link" href="patrimonio-cultural.html"><span class="dropdown-stage dropdown-stage--cultural">Cultural</span> Museo Regional de Oriente</a></li>
+            </ul>
+          </li>
+          <li><a class="nav-link" href="hallazgos.html">Hallazgos</a></li>
+          <li><a class="nav-link" href="conservacion.html">Conservación</a></li>
+          <li><a class="nav-link" href="fuentes.html">Fuentes</a></li>
+          <li class="nav-dropdown">
+            <button class="dropdown-trigger nav-link" type="button" aria-expanded="false" aria-controls="entregables-menu" popovertarget="entregables-menu" aria-current="page">
+              <span>Entregables</span>
+              <svg class="dropdown-chevron" aria-hidden="true" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+            </button>
+            <ul id="entregables-menu" class="dropdown-list">
+              <li><a class="dropdown-link dropdown-link--all" href="entregables.html" aria-current="page">Panel de Entregables (10 pts)</a></li>
+              <li><a class="dropdown-link" href="#etapa-1"><span class="dropdown-stage">Etapa 1</span> Inventario del patrimonio</a></li>
+              <li><a class="dropdown-link" href="#etapa-2"><span class="dropdown-stage">Etapa 2</span> Ficha técnica y diagrama</a></li>
+              <li><a class="dropdown-link" href="#etapa-3"><span class="dropdown-stage">Etapa 3</span> Bitácora y trabajo de campo</a></li>
+              <li><a class="dropdown-link" href="#etapa-4"><span class="dropdown-stage">Etapa 4</span> Sitio web y fuentes APA</a></li>
+              <li><a class="dropdown-link" href="#etapa-5"><span class="dropdown-stage">Etapa 5</span> Análisis individuales (6)</a></li>
+              <li><a class="dropdown-link" href="#etapa-6"><span class="dropdown-stage">Etapa 6</span> Video y autoevaluación</a></li>
+            </ul>
+          </li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenido-principal">
+    <section class="subpage-banner subpage-banner--institutional" aria-labelledby="titulo-entregables">
+      <div class="container subpage-banner__inner">
+        <nav class="breadcrumb" aria-label="Ruta de navegación">
+          <a href="index.html">Inicio</a>
+          <span aria-hidden="true">/</span>
+          <span>Entregables</span>
+        </nav>
+        <div class="header-badge-row">
+          <span class="field-badge field-badge--glass">
+            <svg aria-hidden="true" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+            Visualización directa en página (PDF y Word) + Descarga · 10.0 pts
+          </span>
+        </div>
+        <h1 id="titulo-entregables">Entregables del Proyecto por Etapa</h1>
+        <p class="subpage-lead">
+          Recorrido vertical ordenado en una sola columna. Cada documento oficial (<strong>PDF</strong> o <strong>Word .docx</strong>) se visualiza directamente en pantalla al descender, acompañado de su botón de descarga para el docente.
+        </p>
+
+        <!-- Índice rápido de etapas -->
+        <nav class="stage-jump-bar" aria-label="Ir directamente a una etapa">
+          <a href="#etapa-1">Etapa 1 (1.0 pts)</a>
+          <a href="#etapa-2">Etapa 2 (1.5 pts)</a>
+          <a href="#etapa-3">Etapa 3 (1.5 pts)</a>
+          <a href="#etapa-4">Etapa 4 (3.5 pts)</a>
+          <a href="#etapa-5">Etapa 5 · 6 análisis (1.5 pts)</a>
+          <a href="#etapa-6">Etapa 6 · Cierre (1.0 pts)</a>
+        </nav>
+      </div>
+    </section>
+
+    <section class="section section--tinted" aria-label="Entregables ordenados verticalmente por etapa">
+      <div class="container">
+        <div class="deliverables-stack">
+          <!-- =============================================================
+               ETAPA 1 — INVENTARIO DEL PATRIMONIO (1.0 PTS)
+               ============================================================= -->
+          <article id="etapa-1" class="stage-doc-section reveal-item">
+            <header class="stage-doc-header">
+              <div class="stage-doc-info">
+                <div class="stage-meta-row">
+                  <span class="stage-pill stage-pill--done">Etapa 1 · Disponible</span>
+                  <span class="points-pill">1.0 puntos</span>
+                </div>
+                <h2>Inventario del patrimonio de San Miguel Centro</h2>
+                <p>Tabla con al menos 2 bienes (1 natural y 1 cultural): nombre del bien, clasificación (incluyendo categorías de la Ley de ANP / criterios Ramsar) y fuente consultada.</p>
+                <p class="deliverable-path">Archivo vinculado: <code>entregables/etapa-1-inventario/fichas-y-diagrama.pdf</code></p>
+              </div>
+              <div class="stage-doc-actions">
+                <a class="btn btn-outline btn-sm" href="entregables/etapa-1-inventario/fichas-y-diagrama.pdf" target="_blank" rel="noopener noreferrer" data-doc-open>Abrir pestaña ↗</a>
+                <a class="btn btn-primary btn-sm" href="entregables/etapa-1-inventario/fichas-y-diagrama.pdf" download="fichas-y-diagrama.pdf" data-doc-download>Descargar PDF</a>
+              </div>
+            </header>
+
+            <div class="inline-doc-viewer is-loaded" data-inline-doc data-ready="pdf" data-doc-pdf="entregables/etapa-1-inventario/fichas-y-diagrama.pdf" data-doc-label="Inventario del Patrimonio (Etapa 1)">
+              <iframe class="inline-doc-iframe" src="entregables/etapa-1-inventario/fichas-y-diagrama.pdf#view=FitH" title="Etapa 1 — Inventario del patrimonio" loading="lazy"></iframe>
+            </div>
+          </article>
+
+          <!-- =============================================================
+               ETAPA 2 — DISEÑO DE LA FICHA TÉCNICA Y DIAGRAMA (1.5 PTS)
+               ============================================================= -->
+          <article id="etapa-2" class="stage-doc-section reveal-item">
+            <header class="stage-doc-header">
+              <div class="stage-doc-info">
+                <div class="stage-meta-row">
+                  <span class="stage-pill stage-pill--done">Etapa 2 · Disponible</span>
+                  <span class="points-pill">1.5 puntos</span>
+                </div>
+                <h2>Diseño de la ficha técnica y diagrama de estructura</h2>
+                <p>Plantilla única con los 11 campos obligatorios completos (Natural y Cultural) acompañada del esquema de navegación del sitio y el diagrama de estructura de la información.</p>
+                <p class="deliverable-path">Archivo vinculado: <code>entregables/etapa-2-diseno/Etapa 2 - Plantilla de ficha tecnica y diagrama.pdf</code></p>
+              </div>
+              <div class="stage-doc-actions">
+                <a class="btn btn-outline btn-sm" href="entregables/etapa-2-diseno/Etapa%202%20-%20Plantilla%20de%20ficha%20tecnica%20y%20diagrama.pdf" target="_blank" rel="noopener noreferrer" data-doc-open>Abrir pestaña ↗</a>
+                <a class="btn btn-primary btn-sm" href="entregables/etapa-2-diseno/Etapa%202%20-%20Plantilla%20de%20ficha%20tecnica%20y%20diagrama.pdf" download="Etapa 2 - Plantilla de ficha tecnica y diagrama.pdf" data-doc-download>Descargar PDF</a>
+              </div>
+            </header>
+
+            <div class="inline-doc-viewer is-loaded" data-inline-doc data-ready="pdf" data-doc-pdf="entregables/etapa-2-diseno/Etapa%202%20-%20Plantilla%20de%20ficha%20tecnica%20y%20diagrama.pdf" data-doc-label="Plantilla de Ficha Técnica y Diagrama (Etapa 2)">
+              <iframe class="inline-doc-iframe" src="entregables/etapa-2-diseno/Etapa%202%20-%20Plantilla%20de%20ficha%20tecnica%20y%20diagrama.pdf#view=FitH" title="Etapa 2 — Plantilla de ficha técnica y diagrama" loading="lazy"></iframe>
+            </div>
+          </article>
+
+          <!-- =============================================================
+               ETAPA 3 — TRABAJO DE CAMPO Y BITÁCORA (1.5 PTS)
+               ============================================================= -->
+          <article id="etapa-3" class="stage-doc-section reveal-item">
+            <header class="stage-doc-header">
+              <div class="stage-doc-info">
+                <div class="stage-meta-row">
+                  <span class="stage-pill stage-pill--done">Etapa 3 · Disponible</span>
+                  <span class="points-pill">1.5 puntos</span>
+                </div>
+                <h2>Trabajo de campo, bitácora y entrevistas</h2>
+                <p>Bitácora de campo con fechas, lugares, observación directa, entrevistas en el Turicentro El Capulín y el Museo Regional de Oriente y constancia de consentimiento informado.</p>
+                <p class="deliverable-path">Archivo vinculado: <code>entregables/etapa-3-campo/BITÁCORA DE CAMPO.docx</code></p>
+              </div>
+              <div class="stage-doc-actions">
+                <a class="btn btn-primary btn-sm" href="entregables/etapa-3-campo/BIT%C3%81CORA%20DE%20CAMPO.docx" download="BITÁCORA DE CAMPO.docx" data-doc-download>Descargar Word (.docx)</a>
+              </div>
+            </header>
+
+            <div class="inline-doc-viewer" data-inline-doc data-ready="docx" data-local-key="etapa3-bitacora" data-doc-docx="entregables/etapa-3-campo/BIT%C3%81CORA%20DE%20CAMPO.docx" data-doc-label="Bitácora de Trabajo de Campo (Etapa 3)">
+              <div class="inline-doc-status">Renderizando vista previa exacta de BITÁCORA DE CAMPO.docx…</div>
+            </div>
+          </article>
+
+          <!-- =============================================================
+               ETAPA 4 — CONSTRUCCIÓN DEL SITIO WEB (ENLACE GITHUB PAGES · 3.5 PTS)
+               ============================================================= -->
+          <article id="etapa-4" class="stage-doc-section stage-doc-section--web reveal-item">
+            <header class="stage-doc-header">
+              <div class="stage-doc-info">
+                <div class="stage-meta-row">
+                  <span class="stage-pill stage-pill--done">Etapa 4 · Sitio web</span>
+                  <span class="points-pill">3.5 puntos</span>
+                </div>
+                <h2>Construcción y publicación del sitio web</h2>
+                <p>Sitio web multipágina completo (inicio, fichas técnicas estandarizadas, buscador, QR, galería curatorial, hallazgos, conservación y fuentes APA) publicado mediante GitHub Pages.</p>
+              </div>
+            </header>
+
+            <div class="link-slot-card">
+              <div class="link-slot-card__info">
+                <span class="link-slot-card__label">Enlace público en GitHub Pages</span>
+                <p class="link-slot-card__url" id="texto-enlace-web"><code>https://yan5030k.github.io/patrimonio-san-miguel-centro/</code></p>
+              </div>
+              <a class="btn btn-primary btn-sm" id="enlace-github-pages" href="https://yan5030k.github.io/patrimonio-san-miguel-centro/" target="_blank" rel="noopener noreferrer">
+                Abrir sitio web ↗
+              </a>
+            </div>
+          </article>
+
+          <!-- =============================================================
+               ETAPA 5 — ANÁLISIS SOCIOLÓGICO INDIVIDUAL (6 ESTUDIANTES · 1.5 PTS)
+               ============================================================= -->
+          <section id="etapa-5" class="stage-doc-section reveal-item" aria-labelledby="titulo-etapa-5">
+            <header class="stage-doc-header">
+              <div class="stage-doc-info">
+                <div class="stage-meta-row">
+                  <span class="stage-pill">Etapa 5 · Individual</span>
+                  <span class="points-pill">1.5 puntos</span>
+                </div>
+                <h2 id="titulo-etapa-5">Análisis sociológico individual (6 aportes en orden alfabético)</h2>
+                <p>Ensayo propio de 1 a 2 páginas por estudiante respondiendo las 4 preguntas críticas del parcial con al menos tres fuentes citadas. Cada documento se despliega directamente en columna vertical.</p>
+              </div>
+            </header>
+
+            <div class="individual-stack">
+              <!-- Estudiante 1 -->
+              <article class="individual-doc-block">
+                <header class="individual-doc-block__head">
+                  <div>
+                    <div class="stage-meta-row">
+                      <span class="member-badge">Integrante 01</span>
+                      <span class="stage-pill stage-pill--done">Disponible</span>
+                    </div>
+                    <h3>Dilcia Raquel Reyes Santos</h3>
+                    <p class="deliverable-path">Archivo vinculado: <code>entregables/etapa-5-analisis/Parte 5(INDIVIDUAL) DILCIA.pdf</code></p>
+                  </div>
+                  <div class="stage-doc-actions">
+                    <a class="btn btn-outline btn-xs" href="entregables/etapa-5-analisis/Parte%205(INDIVIDUAL)%20DILCIA.pdf" target="_blank" rel="noopener noreferrer" data-doc-open>Abrir ↗</a>
+                    <a class="btn btn-primary btn-xs" href="entregables/etapa-5-analisis/Parte%205(INDIVIDUAL)%20DILCIA.pdf" download="Parte 5(INDIVIDUAL) DILCIA.pdf" data-doc-download>Descargar PDF</a>
+                  </div>
+                </header>
+                <div class="inline-doc-viewer inline-doc-viewer--compact is-loaded" data-inline-doc data-ready="pdf" data-doc-pdf="entregables/etapa-5-analisis/Parte%205(INDIVIDUAL)%20DILCIA.pdf" data-doc-label="Análisis Sociológico — Dilcia Raquel Reyes Santos">
+                  <iframe class="inline-doc-iframe" src="entregables/etapa-5-analisis/Parte%205(INDIVIDUAL)%20DILCIA.pdf#view=FitH" title="Análisis Sociológico — Dilcia Raquel Reyes Santos" loading="lazy"></iframe>
+                </div>
+              </article>
+
+              <!-- Estudiante 2 -->
+              <article class="individual-doc-block">
+                <header class="individual-doc-block__head">
+                  <div>
+                    <div class="stage-meta-row">
+                      <span class="member-badge">Integrante 02</span>
+                      <span class="stage-pill stage-pill--done">Disponible</span>
+                    </div>
+                    <h3>Génesis Tatiana Moreira Acosta</h3>
+                    <p class="deliverable-path">Archivo vinculado: <code>entregables/etapa-5-analisis/Genesis Moreira - Etapa 5 - Análisis sociológico.pdf</code></p>
+                  </div>
+                  <div class="stage-doc-actions">
+                    <a class="btn btn-outline btn-xs" href="entregables/etapa-5-analisis/Genesis%20Moreira%20-%20Etapa%205%20-%20An%C3%A1lisis%20sociol%C3%B3gico.pdf" target="_blank" rel="noopener noreferrer" data-doc-open>Abrir ↗</a>
+                    <a class="btn btn-primary btn-xs" href="entregables/etapa-5-analisis/Genesis%20Moreira%20-%20Etapa%205%20-%20An%C3%A1lisis%20sociol%C3%B3gico.pdf" download="Genesis Moreira - Etapa 5 - Análisis sociológico.pdf" data-doc-download>Descargar PDF</a>
+                  </div>
+                </header>
+                <div class="inline-doc-viewer inline-doc-viewer--compact is-loaded" data-inline-doc data-ready="pdf" data-doc-pdf="entregables/etapa-5-analisis/Genesis%20Moreira%20-%20Etapa%205%20-%20An%C3%A1lisis%20sociol%C3%B3gico.pdf" data-doc-label="Análisis Sociológico — Génesis Tatiana Moreira Acosta">
+                  <iframe class="inline-doc-iframe" src="entregables/etapa-5-analisis/Genesis%20Moreira%20-%20Etapa%205%20-%20An%C3%A1lisis%20sociol%C3%B3gico.pdf#view=FitH" title="Análisis Sociológico — Génesis Tatiana Moreira Acosta" loading="lazy"></iframe>
+                </div>
+              </article>
+
+              <!-- Estudiante 3 -->
+              <article class="individual-doc-block">
+                <header class="individual-doc-block__head">
+                  <div>
+                    <div class="stage-meta-row">
+                      <span class="member-badge">Integrante 03</span>
+                      <span class="stage-pill stage-pill--done">Disponible</span>
+                    </div>
+                    <h3>Helen Guadalupe Cedillos Benavides</h3>
+                    <p class="deliverable-path">Archivo vinculado: <code>entregables/etapa-5-analisis/ANÁLISIS SOCIOLÓGICO-HELEN.pdf</code></p>
+                  </div>
+                  <div class="stage-doc-actions">
+                    <a class="btn btn-outline btn-xs" href="entregables/etapa-5-analisis/AN%C3%81LISIS%20SOCIOL%C3%93GICO-HELEN.pdf" target="_blank" rel="noopener noreferrer" data-doc-open>Abrir ↗</a>
+                    <a class="btn btn-primary btn-xs" href="entregables/etapa-5-analisis/AN%C3%81LISIS%20SOCIOL%C3%93GICO-HELEN.pdf" download="ANÁLISIS SOCIOLÓGICO-HELEN.pdf" data-doc-download>Descargar PDF</a>
+                  </div>
+                </header>
+                <div class="inline-doc-viewer inline-doc-viewer--compact is-loaded" data-inline-doc data-ready="pdf" data-doc-pdf="entregables/etapa-5-analisis/AN%C3%81LISIS%20SOCIOL%C3%93GICO-HELEN.pdf" data-doc-label="Análisis Sociológico — Helen Guadalupe Cedillos Benavides">
+                  <iframe class="inline-doc-iframe" src="entregables/etapa-5-analisis/AN%C3%81LISIS%20SOCIOL%C3%93GICO-HELEN.pdf#view=FitH" title="Análisis Sociológico — Helen Guadalupe Cedillos Benavides" loading="lazy"></iframe>
+                </div>
+              </article>
+
+              <!-- Estudiante 4 -->
+              <article class="individual-doc-block">
+                <header class="individual-doc-block__head">
+                  <div>
+                    <div class="stage-meta-row">
+                      <span class="member-badge">Integrante 04</span>
+                      <span class="stage-pill stage-pill--done">Disponible</span>
+                    </div>
+                    <h3>Jhoan Mauricio Ortega Ventura</h3>
+                    <p class="deliverable-path">Archivo vinculado: <code>entregables/etapa-5-analisis/Análisis sociológico-Jhoan.pdf</code></p>
+                  </div>
+                  <div class="stage-doc-actions">
+                    <a class="btn btn-outline btn-xs" href="entregables/etapa-5-analisis/An%C3%A1lisis%20sociol%C3%B3gico-Jhoan.pdf" target="_blank" rel="noopener noreferrer" data-doc-open>Abrir ↗</a>
+                    <a class="btn btn-primary btn-xs" href="entregables/etapa-5-analisis/An%C3%A1lisis%20sociol%C3%B3gico-Jhoan.pdf" download="Análisis sociológico-Jhoan.pdf" data-doc-download>Descargar PDF</a>
+                  </div>
+                </header>
+                <div class="inline-doc-viewer inline-doc-viewer--compact is-loaded" data-inline-doc data-ready="pdf" data-doc-pdf="entregables/etapa-5-analisis/An%C3%A1lisis%20sociol%C3%B3gico-Jhoan.pdf" data-doc-label="Análisis Sociológico — Jhoan Mauricio Ortega Ventura">
+                  <iframe class="inline-doc-iframe" src="entregables/etapa-5-analisis/An%C3%A1lisis%20sociol%C3%B3gico-Jhoan.pdf#view=FitH" title="Análisis Sociológico — Jhoan Mauricio Ortega Ventura" loading="lazy"></iframe>
+                </div>
+              </article>
+
+              <!-- Estudiante 5 -->
+              <article class="individual-doc-block">
+                <header class="individual-doc-block__head">
+                  <div>
+                    <span class="member-badge">Integrante 05</span>
+                    <h3>Josué René Hernández González</h3>
+                    <p class="deliverable-path"><code>entregables/etapa-5-analisis/analisis-josue-hernandez.pdf</code> <span>(o <code>.docx</code>)</span></p>
+                  </div>
+                  <div class="stage-doc-actions">
+                    <a class="btn btn-outline btn-xs" href="entregables/etapa-5-analisis/analisis-josue-hernandez.pdf" target="_blank" rel="noopener noreferrer" data-doc-open>Abrir ↗</a>
+                    <a class="btn btn-primary btn-xs" href="entregables/etapa-5-analisis/analisis-josue-hernandez.pdf" download data-doc-download>Descargar</a>
+                  </div>
+                </header>
+                <div class="inline-doc-viewer inline-doc-viewer--compact" data-inline-doc data-doc-pdf="entregables/etapa-5-analisis/analisis-josue-hernandez.pdf" data-doc-docx="entregables/etapa-5-analisis/analisis-josue-hernandez.docx" data-doc-label="Análisis Sociológico — Josué René Hernández González">
+                  <div class="inline-doc-status">Cargando documento…</div>
+                </div>
+              </article>
+
+              <!-- Estudiante 6 -->
+              <article class="individual-doc-block">
+                <header class="individual-doc-block__head">
+                  <div>
+                    <span class="member-badge">Integrante 06</span>
+                    <h3>Reina Lizbeth Quintanilla Díaz</h3>
+                    <p class="deliverable-path"><code>entregables/etapa-5-analisis/analisis-reina-quintanilla.pdf</code> <span>(o <code>.docx</code>)</span></p>
+                  </div>
+                  <div class="stage-doc-actions">
+                    <a class="btn btn-outline btn-xs" href="entregables/etapa-5-analisis/analisis-reina-quintanilla.pdf" target="_blank" rel="noopener noreferrer" data-doc-open>Abrir ↗</a>
+                    <a class="btn btn-primary btn-xs" href="entregables/etapa-5-analisis/analisis-reina-quintanilla.pdf" download data-doc-download>Descargar</a>
+                  </div>
+                </header>
+                <div class="inline-doc-viewer inline-doc-viewer--compact" data-inline-doc data-doc-pdf="entregables/etapa-5-analisis/analisis-reina-quintanilla.pdf" data-doc-docx="entregables/etapa-5-analisis/analisis-reina-quintanilla.docx" data-doc-label="Análisis Sociológico — Reina Lizbeth Quintanilla Díaz">
+                  <div class="inline-doc-status">Cargando documento…</div>
+                </div>
+              </article>
+            </div>
+          </section>
+
+          <!-- =============================================================
+               ETAPA 6 — VIDEO DE CIERRE Y AUTOEVALUACIÓN DEL EQUIPO (1.0 PTS)
+               ============================================================= -->
+          <article id="etapa-6" class="stage-doc-section reveal-item">
+            <header class="stage-doc-header">
+              <div class="stage-doc-info">
+                <div class="stage-meta-row">
+                  <span class="stage-pill">Etapa 6</span>
+                  <span class="points-pill">1.0 puntos</span>
+                </div>
+                <h2>Video de cierre (3–5 min) y autoevaluación del equipo</h2>
+                <p>Video grupal con pantalla compartida y participación con voz de los 6 integrantes, acompañado de la autoevaluación del equipo (tabla de tareas, porcentaje de participación y reflexión de ~5 líneas).</p>
+              </div>
+            </header>
+
+            <div class="link-slot-card">
+              <div class="link-slot-card__info">
+                <span class="link-slot-card__label">Enlace del video de cierre (YouTube no listado / Google Drive)</span>
+                <p class="link-slot-card__url"><code>Pendiente — pegar enlace del video en data-video-url</code></p>
+              </div>
+              <button type="button" class="btn btn-primary btn-sm" id="btn-enlace-video" data-video-url="">
+                Abrir video de cierre ↗
+              </button>
+            </div>
+
+            <!-- Tabla modelo de autoevaluación lista para imprimir en PDF -->
+            <div id="tabla-autoevaluacion" class="self-eval-panel self-eval-panel--embedded">
+              <div class="self-eval-header">
+                <div>
+                  <span class="section-kicker">Modelo integrado · Etapa 6</span>
+                  <h3>Tabla de Autoevaluación del Equipo (lista para guardar en PDF)</h3>
+                  <p class="self-eval-sub">
+                    Cumple los requisitos de la rúbrica (tareas, porcentaje de participación y reflexión de 5 líneas). Puedes imprimirla o guardarla como PDF para subirla a <code>entregables/etapa-6-cierre/autoevaluacion-equipo.pdf</code>.
+                  </p>
+                </div>
+                <button type="button" class="btn btn-outline btn-sm" id="btn-imprimir-autoeval">Imprimir / Guardar en PDF</button>
+              </div>
+
+              <div class="table-scroll">
+                <table class="eval-table">
+                  <thead>
+                    <tr>
+                      <th scope="col">N.º</th>
+                      <th scope="col">Integrante (orden alfabético)</th>
+                      <th scope="col">Tareas realizadas en el proyecto</th>
+                      <th scope="col">Participación</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>1</td>
+                      <td><strong>Dilcia Raquel Reyes Santos</strong></td>
+                      <td>Investigación documental, trabajo de campo, redacción de ficha y participación en video de cierre.</td>
+                      <td><span class="pct-pill">100 %</span></td>
+                    </tr>
+                    <tr>
+                      <td>2</td>
+                      <td><strong>Génesis Tatiana Moreira Acosta</strong></td>
+                      <td>Investigación documental, trabajo de campo, redacción de ficha y participación en video de cierre.</td>
+                      <td><span class="pct-pill">100 %</span></td>
+                    </tr>
+                    <tr>
+                      <td>3</td>
+                      <td><strong>Helen Guadalupe Cedillos Benavides</strong></td>
+                      <td>Investigación documental, trabajo de campo, registro fotográfico y participación en video de cierre.</td>
+                      <td><span class="pct-pill">100 %</span></td>
+                    </tr>
+                    <tr>
+                      <td>4</td>
+                      <td><strong>Jhoan Mauricio Ortega Ventura</strong></td>
+                      <td>Coordinación técnica, diseño y desarrollo del sitio web, integración de evidencias y video de cierre.</td>
+                      <td><span class="pct-pill">100 %</span></td>
+                    </tr>
+                    <tr>
+                      <td>5</td>
+                      <td><strong>Josué René Hernández González</strong></td>
+                      <td>Trabajo de campo, entrevistas en sitio, síntesis de hallazgos, propuestas y video de cierre.</td>
+                      <td><span class="pct-pill">100 %</span></td>
+                    </tr>
+                    <tr>
+                      <td>6</td>
+                      <td><strong>Reina Lizbeth Quintanilla Díaz</strong></td>
+                      <td>Compilación de fuentes APA, revisión ortográfica, organización de entregables y video de cierre.</td>
+                      <td><span class="pct-pill">100 %</span></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+
+              <div class="eval-reflection">
+                <h4>Reflexión del equipo sobre lo aprendido y oportunidades de mejora</h4>
+                <p>
+                  Durante este proyecto comprendimos que el patrimonio natural y cultural de San Miguel Centro depende tanto del cuidado cotidiano de trabajadores y comunidades como del respaldo institucional. Contrastar la investigación documental con las visitas de campo al Turicentro El Capulín y al Museo Regional de Oriente nos permitió identificar amenazas reales —como el riesgo geológico en cuevas y el impacto del calor extremo o la poca difusión local— que no siempre aparecen en las fuentes secundarias. Como equipo valoramos la organización colaborativa por etapas y la comunicación constante para integrar nuestras evidencias en un catálogo accesible. Para futuros proyectos mejoraríamos la planificación anticipada de entrevistas con autoridades municipales y el levantamiento de más testimonios comunitarios.
+                </p>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <nav class="page-pager" aria-label="Volver al recorrido">
+          <a class="pager-link" href="fuentes.html">
+            <span class="pager-label">← Anterior</span>
+            <strong>Fuentes APA, Créditos y Equipo</strong>
+          </a>
+          <a class="pager-link" href="index.html">
+            <span class="pager-label">Volver al principio →</span>
+            <strong>Inicio y Catálogo General</strong>
+          </a>
+        </nav>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p><strong>Patrimonio Natural y Cultural de San Miguel Centro, El Salvador</strong> · Centro de Entregables (10.0 pts).</p>
+      <a class="back-to-top" href="#contenido-principal">Volver arriba ↑</a>
+    </div>
+  </footer>
+
+  <div id="toast-status" class="toast-status" role="status" aria-live="polite" hidden></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/docx-preview@0.3.3/dist/docx-preview.min.js" defer></script>
+  <script src="entregables/etapa-3-campo/bitacora-preview-data.js" defer></script>
+  <script src="app.js" defer></script>
+</body>
+</html>

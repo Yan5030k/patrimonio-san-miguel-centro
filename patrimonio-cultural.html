@@ -1,0 +1,730 @@
+<!DOCTYPE html>
+<html lang="es-SV">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Ficha Técnica SMC-CUL-001: Museo Regional de Oriente, Patrimonio Cultural de San Miguel Centro, El Salvador.">
+  <title>Patrimonio Cultural — Museo Regional de Oriente | San Miguel Centro</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Merriweather:ital,wght@0,400;0,700;0,900;1,400&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body data-ambient="cultural" class="page-cultural">
+  <a class="skip-link" href="#contenido-principal">Saltar al contenido principal</a>
+
+  <div class="scroll-progress-track" aria-hidden="true">
+    <div class="scroll-progress-bar" id="barra-progreso"></div>
+  </div>
+
+  <!-- Navegación fija superior -->
+  <header class="site-header" id="encabezado-sitio">
+    <div class="header-inner container">
+      <a class="site-logo" href="index.html" aria-label="Inicio — Patrimonio de San Miguel Centro">
+        <span class="logo-emblem" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M6 20h12"/><path d="M8 20c0-3.5-2.5-5-2.5-8.5C5.5 8 7.5 6 9 5V3h6v2c1.5 1 3.5 3 3.5 6.5 0 3.5-2.5 5-2.5 8.5"/>
+          </svg>
+        </span>
+        <span class="logo-text">
+          <span class="logo-title">San Miguel Centro</span>
+          <span class="logo-subtitle">Arqueología e Historia · Museo</span>
+        </span>
+      </a>
+
+      <nav class="site-nav" aria-label="Navegación principal">
+        <button class="menu-button" type="button" popovertarget="site-menu" popovertargetaction="toggle" aria-controls="site-menu">
+          <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/>
+          </svg>
+          <span>Menú</span>
+        </button>
+
+        <ul id="site-menu" class="site-menu" popover="auto">
+          <li><a class="nav-link" href="index.html">Inicio</a></li>
+          <li class="nav-dropdown">
+            <button class="dropdown-trigger nav-link" type="button" aria-expanded="false" aria-controls="patrimonio-menu" popovertarget="patrimonio-menu" aria-current="page">
+              <span>Patrimonio</span>
+              <svg class="dropdown-chevron" aria-hidden="true" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+            </button>
+            <ul id="patrimonio-menu" class="dropdown-list">
+              <li><a class="dropdown-link" href="patrimonio-natural.html"><span class="dropdown-stage dropdown-stage--natural">Natural</span> Turicentro El Capulín (Cuevas)</a></li>
+              <li><a class="dropdown-link" href="patrimonio-cultural.html" aria-current="page"><span class="dropdown-stage dropdown-stage--cultural">Cultural</span> Museo Regional de Oriente</a></li>
+            </ul>
+          </li>
+          <li><a class="nav-link" href="hallazgos.html">Hallazgos</a></li>
+          <li><a class="nav-link" href="conservacion.html">Conservación</a></li>
+          <li><a class="nav-link" href="fuentes.html">Fuentes</a></li>
+          <li class="nav-dropdown">
+            <button class="dropdown-trigger nav-link" type="button" aria-expanded="false" aria-controls="entregables-menu" popovertarget="entregables-menu">
+              <span>Entregables</span>
+              <svg class="dropdown-chevron" aria-hidden="true" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+            </button>
+            <ul id="entregables-menu" class="dropdown-list">
+              <li><a class="dropdown-link dropdown-link--all" href="entregables.html">Panel de Entregables (10 pts)</a></li>
+              <li><a class="dropdown-link" href="entregables.html#etapa-1"><span class="dropdown-stage">Etapa 1</span> Inventario del patrimonio</a></li>
+              <li><a class="dropdown-link" href="entregables.html#etapa-2"><span class="dropdown-stage">Etapa 2</span> Ficha técnica y diagrama</a></li>
+              <li><a class="dropdown-link" href="entregables.html#etapa-3"><span class="dropdown-stage">Etapa 3</span> Bitácora y trabajo de campo</a></li>
+              <li><a class="dropdown-link" href="entregables.html#etapa-4"><span class="dropdown-stage">Etapa 4</span> Sitio web y fuentes APA</a></li>
+              <li><a class="dropdown-link" href="entregables.html#etapa-5"><span class="dropdown-stage">Etapa 5</span> Análisis individuales (6)</a></li>
+              <li><a class="dropdown-link" href="entregables.html#etapa-6"><span class="dropdown-stage">Etapa 6</span> Video y autoevaluación</a></li>
+            </ul>
+          </li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenido-principal">
+    <!-- PORTADA SENSORIAL DEL MUNDO CULTURAL (RELOJERÍA DEL TIEMPO, ARQUEOLOGÍA, CERÁMICA E HISTORIA) -->
+    <section class="page-hero page-hero--cultural" aria-labelledby="titulo-ficha-cultural">
+      <div class="sheet-hero__bg" aria-hidden="true"></div>
+      <div class="sheet-hero__scrim sheet-hero__scrim--cultural" aria-hidden="true"></div>
+
+      <!-- Mecanismo de relojería antigua e historia en movimiento -->
+      <div class="museum-horology" aria-hidden="true">
+        <svg class="horology-dial-svg" viewBox="0 0 420 420" fill="none">
+          <!-- Anillo exterior de cronómetro e índices -->
+          <circle cx="210" cy="210" r="196" stroke="currentColor" stroke-width="1" stroke-opacity="0.38"/>
+          <circle cx="210" cy="210" r="184" stroke="currentColor" stroke-width="1.4" stroke-dasharray="2 10" stroke-opacity="0.55"/>
+          <circle cx="210" cy="210" r="158" stroke="currentColor" stroke-width="0.9" stroke-opacity="0.32"/>
+
+          <!-- Marcas cardinales del dial histórico -->
+          <g class="horology-roman" fill="currentColor" fill-opacity="0.62" font-family="Playfair Display, Georgia, serif" font-size="14" font-weight="700" text-anchor="middle">
+            <text x="210" y="42">XII</text>
+            <text x="382" y="215">III</text>
+            <text x="210" y="388">VI</text>
+            <text x="38" y="215">IX</text>
+          </g>
+
+          <!-- Engranaje secundario entrelazado (gira en sentido inverso) -->
+          <g class="gear-secondary" transform="translate(292 132)">
+            <g class="gear-spin-ccw">
+              <circle cx="0" cy="0" r="46" stroke="currentColor" stroke-width="6" stroke-dasharray="7 6.1" stroke-opacity="0.48"/>
+              <circle cx="0" cy="0" r="38" stroke="currentColor" stroke-width="1.5" stroke-opacity="0.52"/>
+              <circle cx="0" cy="0" r="12" stroke="currentColor" stroke-width="1.5" stroke-opacity="0.6"/>
+              <line x1="-38" y1="0" x2="38" y2="0" stroke="currentColor" stroke-width="1.2" stroke-opacity="0.42"/>
+              <line x1="0" y1="-38" x2="0" y2="38" stroke="currentColor" stroke-width="1.2" stroke-opacity="0.42"/>
+            </g>
+          </g>
+
+          <!-- Volante de escape / rueda de balance inferior -->
+          <g transform="translate(132 284)">
+            <g class="balance-wheel">
+              <circle cx="0" cy="0" r="34" stroke="currentColor" stroke-width="3.5" stroke-dasharray="5 5.6" stroke-opacity="0.44"/>
+              <circle cx="0" cy="0" r="27" stroke="currentColor" stroke-width="1.2" stroke-opacity="0.5"/>
+              <line x1="-27" y1="0" x2="27" y2="0" stroke="currentColor" stroke-width="1.2" stroke-opacity="0.45"/>
+              <circle cx="0" cy="0" r="5" fill="currentColor" fill-opacity="0.55"/>
+            </g>
+          </g>
+
+          <!-- Engranaje maestro central (gira en sentido horario) -->
+          <g transform="translate(210 210)">
+            <g class="gear-spin-cw">
+              <circle cx="0" cy="0" r="112" stroke="currentColor" stroke-width="8" stroke-dasharray="9 8.6" stroke-opacity="0.42"/>
+              <circle cx="0" cy="0" r="98" stroke="currentColor" stroke-width="1.6" stroke-opacity="0.52"/>
+              <circle cx="0" cy="0" r="64" stroke="currentColor" stroke-width="1.1" stroke-opacity="0.38"/>
+              <line x1="-98" y1="0" x2="98" y2="0" stroke="currentColor" stroke-width="1.2" stroke-opacity="0.35"/>
+              <line x1="0" y1="-98" x2="0" y2="98" stroke="currentColor" stroke-width="1.2" stroke-opacity="0.35"/>
+              <line x1="-69" y1="-69" x2="69" y2="69" stroke="currentColor" stroke-width="1" stroke-opacity="0.28"/>
+              <line x1="-69" y1="69" x2="69" y2="-69" stroke="currentColor" stroke-width="1" stroke-opacity="0.28"/>
+            </g>
+          </g>
+
+          <!-- Manecillas centradas en el eje maestro (210, 210) -->
+          <g class="clock-hand-hour">
+            <line x1="210" y1="224" x2="210" y2="126" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-opacity="0.76"/>
+            <circle cx="210" cy="148" r="4.5" stroke="currentColor" stroke-width="1.8" fill="none" stroke-opacity="0.76"/>
+          </g>
+
+          <g class="clock-hand-minute">
+            <line x1="210" y1="230" x2="210" y2="76" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-opacity="0.82"/>
+          </g>
+
+          <g class="clock-hand-second">
+            <line x1="210" y1="238" x2="210" y2="56" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-opacity="0.92"/>
+            <circle cx="210" cy="210" r="5.5" fill="currentColor" fill-opacity="0.92"/>
+            <circle cx="210" cy="210" r="2.2" fill="#1B1714"/>
+          </g>
+        </svg>
+      </div>
+
+      <div class="container page-hero__inner">
+        <div class="sheet-hero__grid">
+          <div class="sheet-header__info">
+            <nav class="breadcrumb" aria-label="Ruta de navegación">
+              <a href="index.html">Inicio</a>
+              <span aria-hidden="true">/</span>
+              <span>Patrimonio Cultural</span>
+            </nav>
+
+            <div class="sheet-header__badges">
+              <span class="sheet-number-tag">Ficha Técnica 2</span>
+              <span class="sheet-type-tag sheet-type-tag--cultural">
+                <svg aria-hidden="true" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6 20h12"/><path d="M8 20c0-3.5-2.5-5-2.5-8.5C5.5 8 7.5 6 9 5V3h6v2c1.5 1 3.5 3 3.5 6.5 0 3.5-2.5 5-2.5 8.5"/></svg>
+                Patrimonio Cultural · Arqueología e Historia
+              </span>
+            </div>
+
+            <h1 id="titulo-ficha-cultural" class="sheet-title">Museo Regional de Oriente</h1>
+            <p class="sheet-subtitle">Museo de Oriente / Museo de San Miguel · Centro de Gobierno Departamental, Edificio B</p>
+
+            <ul class="atmosphere-chips atmosphere-chips--cultural" aria-label="Colecciones representativas del museo">
+              <li>Cerámica de Quelepa</li>
+              <li>Lítica y esculturas</li>
+              <li>Armas y documentos históricos</li>
+              <li>Etnografía y henequén</li>
+            </ul>
+
+            <dl class="sheet-meta-strip">
+              <div>
+                <dt>Código</dt>
+                <dd><code>SMC-CUL-001</code></dd>
+              </div>
+              <div>
+                <dt>Fecha de registro</dt>
+                <dd><time datetime="2026-12-10">10/12/2026</time></dd>
+              </div>
+              <div>
+                <dt>Tipo de bien</dt>
+                <dd>Patrimonio cultural material inmueble y mueble</dd>
+              </div>
+            </dl>
+
+            <nav class="sheet-subnav" aria-label="Navegación interna Ficha Cultural">
+              <a href="#cul-bloque-1">Bloque 1: Identificación</a>
+              <a href="#cul-destacado">Bloque 2: Descripción y Valor</a>
+              <a href="#cul-bloque-3">Bloque 3: Estado y Conservación</a>
+              <a href="#cul-bloque-4">Bloque 4: Galería Curatorial y Fuentes</a>
+            </nav>
+          </div>
+
+          <div class="sheet-qr-box" aria-label="Código QR de acceso directo a la Ficha Cultural">
+            <div class="qr-canvas" data-qr-target="page" data-qr-code="SMC-CUL-001"></div>
+            <span class="qr-caption">Escanear ficha <strong>SMC-CUL-001</strong></span>
+            <button type="button" class="qr-copy-btn" data-copy-anchor="page">Copiar enlace</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Horizonte cronométrico animado (contraparte histórica de las olas en el bien natural) -->
+      <div class="horology-horizon" aria-hidden="true">
+        <div class="horology-ticks"></div>
+        <div class="horology-marquee">
+          <div class="horology-marquee__track">
+            <span><strong>200 a. C. – 1000 d. C.</strong> · Sitio Arqueológico Quelepa</span>
+            <span class="horology-sep">❖</span>
+            <span><strong>1530</strong> · Fundación histórica de San Miguel</span>
+            <span class="horology-sep">❖</span>
+            <span><strong>1844</strong> · Grabado histórico del Chaparrastique</span>
+            <span class="horology-sep">❖</span>
+            <span><strong>1940 – 1980</strong> · Auge del henequén y comercio Charlaix</span>
+            <span class="horology-sep">❖</span>
+            <span><strong>1947</strong> · Programa de Festejos Patronales</span>
+            <span class="horology-sep">❖</span>
+            <span><strong>1994</strong> · Fundación del Museo Regional de Oriente</span>
+            <span class="horology-sep">❖</span>
+            <span><strong>2007</strong> · Remodelación y reapertura</span>
+            <span class="horology-sep">❖</span>
+            <span><strong>2026</strong> · Verificación patrimonial en campo</span>
+            <span class="horology-sep">❖</span>
+          </div>
+          <div class="horology-marquee__track" aria-hidden="true">
+            <span><strong>200 a. C. – 1000 d. C.</strong> · Sitio Arqueológico Quelepa</span>
+            <span class="horology-sep">❖</span>
+            <span><strong>1530</strong> · Fundación histórica de San Miguel</span>
+            <span class="horology-sep">❖</span>
+            <span><strong>1844</strong> · Grabado histórico del Chaparrastique</span>
+            <span class="horology-sep">❖</span>
+            <span><strong>1940 – 1980</strong> · Auge del henequén y comercio Charlaix</span>
+            <span class="horology-sep">❖</span>
+            <span><strong>1947</strong> · Programa de Festejos Patronales</span>
+            <span class="horology-sep">❖</span>
+            <span><strong>1994</strong> · Fundación del Museo Regional de Oriente</span>
+            <span class="horology-sep">❖</span>
+            <span><strong>2007</strong> · Remodelación y reapertura</span>
+            <span class="horology-sep">❖</span>
+            <span><strong>2026</strong> · Verificación patrimonial en campo</span>
+            <span class="horology-sep">❖</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTENIDO DE LOS 11 CAMPOS EN PLANTILLA ÚNICA -->
+    <div class="world-band world-band--cultural world-band--page">
+      <div class="container">
+        <!-- Franja museográfica e histórica -->
+        <aside class="sensory-strip sensory-strip--cultural reveal-item" aria-label="Hitos históricos y museográficos del Museo Regional de Oriente">
+          <div class="sensory-card sensory-card--cultural">
+            <span class="sensory-card__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.6 1.6"/><path d="M10 2h4"/><path d="M12 2v3"/></svg>
+            </span>
+            <div>
+              <strong>1994 · Reabierto 2007</strong>
+              <span>Antigua fábrica textil remodelada</span>
+            </div>
+          </div>
+
+          <div class="sensory-card sensory-card--cultural">
+            <span class="sensory-card__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M8 21h8"/><path d="M12 18v3"/></svg>
+            </span>
+            <div>
+              <strong>5 Salas Permanentes</strong>
+              <span>Vitrinas selladas y climatización</span>
+            </div>
+          </div>
+
+          <div class="sensory-card sensory-card--cultural">
+            <span class="sensory-card__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 20h12"/><path d="M8 20c0-3.5-2.5-5-2.5-8.5C5.5 8 7.5 6 9 5V3h6v2c1.5 1 3.5 3 3.5 6.5 0 3.5-2.5 5-2.5 8.5"/></svg>
+            </span>
+            <div>
+              <strong>Legado de Quelepa</strong>
+              <span>Cerámica polícroma, yugos y lítica</span>
+            </div>
+          </div>
+
+          <div class="sensory-card sensory-card--cultural">
+            <span class="sensory-card__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M8 13h8"/><path d="M8 17h5"/></svg>
+            </span>
+            <div>
+              <strong>Memoria de Oriente</strong>
+              <span>Armas, Charlaix, henequén y 1947</span>
+            </div>
+          </div>
+        </aside>
+        <article class="technical-sheet technical-sheet--cultural">
+          <!-- BLOQUE 1: IDENTIFICACIÓN -->
+          <section id="cul-bloque-1" class="sheet-block reveal-item" aria-labelledby="cul-b1-title">
+            <h2 id="cul-b1-title" class="block-heading">
+              <span class="block-index">Bloque 1</span>
+              Identificación
+            </h2>
+
+            <div class="fields-grid">
+              <div class="field-item field-item--cultural">
+                <div class="field-label"><span class="field-num">1</span> Nombre</div>
+                <div class="field-content">
+                  <p><strong>Nombre oficial:</strong> Museo Regional de Oriente.</p>
+                  <p><strong>Nombre popular:</strong> Museo de Oriente / Museo de San Miguel.</p>
+                </div>
+              </div>
+
+              <div class="field-item field-item--cultural">
+                <div class="field-label"><span class="field-num">2</span> Tipo</div>
+                <div class="field-content">
+                  <p>Patrimonio cultural material inmueble y espacio de resguardo de patrimonio cultural material mueble.</p>
+                </div>
+              </div>
+
+              <div class="field-item field-item--full field-item--cultural">
+                <div class="field-label"><span class="field-num">3</span> Categoría o figura de protección</div>
+                <div class="field-content">
+                  <p>Bien cultural de propiedad pública administrado por el <strong>Ministerio de Cultura</strong> (Dirección Nacional de Museos y Salas de Exposición). Las colecciones arqueológicas, etnográficas e históricas están protegidas bajo la <strong>Ley Especial de Protección al Patrimonio Cultural de El Salvador</strong>.</p>
+                  <div class="field-inline-note field-inline-note--cultural">
+                    <span class="field-badge field-badge--cultural">
+                      <svg aria-hidden="true" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="m9 11 3 3L22 4"/></svg>
+                      Verificado en trabajo de campo
+                    </span>
+                    <p>El inmueble dentro del Centro de Gobierno no cuenta con declaratoria individual de Monumento Nacional, pero resguarda bienes muebles protegidos por ley.</p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="field-item field-item--full field-item--cultural">
+                <div class="field-label"><span class="field-num">4</span> Ubicación</div>
+                <div class="field-content">
+                  <p>Municipio de San Miguel Centro, distrito de San Miguel, departamento de San Miguel. 8.ª Avenida Sur y 15.ª Calle Oriente, Centro de Gobierno Departamental, Edificio B. Coordenadas: <code>13.473846, -88.171110</code>.</p>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- BLOQUE 2: CARACTERIZACIÓN -->
+          <section id="cul-destacado" class="sheet-block sheet-block--spotlight-cultural reveal-item" aria-labelledby="cul-b2-title">
+            <h2 id="cul-b2-title" class="block-heading">
+              <span class="block-index">Bloque 2</span>
+              Caracterización
+            </h2>
+
+            <div class="fields-stack">
+              <div class="field-item field-item--cultural field-item--spotlight">
+                <div class="field-label"><span class="field-num">5</span> Descripción</div>
+                <div class="field-content">
+                  <p class="lead-editorial">
+                    El Museo Regional de Oriente fue fundado en <strong>1994</strong> en las instalaciones de una antigua fábrica de textiles y, tras sufrir daños en los terremotos de 2001, fue remodelado y reabierto al público el <strong>14 de noviembre de 2007</strong>. Cuenta con <strong>cinco salas de exhibición</strong> dedicadas a la arqueología, la etnografía y la historia de la zona oriental de El Salvador.
+                  </p>
+                  <p>
+                    Entre sus colecciones destacan piezas prehispánicas del sitio arqueológico de <strong>Quelepa</strong>, objetos comerciales de la empresa <strong>Charlaix (1940–1980)</strong>, registros sobre el cultivo del <strong>henequén</strong> y vestimentas históricas vinculadas a <strong>Nuestra Señora de la Paz</strong>. Además, ofrece visitas guiadas gratuitas, charlas educativas y exposiciones itinerantes para la comunidad.
+                  </p>
+                </div>
+              </div>
+
+              <div class="field-item field-item--cultural field-item--spotlight">
+                <div class="field-label"><span class="field-num">6</span> Valor patrimonial</div>
+                <div class="field-content">
+                  <div class="value-cards-grid value-cards-grid--2">
+                    <div class="value-subcard value-subcard--clay">
+                      <span class="subcard-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 20h12"/><path d="M8 20c0-3.5-2.5-5-2.5-8.5C5.5 8 7.5 6 9 5V3h6v2c1.5 1 3.5 3 3.5 6.5 0 3.5-2.5 5-2.5 8.5"/></svg>
+                      </span>
+                      <h3>Valor histórico y científico</h3>
+                      <p>Resguarda vestigios arqueológicos de la región oriental y documentación del desarrollo económico local (henequén y comercio).</p>
+                    </div>
+                    <div class="value-subcard value-subcard--bronze">
+                      <span class="subcard-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+                      </span>
+                      <h3>Valor identitario y educativo</h3>
+                      <p>Fortalece la memoria colectiva migueleña y funciona como espacio de aprendizaje gratuito para estudiantes y familias.</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- BLOQUE 3: CONSERVACIÓN -->
+          <section id="cul-bloque-3" class="sheet-block reveal-item" aria-labelledby="cul-b3-title">
+            <h2 id="cul-b3-title" class="block-heading">
+              <span class="block-index">Bloque 3</span>
+              Conservación
+            </h2>
+
+            <div class="fields-stack">
+              <div class="field-item field-item--cultural field-item--spotlight">
+                <div class="field-label"><span class="field-num">7</span> Estado de conservación</div>
+                <div class="field-content">
+                  <div class="status-split">
+                    <div class="status-box status-box--ok">
+                      <div class="status-box__header">
+                        <h3>Estado actual</h3>
+                        <span class="field-badge field-badge--cultural">
+                          <svg aria-hidden="true" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="m9 11 3 3L22 4"/></svg>
+                          Verificado en trabajo de campo
+                        </span>
+                      </div>
+                      <p>Las salas se encuentran limpias, ordenadas y con cédulas informativas legibles. Las piezas prehispánicas (cerámica y lítica), etnográficas e históricas (como el Programa de Festejos Patronales de 1947 y botellas antiguas migueleñas de EMBOMISA y de «chibola») permanecen resguardadas en vitrinas de vidrio cerradas, con soportes acrílicos y bases de fibra trenzada. Aunque algunas vasijas muestran fracturas propias de su antigüedad, se conservan estables y los documentos sensibles cuentan con encierro acrílico adicional.</p>
+                    </div>
+
+                    <div class="status-box status-box--risk">
+                      <div class="status-box__header">
+                        <h3>Amenazas identificadas</h3>
+                        <span class="field-badge field-badge--cultural">
+                          <svg aria-hidden="true" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="m9 11 3 3L22 4"/></svg>
+                          Verificado en trabajo de campo
+                        </span>
+                      </div>
+                      <p>Temperaturas elevadas características de la zona oriental (entre 37 °C y 42 °C en época seca), humedad estacional, desgaste natural del inmueble que exige mantenimiento continuo sin reformas estructurales mayores recientes, personal operativo reducido y baja afluencia de público local por desconocimiento del espacio.</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="field-item field-item--cultural">
+                <div class="field-label"><span class="field-num">8</span> Tipo de conservación aplicable</div>
+                <div class="field-content">
+                  <div class="conservation-types-grid">
+                    <div class="info-callout info-callout--cultural">
+                      <div class="callout-header">
+                        <h3>Conservación preventiva</h3>
+                        <span class="field-badge field-badge--cultural">
+                          <svg aria-hidden="true" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="m9 11 3 3L22 4"/></svg>
+                          Verificado en trabajo de campo
+                        </span>
+                      </div>
+                      <p>Resguardo en vitrinas cerradas de vidrio, climatización con aire acondicionado en salas, persianas para mitigar la luz solar directa, iluminación controlada, bases de fibra y acrílico para estabilizar piezas, cajas acrílicas para documentos históricos y prohibición de contacto directo o fotografía con flash.</p>
+                    </div>
+
+                    <div class="info-callout info-callout--cultural">
+                      <div class="callout-header">
+                        <h3>Conservación curativa / restauración</h3>
+                        <span class="field-badge field-badge--cultural">
+                          <svg aria-hidden="true" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="m9 11 3 3L22 4"/></svg>
+                          Verificado en trabajo de campo
+                        </span>
+                      </div>
+                      <p>No se ejecuta de forma local; ante deterioros en piezas arqueológicas o históricas, el museo gestiona la evaluación e intervención especializada a través del Departamento de Conservación de Bienes Culturales Muebles del Ministerio de Cultura.</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="field-item field-item--cultural">
+                <div class="field-label"><span class="field-num">9</span> Actores involucrados</div>
+                <div class="field-content">
+                  <div class="actors-grid actors-grid--2">
+                    <div class="actor-card actor-card--cultural">
+                      <h3>Instituciones públicas</h3>
+                      <p>Ministerio de Cultura (administración, mantenimiento y programas como <em>La Pieza del Mes</em>) y centros educativos públicos y privados (visitas escolares y universitarias).</p>
+                    </div>
+                    <div class="actor-card actor-card--cultural">
+                      <h3>Comunidad y turismo</h3>
+                      <p>Población local, familias colaboradoras que han aportado piezas históricas de San Miguel, estudiantes universitarios y visitantes nacionales y extranjeros.</p>
+                    </div>
+                  </div>
+                  <div class="field-inline-note field-inline-note--cultural">
+                    <span class="field-badge field-badge--cultural">
+                      <svg aria-hidden="true" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="m9 11 3 3L22 4"/></svg>
+                      Verificado en trabajo de campo
+                    </span>
+                    <p>La coordinación con la alcaldía es puntual y se identifica necesidad de mayor difusión turística local.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- BLOQUE 4: EVIDENCIA Y APOYOS (GALERÍA CURATORIAL POR CONTENIDO) -->
+          <section id="cul-bloque-4" class="sheet-block sheet-block--evidence-cultural reveal-item" aria-labelledby="cul-b4-title">
+            <h2 id="cul-b4-title" class="block-heading">
+              <span class="block-index">Bloque 4</span>
+              Evidencia y Apoyos
+            </h2>
+
+            <div class="fields-stack">
+              <div class="field-item field-item--cultural">
+                <div class="field-label"><span class="field-num">10</span> Galería curatorial por colección (fotografías reales de campo)</div>
+                <div class="field-content">
+                  <div class="gallery-tabs" role="group" aria-label="Filtrar fotografías del museo por temática">
+                    <button type="button" class="gallery-tab is-active" data-gallery-filter="destacadas" aria-pressed="true">Selección curatorial (8)</button>
+                    <button type="button" class="gallery-tab" data-gallery-filter="ceramica" aria-pressed="false">Cerámica prehispánica</button>
+                    <button type="button" class="gallery-tab" data-gallery-filter="arqueologia" aria-pressed="false">Quelepa y lítica</button>
+                    <button type="button" class="gallery-tab" data-gallery-filter="historia" aria-pressed="false">Armas e historia local</button>
+                    <button type="button" class="gallery-tab" data-gallery-filter="etnografia" aria-pressed="false">Etnografía y oficios</button>
+                    <button type="button" class="gallery-tab" data-gallery-filter="salas" aria-pressed="false">Salas y equipo</button>
+                  </div>
+
+                  <div class="museum-showcase-grid" id="galeria-museo">
+                    <figure class="photo-card photo-card--cultural gallery-card" data-gallery-cat="arqueologia salas" data-featured="true">
+                      <img src="img/cultural/museo-principal.jpg" data-placeholder-title="Sala de Quelepa y maqueta" data-placeholder-file="img/cultural/museo-principal.jpg" data-theme="cultural" alt="Sala de arqueología de Quelepa con maqueta ceremonial, vitrinas cerradas y aire acondicionado" width="1280" height="960" loading="lazy">
+                      <figcaption class="photo-card__caption">
+                        <span class="photo-card__tag photo-card__tag--cultural">Arqueología · Quelepa</span>
+                        <strong>Sala y maqueta ceremonial de Quelepa con climatización y persianas</strong>
+                      </figcaption>
+                    </figure>
+
+                    <figure class="photo-card photo-card--cultural gallery-card" data-gallery-cat="ceramica" data-featured="true">
+                      <img src="img/cultural/museo-1.jpg" data-placeholder-title="Cerámica prehispánica tetrápode" data-placeholder-file="img/cultural/museo-1.jpg" data-theme="cultural" alt="Colección de cerámica prehispánica de la región oriental en vitrina con cédulas informativas" width="1280" height="960" loading="lazy">
+                      <figcaption class="photo-card__caption">
+                        <span class="photo-card__tag photo-card__tag--cultural">Cerámica prehispánica</span>
+                        <strong>Cuencos, platos bicromos y vasijas tetrápodes con soportes acrílicos</strong>
+                      </figcaption>
+                    </figure>
+
+                    <figure class="photo-card photo-card--cultural gallery-card" data-gallery-cat="historia" data-featured="true">
+                      <img src="img/cultural/museo-2.jpg" data-placeholder-title="EMBOMISA y Programa de 1947" data-placeholder-file="img/cultural/museo-2.jpg" data-theme="cultural" alt="Botellas antiguas de EMBOMISA y de chibola junto al Programa de Festejos Patronales de 1947" width="1280" height="960" loading="lazy">
+                      <figcaption class="photo-card__caption">
+                        <span class="photo-card__tag photo-card__tag--cultural">Memoria migueleña</span>
+                        <strong>Botellas antiguas de EMBOMISA y de «chibola», y Programa de 1947 en acrílico</strong>
+                      </figcaption>
+                    </figure>
+
+                    <figure class="photo-card photo-card--cultural gallery-card" data-gallery-cat="salas" data-featured="true">
+                      <img src="img/cultural/museo-3.jpg" data-placeholder-title="Sala climatizada y recorrido de campo" data-placeholder-file="img/cultural/museo-3.jpg" data-theme="cultural" alt="Sala de exhibición climatizada con vitrinas cerradas y visita del equipo universitario" width="1280" height="960" loading="lazy">
+                      <figcaption class="photo-card__caption">
+                        <span class="photo-card__tag photo-card__tag--cultural">Conservación preventiva</span>
+                        <strong>Vista general de salas limpias, iluminación controlada y visita de campo</strong>
+                      </figcaption>
+                    </figure>
+
+                    <figure class="photo-card photo-card--cultural gallery-card" data-gallery-cat="historia" data-featured="true">
+                      <img src="img/cultural/museo-23.jpg" data-placeholder-title="Arma histórica y archivo documental" data-placeholder-file="img/cultural/museo-23.jpg" data-theme="cultural" alt="Rifle histórico antiguo y libro documental abierto en vitrina del Museo Regional de Oriente" width="1200" height="1600" loading="lazy">
+                      <figcaption class="photo-card__caption">
+                        <span class="photo-card__tag photo-card__tag--cultural">Historia y armas</span>
+                        <strong>Arma histórica de época y registro documental antiguo bajo vitrina</strong>
+                      </figcaption>
+                    </figure>
+
+                    <figure class="photo-card photo-card--cultural gallery-card" data-gallery-cat="arqueologia" data-featured="true">
+                      <img src="img/cultural/museo-24.jpg" data-placeholder-title="Yugo ceremonial en piedra" data-placeholder-file="img/cultural/museo-24.jpg" data-theme="cultural" alt="Yugo prehispánico de piedra tallada y esculturas líticas en exhibición" width="1200" height="1600" loading="lazy">
+                      <figcaption class="photo-card__caption">
+                        <span class="photo-card__tag photo-card__tag--cultural">Lítica ceremonial</span>
+                        <strong>Yugo ceremonial prehispánico tallado en piedra y esculturas líticas</strong>
+                      </figcaption>
+                    </figure>
+
+                    <figure class="photo-card photo-card--cultural gallery-card" data-gallery-cat="ceramica" data-featured="true">
+                      <img src="img/cultural/museo-11.jpg" data-placeholder-title="Vasija prehispánica en base de fibra" data-placeholder-file="img/cultural/museo-11.jpg" data-theme="cultural" alt="Vasija cerámica prehispánica con fractura estable sobre base de fibra trenzada" width="1200" height="1600" loading="lazy">
+                      <figcaption class="photo-card__caption">
+                        <span class="photo-card__tag photo-card__tag--cultural">Cerámica · Conservación</span>
+                        <strong>Gran vasija prehispánica estabilizada sobre base de fibra trenzada</strong>
+                      </figcaption>
+                    </figure>
+
+                    <figure class="photo-card photo-card--cultural gallery-card" data-gallery-cat="etnografia" data-featured="true">
+                      <img src="img/cultural/museo-08.jpg" data-placeholder-title="Telar artesanal y fibras" data-placeholder-file="img/cultural/museo-08.jpg" data-theme="cultural" alt="Telar tradicional de hamaca con hilos de colores en la sala de etnografía" width="1200" height="1600" loading="lazy">
+                      <figcaption class="photo-card__caption">
+                        <span class="photo-card__tag photo-card__tag--cultural">Etnografía</span>
+                        <strong>Telar artesanal de hamaca e hilos tradicionales de la zona oriental</strong>
+                      </figcaption>
+                    </figure>
+
+                    <!-- Piezas adicionales filtrables por categoría -->
+                    <figure class="photo-card photo-card--cultural gallery-card is-gallery-hidden" data-gallery-cat="ceramica">
+                      <img src="img/cultural/museo-04.jpg" data-placeholder-title="Cerámica decorada de Oriente" data-placeholder-file="img/cultural/museo-04.jpg" data-theme="cultural" alt="Vasija polícroma con diseño en espiral y cuencos prehispánicos" width="1200" height="1600" loading="lazy">
+                      <figcaption class="photo-card__caption">
+                        <span class="photo-card__tag photo-card__tag--cultural">Cerámica</span>
+                        <strong>Vasija ceremonial decorada y cuencos prehispánicos</strong>
+                      </figcaption>
+                    </figure>
+
+                    <figure class="photo-card photo-card--cultural gallery-card is-gallery-hidden" data-gallery-cat="ceramica">
+                      <img src="img/cultural/museo-12.jpg" data-placeholder-title="Vasija globular con asas" data-placeholder-file="img/cultural/museo-12.jpg" data-theme="cultural" alt="Vasija prehispánica oscura sobre soporte de fibra trenzada" width="1200" height="1600" loading="lazy">
+                      <figcaption class="photo-card__caption">
+                        <span class="photo-card__tag photo-card__tag--cultural">Cerámica</span>
+                        <strong>Vasija globular oscura con asas sobre soporte de fibra</strong>
+                      </figcaption>
+                    </figure>
+
+                    <figure class="photo-card photo-card--cultural gallery-card is-gallery-hidden" data-gallery-cat="arqueologia">
+                      <img src="img/cultural/museo-15.jpg" data-placeholder-title="Metate y manos de basalto" data-placeholder-file="img/cultural/museo-15.jpg" data-theme="cultural" alt="Metate prehispánico de piedra basáltica con manos de moler" width="1200" height="1600" loading="lazy">
+                      <figcaption class="photo-card__caption">
+                        <span class="photo-card__tag photo-card__tag--cultural">Lítica</span>
+                        <strong>Metate de piedra basáltica y manos de moler prehispánicas</strong>
+                      </figcaption>
+                    </figure>
+
+                    <figure class="photo-card photo-card--cultural gallery-card is-gallery-hidden" data-gallery-cat="arqueologia">
+                      <img src="img/cultural/museo-25.jpg" data-placeholder-title="Panel Sitio Arqueológico Quelepa" data-placeholder-file="img/cultural/museo-25.jpg" data-theme="cultural" alt="Cédula mural del sitio arqueológico de Quelepa en el Museo Regional de Oriente" width="1200" height="1600" loading="lazy">
+                      <figcaption class="photo-card__caption">
+                        <span class="photo-card__tag photo-card__tag--cultural">Quelepa</span>
+                        <strong>Cédula museográfica oficial del Sitio Arqueológico de Quelepa</strong>
+                      </figcaption>
+                    </figure>
+
+                    <figure class="photo-card photo-card--cultural gallery-card is-gallery-hidden" data-gallery-cat="historia">
+                      <img src="img/cultural/museo-18.jpg" data-placeholder-title="Planchas antiguas de hierro" data-placeholder-file="img/cultural/museo-18.jpg" data-theme="cultural" alt="Tres planchas antiguas de hierro exhibidas en vitrina histórica" width="1200" height="1600" loading="lazy">
+                      <figcaption class="photo-card__caption">
+                        <span class="photo-card__tag photo-card__tag--cultural">Vida cotidiana</span>
+                        <strong>Planchas históricas de hierro colado de la vida migueleña</strong>
+                      </figcaption>
+                    </figure>
+
+                    <figure class="photo-card photo-card--cultural gallery-card is-gallery-hidden" data-gallery-cat="historia">
+                      <img src="img/cultural/museo-37.jpg" data-placeholder-title="Grabado histórico del volcán (1844)" data-placeholder-file="img/cultural/museo-37.jpg" data-theme="cultural" alt="Ilustración histórica de San Miguel y el volcán Chaparrastique de 1844" width="1200" height="1600" loading="lazy">
+                      <figcaption class="photo-card__caption">
+                        <span class="photo-card__tag photo-card__tag--cultural">Archivo gráfico</span>
+                        <strong>Grabado histórico del volcán Chaparrastique y San Miguel (1844)</strong>
+                      </figcaption>
+                    </figure>
+
+                    <figure class="photo-card photo-card--cultural gallery-card is-gallery-hidden" data-gallery-cat="etnografia">
+                      <img src="img/cultural/museo-26.jpg" data-placeholder-title="Cestería y artesanías de palma" data-placeholder-file="img/cultural/museo-26.jpg" data-theme="cultural" alt="Sombreros, canastos y objetos tejidos en fibras tradicionales de la zona oriental" width="1200" height="1600" loading="lazy">
+                      <figcaption class="photo-card__caption">
+                        <span class="photo-card__tag photo-card__tag--cultural">Etnografía</span>
+                        <strong>Cestería, sombrero de palma y oficios en fibras tradicionales</strong>
+                      </figcaption>
+                    </figure>
+
+                    <figure class="photo-card photo-card--cultural gallery-card is-gallery-hidden" data-gallery-cat="etnografia">
+                      <img src="img/cultural/museo-05.jpg" data-placeholder-title="Gastronomía y utensilios tradicionales" data-placeholder-file="img/cultural/museo-05.jpg" data-theme="cultural" alt="Exhibición de maíz criollo, tamales y utensilios de madera en vitrina etnográfica" width="1200" height="1600" loading="lazy">
+                      <figcaption class="photo-card__caption">
+                        <span class="photo-card__tag photo-card__tag--cultural">Etnografía</span>
+                        <strong>Cultura alimentaria oriental: maíz criollo, tamales y utensilios</strong>
+                      </figcaption>
+                    </figure>
+
+                    <figure class="photo-card photo-card--cultural gallery-card is-gallery-hidden" data-gallery-cat="salas">
+                      <img src="img/cultural/museo-equipo.jpg" data-placeholder-title="Equipo en visita de campo" data-placeholder-file="img/cultural/museo-equipo.jpg" data-theme="cultural" alt="Estudiantes del equipo de Sociología durante el trabajo de campo en el Museo Regional de Oriente" width="1280" height="960" loading="lazy">
+                      <figcaption class="photo-card__caption">
+                        <span class="photo-card__tag photo-card__tag--cultural">Trabajo de campo</span>
+                        <strong>Integrantes del equipo durante la visita al Museo Regional</strong>
+                      </figcaption>
+                    </figure>
+
+                    <figure class="photo-card photo-card--cultural gallery-card is-gallery-hidden" data-gallery-cat="salas">
+                      <img src="img/cultural/museo-collage.jpg" data-placeholder-title="Mosaico general de colecciones" data-placeholder-file="img/cultural/museo-collage.jpg" data-theme="cultural" alt="Mosaico fotográfico de cerámica, lítica, telares y festividades del Museo Regional de Oriente" width="2160" height="2880" loading="lazy">
+                      <figcaption class="photo-card__caption">
+                        <span class="photo-card__tag photo-card__tag--cultural">Síntesis visual</span>
+                        <strong>Mosaico general de colecciones en las cinco salas</strong>
+                      </figcaption>
+                    </figure>
+                  </div>
+
+                  <div class="evidence-figcaption">
+                    <p><strong>Pie de foto:</strong> «Salas de exhibición y colecciones arqueológicas e históricas del Museo Regional de Oriente, San Miguel».</p>
+                    <p class="credit-line"><strong>Crédito y licencia:</strong> Fotografía propia del equipo de trabajo, 10 de diciembre de 2026. Uso académico (<span class="license-pill">CC BY-NC 4.0</span>).</p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="field-item field-item--cultural">
+                <div class="field-label"><span class="field-num">11</span> Fuentes (formato APA)</div>
+                <div class="field-content">
+                  <ul class="apa-list">
+                    <li>Argueta, R. (2026, 12 de diciembre). <cite>Entrevista personal sobre conservación y mantenimiento del Museo Regional de Oriente</cite> [Personal de apoyo operativo y mantenimiento]. San Miguel, El Salvador.</li>
+                    <li>Asamblea Legislativa de El Salvador. (1993). <cite>Ley Especial de Protección al Patrimonio Cultural de El Salvador</cite> (Decreto Legislativo del 22 de abril de 1993).</li>
+                    <li>Mejía, J. (2024, 26 de mayo). La ciudad de San Miguel cumplió 494 años de fundación. <cite>El Diario de Hoy</cite>. <a href="https://www.elsalvador.com/" target="_blank" rel="noopener noreferrer">https://www.elsalvador.com/</a></li>
+                    <li>Ministerio de Cultura de El Salvador. (s. f.). <cite>Museo Regional de Oriente (San Miguel)</cite>. Dirección Nacional de Museos y Salas de Exposición. <a href="https://www.cultura.gob.sv/marco-institucional/direccion-nacional-de-museos-y-salas-de-exposicion/museo-regional-de-oriente-san-miguel/" target="_blank" rel="noopener noreferrer">https://www.cultura.gob.sv/marco-institucional/direccion-nacional-de-museos-y-salas-de-exposicion/museo-regional-de-oriente-san-miguel/</a></li>
+                  </ul>
+                </div>
+              </div>
+
+              <div class="field-item field-item--fieldlog-cultural">
+                <div class="field-label">
+                  Registro de trabajo de campo
+                  <span class="field-badge field-badge--cultural">
+                    <svg aria-hidden="true" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="m9 11 3 3L22 4"/></svg>
+                    Verificado en trabajo de campo
+                  </span>
+                </div>
+                <div class="field-content">
+                  <ul class="fieldlog-list">
+                    <li><strong>Fechas y lugar:</strong> 10 y 12 de diciembre de 2026, Museo Regional de Oriente, San Miguel.</li>
+                    <li><strong>Fuente primaria:</strong> Observación directa en salas y entrevista escrita con René Argueta (personal de apoyo operativo y mantenimiento), ante la ausencia del guía encargado; se respetó su solicitud de no grabar audio ni tomar fotografías de su persona.</li>
+                    <li><strong>Hallazgos principales:</strong> Se constató en sala el buen orden y la aplicación de conservación preventiva (aire acondicionado, persianas, vitrinas selladas, soportes de fibra/acrílico y protección especial para documentos de 1947). En la conversación se identificó que las mayores amenazas son el calor extremo y la humedad de San Miguel, el personal reducido y la poca difusión local, y que cualquier restauración especializada se canaliza al Ministerio de Cultura en San Salvador.</li>
+                  </ul>
+                </div>
+              </div>
+
+              <div class="field-item field-item--cultural">
+                <div class="field-label">Palabras clave</div>
+                <div class="field-content">
+                  <ul class="keyword-list" aria-label="Palabras clave de la ficha cultural">
+                    <li><span class="keyword-chip keyword-chip--cultural">Patrimonio cultural</span></li>
+                    <li><span class="keyword-chip keyword-chip--cultural">Museo Regional de Oriente</span></li>
+                    <li><span class="keyword-chip keyword-chip--cultural">San Miguel Centro</span></li>
+                    <li><span class="keyword-chip keyword-chip--cultural">arqueología</span></li>
+                    <li><span class="keyword-chip keyword-chip--cultural">historia migueleña</span></li>
+                    <li><span class="keyword-chip keyword-chip--cultural">conservación preventiva</span></li>
+                    <li><span class="keyword-chip keyword-chip--cultural">Ministerio de Cultura</span></li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </section>
+        </article>
+
+        <!-- Navegación fluida -->
+        <nav class="page-pager" aria-label="Continuar recorrido">
+          <a class="pager-link pager-link--natural" href="patrimonio-natural.html">
+            <span class="pager-label">← Mundo anterior</span>
+            <strong>Patrimonio Natural · Turicentro El Capulín</strong>
+          </a>
+          <a class="pager-link" href="hallazgos.html">
+            <span class="pager-label">Siguiente sección →</span>
+            <strong>Hallazgos Clave del Trabajo de Campo</strong>
+          </a>
+        </nav>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p><strong>Patrimonio Natural y Cultural de San Miguel Centro, El Salvador</strong> · Ficha Técnica SMC-CUL-001.</p>
+      <a class="back-to-top" href="#contenido-principal">Volver arriba ↑</a>
+    </div>
+  </footer>
+
+  <div id="toast-status" class="toast-status" role="status" aria-live="polite" hidden></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js" defer></script>
+  <script src="app.js" defer></script>
+</body>
+</html>

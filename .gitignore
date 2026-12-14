@@ -1,0 +1,9 @@
+# Archivos temporales de sistema y Office
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+.DS_Store
+~$*
+
+# Omitir borrador local de guion en Etapa 6 (solo va enlace de video y autoevaluación)
+entregables/etapa-6-cierre/Guion del video.pdf

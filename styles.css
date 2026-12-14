@@ -1,0 +1,5548 @@
+/* ==========================================================================
+   PATRIMONIO NATURAL Y CULTURAL DE SAN MIGUEL CENTRO, EL SALVADOR
+   Diseño Editorial Inmersivo Multipágina · Dos Mundos Sensoriales
+   ========================================================================== */
+
+@view-transition {
+  navigation: auto;
+}
+
+:root {
+  /* Superficies base editoriales (papel algodón cálido y piedra caliza suave) */
+  --bg-page: #F6F4EF;
+  --bg-surface: #FCFBF8;
+  --bg-tinted: #EFECE4;
+
+  --text-primary: #182026;
+  --text-secondary: #37424A;
+  --text-muted: #55626B;
+
+  /* Acento institucional principal */
+  --primary: #1E3A5F;
+  --primary-dark: #142842;
+  --primary-soft: #EDF1F6;
+  --primary-border: #C7D4E3;
+
+  /* MUNDO NATURAL — Agua de manantial mineral, roca húmeda, jade de río y ceiba */
+  --water-deep: #1C4442;
+  --water-bright: #2E6460;
+  --water-glow: #8AB3AD;
+  --water-soft: #EBF2F0;
+  --water-border: #BCD1CD;
+  --natural: #2E6B3E;
+  --natural-dark: #1F4B2B;
+  --natural-soft: #ECF3ED;
+  --natural-border: #BFD4C3;
+  --cave-stone: #1A2625;
+  --earth-warm: #664B3E;
+  --earth-soft: #F3EEE8;
+  --earth-border: #D6C5B5;
+
+  /* MUNDO CULTURAL — Terracota de Quelepa, nogal, latón de relojería y lino */
+  --cultural: #8C4A32;
+  --cultural-deep: #5C2E1E;
+  --cultural-clay: #753B26;
+  --cultural-gold: #A38454;
+  --cultural-soft: #F5EFE6;
+  --cultural-parchment: #F1EAE0;
+  --cultural-border: #D4C2A8;
+  --obsidian: #1A1714;
+
+  /* Semántica de estados y verificación */
+  --field-bg: #E9F0F5;
+  --field-text: #1B425E;
+  --field-border: #B5C9DC;
+
+  --risk-bg: #FAF0EE;
+  --risk-border: #E7C2BC;
+  --risk-text: #8A261E;
+
+  --ok-bg: #EEF5F0;
+  --ok-border: #BED6C4;
+  --ok-text: #1F5932;
+
+  --border-subtle: #E2DDD3;
+  --border-strong: #CBC4B7;
+
+  /* Tipografía editorial */
+  --font-display: "Playfair Display", "Merriweather", Georgia, serif;
+  --font-serif: "Merriweather", Georgia, "Times New Roman", serif;
+  --font-sans: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+
+  /* Geometría y profundidad */
+  --radius-sm: 0.55rem;
+  --radius-md: 0.95rem;
+  --radius-lg: 1.35rem;
+  --radius-pill: 999px;
+
+  --shadow-xs: 0 1px 2px rgba(15, 23, 42, 0.05);
+  --shadow-sm: 0 4px 14px rgba(15, 23, 42, 0.07);
+  --shadow-md: 0 14px 34px rgba(15, 23, 42, 0.1);
+  --shadow-lg: 0 24px 54px rgba(15, 23, 42, 0.18);
+
+  --header-height: 4.5rem;
+  --container-max: 75rem;
+
+  /* Acento dinámico según sección visible */
+  --ambient-accent: var(--primary);
+  --ambient-accent-soft: var(--primary-soft);
+  --ambient-accent-border: var(--primary-border);
+}
+
+/* Adaptación cromática fluida del entorno al recorrer cada mundo */
+body[data-ambient="natural"] {
+  --ambient-accent: var(--water-bright);
+  --ambient-accent-soft: var(--water-soft);
+  --ambient-accent-border: var(--water-border);
+}
+
+body[data-ambient="cultural"] {
+  --ambient-accent: var(--cultural);
+  --ambient-accent-soft: var(--cultural-soft);
+  --ambient-accent-border: var(--cultural-border);
+}
+
+/* ==========================================================================
+   BASE Y TIPOGRAFÍA
+   ========================================================================== */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: calc(var(--header-height) + 1.25rem);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  line-height: 1.68;
+  color: var(--text-primary);
+  background-color: var(--bg-page);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+img,
+svg {
+  display: block;
+  max-inline-size: 100%;
+}
+
+img {
+  block-size: auto;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-display);
+  color: var(--text-primary);
+  line-height: 1.2;
+  margin-block-start: 0;
+  text-wrap: balance;
+}
+
+h4,
+h5 {
+  font-family: var(--font-serif);
+  color: var(--text-primary);
+  line-height: 1.3;
+  margin-block-start: 0;
+  text-wrap: balance;
+}
+
+p {
+  margin-block-start: 0;
+  margin-block-end: 0.9rem;
+}
+
+p:last-child {
+  margin-block-end: 0;
+}
+
+a {
+  color: var(--primary);
+  text-underline-offset: 0.2em;
+}
+
+a:hover {
+  color: var(--primary-dark);
+}
+
+code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.88em;
+  background: var(--bg-tinted);
+  color: var(--primary-dark);
+  padding: 0.14rem 0.44rem;
+  border-radius: 0.35rem;
+  border: 1px solid var(--border-subtle);
+}
+
+:focus-visible {
+  outline: 3px solid var(--ambient-accent);
+  outline-offset: 2px;
+}
+
+.sr-only {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+.skip-link {
+  position: absolute;
+  inset-block-start: -4rem;
+  inset-inline-start: 1rem;
+  z-index: 2000;
+  background: var(--primary);
+  color: #FFFFFF;
+  padding: 0.65rem 1rem;
+  border-radius: var(--radius-sm);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.skip-link:focus {
+  inset-block-start: 1rem;
+  color: #FFFFFF;
+}
+
+.container {
+  inline-size: min(100% - 2rem, var(--container-max));
+  margin-inline: auto;
+}
+
+/* ==========================================================================
+   BARRA FLUIDA DE PROGRESO DE LECTURA (SCROLL-DRIVEN CSS + FALLBACK JS)
+   ========================================================================== */
+
+.scroll-progress-track {
+  position: fixed;
+  inset-block-start: 0;
+  inset-inline: 0;
+  block-size: 3.5px;
+  z-index: 1200;
+  background: rgba(15, 23, 42, 0.08);
+  pointer-events: none;
+}
+
+.scroll-progress-bar {
+  block-size: 100%;
+  inline-size: 100%;
+  transform-origin: left center;
+  transform: scaleX(var(--scroll-progress, 0));
+  background: linear-gradient(90deg, var(--primary) 0%, var(--water-bright) 48%, var(--cultural) 100%);
+  transition: background 0.35s ease;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: scroll()) {
+    @keyframes reading-progress {
+      from {
+        transform: scaleX(0);
+      }
+      to {
+        transform: scaleX(1);
+      }
+    }
+
+    .scroll-progress-bar {
+      animation: reading-progress linear both;
+      animation-timeline: scroll(root block);
+    }
+  }
+}
+
+/* ==========================================================================
+   HEADER FIJO ADAPTATIVO (GLASSMORPHISM + CAMBIO CROMÁTICO POR MUNDO)
+   ========================================================================== */
+
+.site-header {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 1000;
+  background: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(14px) saturate(140%);
+  border-block-end: 1px solid rgba(203, 213, 225, 0.72);
+  box-shadow: 0 4px 20px rgba(15, 23, 42, 0.05);
+  transition: background-color 0.35s ease, border-color 0.35s ease;
+}
+
+body[data-ambient="natural"] .site-header {
+  background: rgba(242, 251, 250, 0.92);
+  border-block-end-color: var(--water-border);
+}
+
+body[data-ambient="cultural"] .site-header {
+  background: rgba(253, 248, 241, 0.92);
+  border-block-end-color: var(--cultural-border);
+}
+
+.site-header.is-measuring,
+.site-header.is-measuring * {
+  transition: none !important;
+}
+
+.header-inner {
+  min-block-size: var(--header-height);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.25rem;
+  padding-block: 0.65rem;
+}
+
+.header-inner > * {
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
+.site-logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.78rem;
+  text-decoration: none;
+  color: var(--text-primary);
+}
+
+.logo-emblem {
+  inline-size: 2.5rem;
+  block-size: 2.5rem;
+  border-radius: 0.75rem;
+  background: var(--ambient-accent);
+  color: #FFFFFF;
+  display: grid;
+  place-items: center;
+  box-shadow: 0 6px 16px rgba(15, 23, 42, 0.16);
+  transition: background-color 0.35s ease, transform 0.25s ease;
+}
+
+.site-logo:hover .logo-emblem {
+  transform: translateY(-1px) scale(1.03);
+}
+
+.logo-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.15;
+}
+
+.logo-title {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.06rem;
+  color: var(--ambient-accent);
+  transition: color 0.35s ease;
+}
+
+.logo-subtitle {
+  font-size: 0.73rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.menu-button {
+  anchor-name: --menu-button;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.55rem 0.95rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-strong);
+  background: var(--bg-surface);
+  color: var(--ambient-accent);
+  font-family: var(--font-sans);
+  font-size: 0.92rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.menu-button:hover {
+  background: var(--ambient-accent-soft);
+  border-color: var(--ambient-accent-border);
+}
+
+@supports not selector(:popover-open) {
+  [popover]:not(.\:popover-open) {
+    display: none;
+  }
+}
+
+.site-menu {
+  list-style: none;
+  margin: 0;
+  padding: 0.6rem;
+  position: fixed;
+  inset: auto;
+  inset-block-start: 4.85rem;
+  inset-block-start: anchor(--menu-button bottom);
+  inset-inline-end: 1rem;
+  inline-size: min(84dvw, 20rem);
+  max-inline-size: calc(100dvw - 2rem);
+  block-size: fit-content;
+  max-block-size: calc(100dvh - 6rem);
+  margin-block-start: 0.45rem;
+  overflow: auto;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-lg);
+}
+
+.site-menu:is(:popover-open, .\:popover-open) {
+  display: grid;
+  gap: 0.2rem;
+}
+
+.nav-link {
+  display: flex;
+  align-items: center;
+  padding: 0.6rem 0.95rem;
+  border-radius: var(--radius-pill);
+  text-decoration: none;
+  color: var(--text-secondary);
+  font-size: 0.91rem;
+  font-weight: 600;
+  border: 1.5px solid transparent;
+  transition: background-color 0.22s ease, color 0.22s ease, border-color 0.22s ease;
+}
+
+.nav-link:hover {
+  background: var(--ambient-accent-soft);
+  color: var(--ambient-accent);
+}
+
+.nav-link[aria-current="page"],
+.nav-link[aria-current="location"] {
+  background: var(--ambient-accent-soft);
+  color: var(--ambient-accent);
+  border-color: var(--ambient-accent-border);
+}
+
+.site-header.is-wide .menu-button {
+  display: none;
+}
+
+.site-header.is-wide .site-menu {
+  position: static;
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+  inline-size: auto;
+  max-inline-size: none;
+  block-size: auto;
+  max-block-size: none;
+  overflow: visible;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.site-header.is-wide .site-menu::backdrop {
+  display: none;
+}
+
+/* Submenú desplegable "Entregables" (Popover en escritorio, inline en móvil) */
+.nav-dropdown {
+  position: relative;
+}
+
+.dropdown-trigger {
+  gap: 0.35rem;
+  background: transparent;
+  cursor: pointer;
+  font-family: var(--font-sans);
+  inline-size: 100%;
+  justify-content: space-between;
+}
+
+.site-header.is-wide .dropdown-trigger {
+  inline-size: auto;
+}
+
+.dropdown-chevron {
+  transition: transform 0.2s ease;
+}
+
+.dropdown-trigger[aria-expanded="true"] .dropdown-chevron {
+  transform: rotate(180deg);
+}
+
+.dropdown-list {
+  list-style: none;
+  margin: 0.25rem 0 0;
+  padding: 0.35rem 0 0.35rem 0.75rem;
+  display: grid;
+  gap: 0.18rem;
+  border-inline-start: 2px solid var(--ambient-accent-border);
+}
+
+.dropdown-list[hidden] {
+  display: none;
+}
+
+.dropdown-link {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.52rem 0.78rem;
+  border-radius: var(--radius-sm);
+  text-decoration: none;
+  color: var(--text-secondary);
+  font-size: 0.86rem;
+  font-weight: 600;
+  white-space: nowrap;
+  transition: background-color 0.18s ease, color 0.18s ease;
+}
+
+.dropdown-link:hover {
+  background: var(--ambient-accent-soft);
+  color: var(--ambient-accent);
+}
+
+.dropdown-link--all {
+  font-weight: 700;
+  color: var(--primary);
+  border-block-end: 1px solid var(--border-subtle);
+  border-end-start-radius: 0;
+  border-end-end-radius: 0;
+  margin-block-end: 0.2rem;
+  padding-block-end: 0.65rem;
+}
+
+.dropdown-stage {
+  font-size: 0.72rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding: 0.14rem 0.45rem;
+  border-radius: 0.35rem;
+  background: var(--primary-soft);
+  color: var(--primary);
+}
+
+.dropdown-stage--natural {
+  background: var(--water-soft);
+  color: var(--water-deep);
+}
+
+.dropdown-stage--cultural {
+  background: var(--cultural-soft);
+  color: var(--cultural-deep);
+}
+
+.site-header.is-wide .dropdown-list[popover] {
+  position: absolute;
+  position-area: block-end span-inline-start;
+  position-try-fallbacks: flip-block, flip-inline;
+  inset: auto;
+  height: auto;
+  inline-size: max-content;
+  min-inline-size: 18.5rem;
+  margin: 0.5rem 0 0;
+  padding: 0.55rem;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  background: var(--bg-surface);
+  box-shadow: var(--shadow-lg);
+  overflow: visible;
+}
+
+@supports not (position-area: block-end) {
+  .site-header.is-wide .dropdown-list[popover] {
+    position: fixed;
+    margin: 0;
+  }
+}
+
+.site-header.is-wide .dropdown-list::before {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  inset-block-end: 100%;
+  block-size: 0.6rem;
+}
+
+.site-header.is-wide .dropdown-list:not(:is(:popover-open, .\:popover-open)) {
+  display: none;
+}
+
+.site-header.is-wide .dropdown-list:is(:popover-open, .\:popover-open) {
+  display: grid;
+}
+
+@media (forced-colors: active) {
+  .nav-link[aria-current="page"],
+  .nav-link[aria-current="location"] {
+    border: 2px solid Highlight;
+  }
+}
+
+/* ==========================================================================
+   ANIMACIONES FLUIDAS DE ENTRADA (SCROLL-DRIVEN CSS + FALLBACK OBSERVER)
+   ========================================================================== */
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports ((animation-timeline: view()) and (animation-range: entry)) {
+    @keyframes editorial-reveal {
+      from {
+        opacity: 0;
+        transform: translateY(24px) scale(0.985);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .reveal-item {
+      animation: editorial-reveal linear both;
+      animation-timeline: view(block);
+      animation-range: entry 0% entry 28%;
+    }
+  }
+
+  /* Fallback suave con IntersectionObserver para navegadores sin animation-timeline */
+  @supports not ((animation-timeline: view()) and (animation-range: entry)) {
+    .js-ready .reveal-item {
+      opacity: 0;
+      transform: translateY(22px);
+      transition:
+        opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1) calc(var(--stagger, 0) * 85ms),
+        transform 0.65s cubic-bezier(0.22, 1, 0.36, 1) calc(var(--stagger, 0) * 85ms);
+    }
+
+    .js-ready .reveal-item.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+}
+
+/* ==========================================================================
+   BOTONES Y BADGES
+   ========================================================================== */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.78rem 1.35rem;
+  border-radius: var(--radius-pill);
+  border: 1.5px solid transparent;
+  font-family: var(--font-sans);
+  font-size: 0.93rem;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    background-color 0.22s ease,
+    color 0.22s ease,
+    border-color 0.22s ease,
+    box-shadow 0.22s ease,
+    transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+}
+
+.btn:active {
+  transform: translateY(0);
+}
+
+.btn-sm {
+  padding: 0.54rem 1.05rem;
+  font-size: 0.86rem;
+}
+
+.btn-xs {
+  padding: 0.38rem 0.8rem;
+  font-size: 0.8rem;
+}
+
+.btn-primary {
+  background: var(--primary);
+  color: #FFFFFF;
+}
+
+.btn-primary:hover {
+  background: var(--primary-dark);
+  color: #FFFFFF;
+  box-shadow: 0 8px 20px rgba(30, 58, 95, 0.25);
+}
+
+.btn-hero-natural {
+  background: linear-gradient(135deg, #0E7490 0%, #1B5E20 100%);
+  color: #FFFFFF;
+  box-shadow: 0 10px 26px rgba(14, 116, 144, 0.36);
+}
+
+.btn-hero-natural:hover {
+  background: linear-gradient(135deg, #0891B2 0%, #2E7D32 100%);
+  color: #FFFFFF;
+  box-shadow: 0 14px 32px rgba(14, 116, 144, 0.45);
+}
+
+.btn-hero-cultural {
+  background: linear-gradient(135deg, #B45309 0%, #7C2D12 100%);
+  color: #FFFFFF;
+  box-shadow: 0 10px 26px rgba(180, 83, 9, 0.36);
+}
+
+.btn-hero-cultural:hover {
+  background: linear-gradient(135deg, #D97706 0%, #9A3412 100%);
+  color: #FFFFFF;
+  box-shadow: 0 14px 32px rgba(180, 83, 9, 0.45);
+}
+
+.btn-hero-ghost {
+  background: rgba(255, 255, 255, 0.12);
+  color: #FFFFFF;
+  border-color: rgba(255, 255, 255, 0.4);
+  backdrop-filter: blur(8px);
+}
+
+.btn-hero-ghost:hover {
+  background: rgba(255, 255, 255, 0.22);
+  color: #FFFFFF;
+}
+
+.btn-outline {
+  background: var(--bg-surface);
+  color: var(--primary);
+  border-color: var(--primary);
+}
+
+.btn-outline:hover {
+  background: var(--primary-soft);
+}
+
+.btn-natural {
+  background: linear-gradient(135deg, var(--water-bright) 0%, var(--natural) 100%);
+  color: #FFFFFF;
+}
+
+.btn-natural:hover {
+  color: #FFFFFF;
+  box-shadow: 0 8px 20px rgba(14, 116, 144, 0.28);
+}
+
+.btn-natural-outline {
+  background: var(--bg-surface);
+  color: var(--water-deep);
+  border-color: var(--water-bright);
+}
+
+.btn-natural-outline:hover {
+  background: var(--water-soft);
+}
+
+.btn-cultural {
+  background: linear-gradient(135deg, var(--cultural) 0%, var(--cultural-clay) 100%);
+  color: #FFFFFF;
+}
+
+.btn-cultural:hover {
+  color: #FFFFFF;
+  box-shadow: 0 8px 20px rgba(180, 83, 9, 0.28);
+}
+
+.btn-cultural-outline {
+  background: var(--bg-surface);
+  color: var(--cultural-deep);
+  border-color: var(--cultural);
+}
+
+.btn-cultural-outline:hover {
+  background: var(--cultural-soft);
+}
+
+.btn-ghost {
+  background: transparent;
+  color: var(--text-secondary);
+  border-color: var(--border-strong);
+}
+
+.btn-ghost:hover {
+  background: var(--bg-tinted);
+  color: var(--text-primary);
+}
+
+/* Badge obligatorio: "Verificado en trabajo de campo" */
+.field-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.3rem 0.78rem;
+  border-radius: var(--radius-pill);
+  background: var(--field-bg);
+  color: var(--field-text);
+  border: 1px solid var(--field-border);
+  font-family: var(--font-sans);
+  font-size: 0.77rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  line-height: 1.25;
+  white-space: nowrap;
+}
+
+.field-badge svg {
+  flex-shrink: 0;
+}
+
+.field-badge--natural {
+  background: #E6F0EE;
+  color: #1D4946;
+  border-color: #B2CBC6;
+}
+
+.field-badge--cultural {
+  background: #F3ECE0;
+  color: #5C3220;
+  border-color: #D2BE9E;
+}
+
+.field-badge--glass {
+  background: rgba(15, 23, 42, 0.56);
+  color: #FFFFFF;
+  border-color: rgba(255, 255, 255, 0.35);
+  backdrop-filter: blur(6px);
+}
+
+.card-type-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.28rem 0.78rem;
+  border-radius: var(--radius-pill);
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.badge-natural {
+  background: linear-gradient(135deg, var(--water-bright), var(--natural));
+  color: #FFFFFF;
+}
+
+.badge-cultural {
+  background: linear-gradient(135deg, var(--cultural), var(--cultural-clay));
+  color: #FFFFFF;
+}
+
+/* ==========================================================================
+   SECCIÓN 1A: PORTADA INMERSIVA DE DOS MUNDOS (SPLIT-PHOTO HERO)
+   ========================================================================== */
+
+.hero-stage {
+  position: relative;
+  color: #FFFFFF;
+  overflow: hidden;
+  padding-block: clamp(3.5rem, 6.5vw, 5.75rem) clamp(5rem, 7vw, 6.75rem);
+  background: #0F172A;
+}
+
+.hero-backdrop {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: 1fr;
+  pointer-events: none;
+}
+
+@media (min-width: 52rem) {
+  .hero-backdrop {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.hero-backdrop__pane {
+  background-size: cover;
+  background-position: center;
+  transform: scale(1.04);
+}
+
+.hero-backdrop__pane--natural {
+  background-image: url("img/fondos/cuevas-moncagua-ambiente.jpg");
+}
+
+.hero-backdrop__pane--cultural {
+  background-image: url("img/fondos/museo-oriente-ambiente.jpg");
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes slow-drift {
+    0% {
+      transform: scale(1.04) translateY(0);
+    }
+    50% {
+      transform: scale(1.09) translateY(-8px);
+    }
+    100% {
+      transform: scale(1.04) translateY(0);
+    }
+  }
+
+  .hero-backdrop__pane--natural {
+    animation: slow-drift 26s ease-in-out infinite;
+  }
+
+  .hero-backdrop__pane--cultural {
+    animation: slow-drift 30s ease-in-out infinite reverse;
+  }
+}
+
+.hero-backdrop__scrim {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(105deg, rgba(19, 36, 35, 0.88) 0%, rgba(20, 31, 44, 0.82) 48%, rgba(33, 25, 20, 0.88) 100%),
+    radial-gradient(circle at 22% 35%, rgba(122, 165, 158, 0.16), transparent 45%),
+    radial-gradient(circle at 80% 35%, rgba(178, 146, 98, 0.16), transparent 45%);
+}
+
+.hero-stage__inner {
+  position: relative;
+  z-index: 2;
+}
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2.25rem;
+  align-items: center;
+}
+
+@media (min-width: 60rem) {
+  .hero-grid {
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.92fr);
+    gap: 3rem;
+  }
+}
+
+.hero-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.4rem 0.95rem;
+  border-radius: var(--radius-pill);
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  backdrop-filter: blur(8px);
+  color: #F8FAFC;
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  margin-block-end: 1.2rem;
+}
+
+.eyebrow-dot {
+  inline-size: 0.5rem;
+  block-size: 0.5rem;
+  border-radius: 50%;
+  background: #A9C9C3;
+  box-shadow: 0 0 8px rgba(169, 201, 195, 0.65);
+}
+
+.hero-content h1 {
+  font-size: clamp(2.1rem, 4.1vw, 3.3rem);
+  font-weight: 800;
+  color: #FFFFFF;
+  margin-block-end: 1.15rem;
+  letter-spacing: -0.015em;
+  text-shadow: 0 4px 24px rgba(0, 0, 0, 0.35);
+}
+
+.hero-lead {
+  font-size: clamp(1.03rem, 1.35vw, 1.16rem);
+  color: rgba(248, 250, 252, 0.9);
+  max-inline-size: 42rem;
+  margin-block-end: 1.85rem;
+}
+
+.hero-lead strong {
+  color: #FFFFFF;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.8rem;
+}
+
+.hero-metrics {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.95rem;
+}
+
+.metric-glass {
+  background: rgba(15, 23, 42, 0.48);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  backdrop-filter: blur(12px);
+  border-radius: var(--radius-md);
+  padding: 1.2rem 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.22rem;
+  transition: transform 0.25s ease, border-color 0.25s ease, background-color 0.25s ease;
+}
+
+.metric-glass:hover {
+  transform: translateY(-3px);
+  border-color: rgba(255, 255, 255, 0.42);
+  background: rgba(15, 23, 42, 0.62);
+}
+
+.metric-value {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: #FFFFFF;
+}
+
+.metric-label {
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: #E2E8F0;
+}
+
+.metric-detail {
+  font-size: 0.79rem;
+  color: rgba(226, 232, 240, 0.78);
+}
+
+.section-divider {
+  position: absolute;
+  inset-block-end: -1px;
+  inset-inline: 0;
+  color: var(--bg-page);
+  line-height: 0;
+  z-index: 3;
+}
+
+.section-divider svg {
+  inline-size: 100%;
+  block-size: clamp(2.2rem, 4.5vw, 4rem);
+}
+
+/* ==========================================================================
+   SECCIÓN 1B: CONTEXTO, BUSCADOR, PORTALES DE DOS MUNDOS Y MAPA
+   ========================================================================== */
+
+.overview-section {
+  padding-block: 2.5rem clamp(3rem, 5vw, 4.5rem);
+}
+
+.municipality-context {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-inline-start: 5px solid var(--primary);
+  border-radius: var(--radius-lg);
+  padding: clamp(1.4rem, 2.8vw, 2.15rem);
+  box-shadow: var(--shadow-sm);
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.25rem;
+  margin-block-end: 2rem;
+}
+
+@media (min-width: 56rem) {
+  .municipality-context {
+    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.45fr);
+    gap: 2.25rem;
+    align-items: start;
+  }
+}
+
+.municipality-context h2 {
+  font-size: clamp(1.3rem, 2.1vw, 1.65rem);
+  color: var(--primary);
+  margin-block-end: 0;
+}
+
+.context-body p {
+  color: var(--text-secondary);
+}
+
+/* Buscador y filtros */
+.catalog-search-bar {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 1.2rem 1.35rem;
+  box-shadow: var(--shadow-xs);
+  margin-block-end: 2rem;
+}
+
+.search-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.filter-group {
+  display: flex;
+  flex-wrap: wrap;
+  flex-wrap: balance;
+  gap: 0.5rem;
+}
+
+.filter-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.52rem 1rem;
+  border-radius: var(--radius-pill);
+  border: 1.5px solid var(--border-strong);
+  background: var(--bg-surface);
+  color: var(--text-secondary);
+  font-family: var(--font-sans);
+  font-size: 0.86rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.15s ease;
+}
+
+.filter-pill:hover {
+  transform: translateY(-1px);
+  background: var(--bg-tinted);
+}
+
+.filter-pill.is-active {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: #FFFFFF;
+}
+
+.filter-pill--natural.is-active {
+  background: linear-gradient(135deg, var(--water-bright), var(--natural));
+  border-color: var(--water-bright);
+  color: #FFFFFF;
+}
+
+.filter-pill--cultural.is-active {
+  background: linear-gradient(135deg, var(--cultural), var(--cultural-clay));
+  border-color: var(--cultural);
+  color: #FFFFFF;
+}
+
+.pill-count {
+  font-size: 0.74rem;
+  padding: 0.08rem 0.46rem;
+  border-radius: var(--radius-pill);
+  background: rgba(15, 23, 42, 0.08);
+}
+
+.filter-pill.is-active .pill-count {
+  background: rgba(255, 255, 255, 0.24);
+}
+
+.search-input-wrap {
+  position: relative;
+  flex: 1 1 20rem;
+  min-inline-size: 0;
+  display: flex;
+  align-items: center;
+}
+
+.search-icon {
+  position: absolute;
+  inset-inline-start: 0.9rem;
+  color: var(--text-muted);
+  pointer-events: none;
+}
+
+.search-input {
+  inline-size: 100%;
+  padding: 0.65rem 4.8rem 0.65rem 2.6rem;
+  border-radius: var(--radius-pill);
+  border: 1.5px solid var(--border-strong);
+  background: var(--bg-page);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  font-size: 0.93rem;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.search-input:focus {
+  background: var(--bg-surface);
+  border-color: var(--primary);
+}
+
+.clear-search-btn {
+  position: absolute;
+  inset-inline-end: 0.5rem;
+  padding: 0.3rem 0.72rem;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: var(--bg-tinted);
+  color: var(--primary);
+  font-family: var(--font-sans);
+  font-size: 0.78rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.search-status {
+  margin-block: 0.75rem 0;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+/* Portales inmersivos de los 2 bienes */
+.portals-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
+  gap: 1.75rem;
+  margin-block-end: 2.5rem;
+}
+
+.world-portal {
+  background: var(--bg-surface);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  border: 1px solid var(--border-subtle);
+  box-shadow: var(--shadow-md);
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
+}
+
+.world-portal:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--shadow-lg);
+}
+
+.world-portal--natural {
+  border-block-start: 4px solid var(--water-bright);
+}
+
+.world-portal--cultural {
+  border-block-start: 4px solid var(--cultural);
+}
+
+.world-portal__media {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background: #0F172A;
+}
+
+.world-portal__media img {
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+  transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.world-portal:hover .world-portal__media img {
+  transform: scale(1.07);
+}
+
+.world-portal__overlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.world-portal__overlay--natural {
+  background: linear-gradient(180deg, rgba(22, 48, 46, 0.24) 0%, rgba(18, 35, 34, 0.88) 100%);
+}
+
+.world-portal__overlay--cultural {
+  background: linear-gradient(180deg, rgba(64, 39, 27, 0.22) 0%, rgba(25, 21, 18, 0.9) 100%);
+}
+
+.world-portal__top {
+  position: absolute;
+  inset-block-start: 0.9rem;
+  inset-inline: 0.95rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  z-index: 2;
+}
+
+.portal-world-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.38rem;
+  padding: 0.32rem 0.78rem;
+  border-radius: var(--radius-pill);
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: #FFFFFF;
+  backdrop-filter: blur(8px);
+}
+
+.portal-world-tag--natural {
+  background: rgba(33, 74, 71, 0.88);
+  border: 1px solid rgba(182, 210, 205, 0.45);
+}
+
+.portal-world-tag--cultural {
+  background: rgba(92, 48, 32, 0.88);
+  border: 1px solid rgba(212, 190, 152, 0.45);
+}
+
+.card-code-chip {
+  background: rgba(15, 23, 42, 0.78);
+  color: #FFFFFF;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.74rem;
+  font-weight: 700;
+  padding: 0.28rem 0.62rem;
+  border-radius: 0.42rem;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.world-portal__headline {
+  position: absolute;
+  inset-block-end: 1rem;
+  inset-inline: 1.2rem;
+  z-index: 2;
+  color: #FFFFFF;
+}
+
+.portal-location {
+  display: block;
+  font-size: 0.77rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.82);
+  margin-block-end: 0.25rem;
+}
+
+.world-portal__headline h3 {
+  color: #FFFFFF;
+  font-size: clamp(1.38rem, 2.2vw, 1.72rem);
+  margin-block-end: 0.15rem;
+}
+
+.portal-alias {
+  font-size: 0.88rem;
+  color: rgba(255, 255, 255, 0.85);
+  margin: 0;
+}
+
+.world-portal__body {
+  padding: 1.35rem 1.45rem 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  flex: 1 1 auto;
+}
+
+.portal-status-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.portal-depth {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--text-muted);
+}
+
+.world-portal__body p {
+  font-size: 0.95rem;
+  color: var(--text-secondary);
+  margin: 0;
+}
+
+.world-portal__actions {
+  margin-block-start: auto;
+  padding-block-start: 0.35rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+}
+
+.empty-search-state {
+  text-align: center;
+  padding: 2rem 1.5rem;
+  background: var(--bg-surface);
+  border: 1px dashed var(--border-strong);
+  border-radius: var(--radius-md);
+  margin-block-end: 2rem;
+}
+
+/* Panel del Mapa Interactivo Leaflet */
+.map-panel {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  padding: clamp(1.3rem, 2.6vw, 1.95rem);
+  box-shadow: var(--shadow-sm);
+}
+
+.map-panel__header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-block-end: 1.2rem;
+}
+
+.map-panel__header h2 {
+  font-size: clamp(1.3rem, 2.2vw, 1.65rem);
+  color: var(--primary);
+  margin-block-end: 0.3rem;
+}
+
+.map-panel__desc {
+  color: var(--text-secondary);
+  font-size: 0.94rem;
+  margin: 0;
+}
+
+.map-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.leaflet-map-container {
+  inline-size: 100%;
+  block-size: clamp(19rem, 42vh, 27rem);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-subtle);
+  overflow: hidden;
+  z-index: 1;
+}
+
+.map-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.25rem;
+  margin-block-start: 1rem;
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+}
+
+.legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.legend-dot {
+  inline-size: 0.78rem;
+  block-size: 0.78rem;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.legend-dot--natural {
+  background: var(--water-bright);
+}
+
+.legend-dot--cultural {
+  background: var(--cultural);
+}
+
+.leaflet-popup-content {
+  font-family: var(--font-sans);
+  line-height: 1.45;
+  margin: 0.75rem 0.95rem;
+}
+
+.map-popup-title {
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-block-end: 0.25rem;
+}
+
+.map-popup-code {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 0.14rem 0.5rem;
+  border-radius: var(--radius-pill);
+  color: #FFFFFF;
+  margin-block-end: 0.45rem;
+}
+
+.map-popup-code--natural {
+  background: var(--water-bright);
+}
+
+.map-popup-code--cultural {
+  background: var(--cultural);
+}
+
+.map-popup-link {
+  display: inline-block;
+  margin-block-start: 0.45rem;
+  font-weight: 700;
+  color: var(--primary);
+}
+
+/* ==========================================================================
+   SECCIONES GENERALES
+   ========================================================================== */
+
+.section {
+  padding-block: clamp(3.25rem, 5.5vw, 5rem);
+}
+
+.section--tinted {
+  background: var(--bg-tinted);
+  border-block: 1px solid var(--border-subtle);
+}
+
+.section-header {
+  max-inline-size: 54rem;
+  margin-block-end: 2.25rem;
+}
+
+.header-badge-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+  margin-block-end: 0.65rem;
+}
+
+.section-kicker {
+  display: inline-block;
+  font-family: var(--font-sans);
+  font-size: 0.76rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--primary);
+  margin-block-end: 0.45rem;
+}
+
+.header-badge-row .section-kicker {
+  margin-block-end: 0;
+}
+
+.section-header h2 {
+  font-size: clamp(1.75rem, 3vw, 2.5rem);
+  margin-block-end: 0.75rem;
+  color: var(--primary);
+}
+
+.section-intro {
+  font-size: 1.04rem;
+  color: var(--text-secondary);
+}
+
+/* ==========================================================================
+   SECCIÓN 2: DOS MUNDOS SENSORIALES PARA LAS FICHAS TÉCNICAS
+   ========================================================================== */
+
+.catalog-worlds__intro {
+  padding-block: clamp(2.75rem, 4.5vw, 3.75rem) 1.5rem;
+  background: var(--bg-page);
+}
+
+.sheet-switcher {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.85rem;
+  margin-block-start: 1.35rem;
+}
+
+.sheet-jump-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.68rem 1.1rem;
+  border-radius: var(--radius-md);
+  background: var(--bg-surface);
+  border: 1.5px solid var(--border-strong);
+  text-decoration: none;
+  color: var(--text-primary);
+  font-weight: 700;
+  font-size: 0.9rem;
+  box-shadow: var(--shadow-xs);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.sheet-jump-pill:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-sm);
+}
+
+.sheet-jump-pill--natural {
+  border-inline-start: 5px solid var(--water-bright);
+  background: linear-gradient(90deg, #F0FDFA 0%, #FFFFFF 45%);
+}
+
+.sheet-jump-pill--cultural {
+  border-inline-start: 5px solid var(--cultural);
+  background: linear-gradient(90deg, #FFFBEB 0%, #FFFFFF 45%);
+}
+
+.pill-code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.74rem;
+  font-weight: 700;
+  padding: 0.16rem 0.48rem;
+  border-radius: 0.35rem;
+  background: var(--bg-tinted);
+  color: var(--primary);
+}
+
+/* Banda ambiental del Mundo Natural (Agua, Piedra y Tierra) */
+.world-band {
+  position: relative;
+  padding-block: clamp(3rem, 5vw, 4.75rem);
+}
+
+.world-band--natural {
+  background:
+    radial-gradient(circle at 10% 15%, rgba(14, 116, 144, 0.12), transparent 36%),
+    radial-gradient(circle at 92% 75%, rgba(46, 125, 50, 0.1), transparent 38%),
+    linear-gradient(180deg, #E6F5F4 0%, #F1F8F6 55%, #ECF4F1 100%);
+  padding-block-start: clamp(4.2rem, 6vw, 5.5rem);
+}
+
+.world-wave--top {
+  position: absolute;
+  inset-block-start: -1px;
+  inset-inline: 0;
+  color: var(--bg-page);
+  transform: scaleY(-1);
+  line-height: 0;
+}
+
+.world-wave--top svg {
+  inline-size: 100%;
+  block-size: clamp(2rem, 4vw, 3.25rem);
+}
+
+/* Banda ambiental del Mundo Cultural (Terracota, Arcilla y Pergamino) */
+.world-band--cultural {
+  background:
+    radial-gradient(circle at 88% 12%, rgba(180, 83, 9, 0.12), transparent 36%),
+    radial-gradient(circle at 12% 80%, rgba(124, 45, 18, 0.08), transparent 38%),
+    linear-gradient(180deg, #FBF2E6 0%, #FAF4EB 55%, #F4EAE0 100%);
+  padding-block-start: clamp(3.8rem, 5.5vw, 5rem);
+}
+
+/* Friso geométrico inspirado en cerámica prehispánica de Quelepa */
+.ceramic-frieze {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline: 0;
+  block-size: 22px;
+  background-color: #4A281B;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='22' viewBox='0 0 48 22'%3E%3Cpath d='M0 11 L12 2 L24 11 L36 2 L48 11 L36 20 L24 11 L12 20 Z' fill='none' stroke='%23D2BA91' stroke-width='1.3' opacity='0.72'/%3E%3Ccircle cx='12' cy='11' r='2' fill='%23C2A373' opacity='0.82'/%3E%3Ccircle cx='36' cy='11' r='2' fill='%23C2A373' opacity='0.82'/%3E%3C/svg%3E");
+  background-repeat: repeat-x;
+  box-shadow: 0 3px 10px rgba(32, 18, 12, 0.25);
+}
+
+/* Contenedor de Ficha Técnica */
+.technical-sheet {
+  background: var(--bg-surface);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg);
+  overflow: hidden;
+  border: 1px solid rgba(15, 23, 42, 0.08);
+}
+
+.technical-sheet--natural {
+  border-color: var(--water-border);
+}
+
+.technical-sheet--cultural {
+  border-color: var(--cultural-border);
+}
+
+/* Encabezado fotográfico inmersivo de cada ficha */
+.sheet-hero {
+  position: relative;
+  padding: clamp(1.75rem, 3.6vw, 2.85rem);
+  color: #FFFFFF;
+  overflow: hidden;
+}
+
+.sheet-hero__bg {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+  transform: scale(1.03);
+}
+
+.sheet-hero--natural .sheet-hero__bg {
+  background-image: url("img/fondos/cuevas-moncagua-ambiente.jpg");
+}
+
+.sheet-hero--cultural .sheet-hero__bg {
+  background-image: url("img/fondos/museo-oriente-ambiente.jpg");
+}
+
+/* Reflejo sutil de luz en agua para Cuevas de Moncagua */
+.sheet-hero__caustics {
+  position: absolute;
+  inset: -20%;
+  background:
+    radial-gradient(ellipse at 25% 45%, rgba(155, 194, 187, 0.2), transparent 48%),
+    radial-gradient(ellipse at 75% 65%, rgba(92, 145, 126, 0.16), transparent 46%);
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes water-caustics {
+    0% {
+      transform: translate3d(0, 0, 0) scale(1);
+      opacity: 0.55;
+    }
+    50% {
+      transform: translate3d(2%, -2%, 0) scale(1.06);
+      opacity: 0.9;
+    }
+    100% {
+      transform: translate3d(0, 0, 0) scale(1);
+      opacity: 0.55;
+    }
+  }
+
+  .sheet-hero__caustics {
+    animation: water-caustics 12s ease-in-out infinite;
+  }
+}
+
+/* Luz cálida de foco museográfico para el Museo Regional */
+.sheet-hero__spotlight {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 72% 24%, rgba(196, 168, 122, 0.2), transparent 46%),
+    radial-gradient(circle at 20% 80%, rgba(140, 74, 50, 0.18), transparent 48%);
+  pointer-events: none;
+}
+
+.sheet-hero__scrim {
+  position: absolute;
+  inset: 0;
+}
+
+.sheet-hero__scrim--natural {
+  background: linear-gradient(110deg, rgba(16, 33, 32, 0.93) 0%, rgba(24, 51, 49, 0.82) 56%, rgba(24, 45, 35, 0.74) 100%);
+}
+
+.sheet-hero__scrim--cultural {
+  background: linear-gradient(110deg, rgba(23, 19, 16, 0.94) 0%, rgba(44, 33, 26, 0.84) 56%, rgba(31, 24, 20, 0.76) 100%);
+}
+
+.sheet-hero__grid {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.65rem;
+}
+
+@media (min-width: 54rem) {
+  .sheet-hero__grid {
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+  }
+}
+
+.sheet-header__badges {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.55rem;
+  margin-block-end: 0.8rem;
+}
+
+.sheet-number-tag {
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  padding: 0.26rem 0.7rem;
+  border-radius: var(--radius-pill);
+  background: rgba(255, 255, 255, 0.16);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+.sheet-type-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.38rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding: 0.26rem 0.75rem;
+  border-radius: var(--radius-pill);
+}
+
+.sheet-type-tag--natural {
+  background: #DCEAE7;
+  color: #1A423F;
+}
+
+.sheet-type-tag--cultural {
+  background: #EDE3D2;
+  color: #4F291B;
+}
+
+.sheet-title {
+  color: #FFFFFF;
+  font-size: clamp(1.75rem, 3.2vw, 2.45rem);
+  margin-block-end: 0.35rem;
+  text-shadow: 0 3px 16px rgba(0, 0, 0, 0.35);
+}
+
+.sheet-subtitle {
+  color: rgba(255, 255, 255, 0.9);
+  font-size: 1.02rem;
+  margin-block-end: 1rem;
+}
+
+/* Chips sensoriales del lugar */
+.atmosphere-chips {
+  list-style: none;
+  margin: 0 0 1.2rem;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.atmosphere-chips li {
+  font-size: 0.78rem;
+  font-weight: 600;
+  padding: 0.25rem 0.72rem;
+  border-radius: var(--radius-pill);
+  background: rgba(188, 214, 208, 0.15);
+  border: 1px solid rgba(188, 214, 208, 0.36);
+  color: #EEF5F3;
+  backdrop-filter: blur(6px);
+}
+
+.atmosphere-chips--cultural li {
+  background: rgba(210, 186, 145, 0.15);
+  border-color: rgba(210, 186, 145, 0.38);
+  color: #F5EFE4;
+}
+
+.sheet-meta-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem 1.85rem;
+  margin: 0 0 1.25rem;
+  padding: 0.88rem 1.08rem;
+  border-radius: var(--radius-sm);
+  background: rgba(15, 23, 42, 0.42);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  backdrop-filter: blur(8px);
+}
+
+.sheet-meta-strip dt {
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: rgba(255, 255, 255, 0.76);
+  font-weight: 600;
+}
+
+.sheet-meta-strip dd {
+  margin: 0.16rem 0 0;
+  font-size: 0.94rem;
+  font-weight: 600;
+  color: #FFFFFF;
+}
+
+.sheet-meta-strip code {
+  background: rgba(255, 255, 255, 0.18);
+  color: #FFFFFF;
+  border-color: rgba(255, 255, 255, 0.3);
+}
+
+.sheet-subnav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.sheet-subnav a {
+  color: #FFFFFF;
+  background: rgba(15, 23, 42, 0.36);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  text-decoration: none;
+  font-size: 0.8rem;
+  font-weight: 600;
+  padding: 0.38rem 0.78rem;
+  border-radius: var(--radius-pill);
+  transition: background-color 0.2s ease, transform 0.15s ease;
+}
+
+.sheet-subnav a:hover {
+  background: rgba(255, 255, 255, 0.24);
+  transform: translateY(-1px);
+}
+
+/* Caja QR */
+.sheet-qr-box {
+  background: rgba(252, 251, 248, 0.96);
+  color: var(--text-primary);
+  border: 1.5px solid rgba(255, 255, 255, 0.5);
+  border-radius: var(--radius-md);
+  padding: 0.95rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.48rem;
+  inline-size: fit-content;
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.32);
+}
+
+.page-natural .sheet-qr-box {
+  background: rgba(247, 250, 248, 0.96);
+  border-color: rgba(168, 198, 192, 0.65);
+}
+
+.page-cultural .sheet-qr-box {
+  background: rgba(250, 246, 238, 0.96);
+  border-color: rgba(198, 178, 148, 0.72);
+}
+
+.qr-canvas {
+  inline-size: 7.75rem;
+  block-size: 7.75rem;
+  display: grid;
+  place-items: center;
+  background: #FFFFFF;
+  border-radius: 0.35rem;
+}
+
+.qr-canvas svg {
+  inline-size: 100%;
+  block-size: 100%;
+}
+
+.qr-caption {
+  font-size: 0.76rem;
+  color: var(--text-secondary);
+  text-align: center;
+}
+
+.qr-copy-btn {
+  padding: 0.32rem 0.72rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-strong);
+  background: var(--bg-page);
+  color: var(--primary);
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.qr-copy-btn:hover {
+  background: var(--primary-soft);
+}
+
+/* Zonas diferenciadas para presentación (Integrantes 2 y 3 en Ficha Natural) */
+.sheet-presentation-zone--natural-a {
+  border-block-end: 3px dashed var(--water-border);
+}
+
+.sheet-presentation-zone--natural-b {
+  background: linear-gradient(180deg, #F2F9F6 0%, #FFFFFF 14rem);
+  border-block-end: 1px solid var(--water-border);
+}
+
+.zone-banner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.65rem;
+  padding: 0.85rem clamp(1.25rem, 3vw, 2.35rem);
+  border-block-end: 1px solid var(--border-subtle);
+}
+
+.zone-banner--water {
+  background: linear-gradient(90deg, #E0F7FA 0%, #ECFAF5 100%);
+  border-block-end-color: var(--water-border);
+}
+
+.zone-banner--earth {
+  background: linear-gradient(90deg, #F4ECE4 0%, #EBF7EE 100%);
+  border-block-end-color: var(--natural-border);
+}
+
+.zone-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.84rem;
+  font-weight: 800;
+}
+
+.zone-pill--water {
+  color: var(--water-deep);
+}
+
+.zone-pill--earth {
+  color: var(--earth-warm);
+}
+
+.zone-hint {
+  font-size: 0.82rem;
+  color: var(--text-muted);
+}
+
+/* Bloques de ficha */
+.sheet-block {
+  padding: clamp(1.4rem, 3vw, 2.35rem);
+  border-block-end: 1px solid var(--border-subtle);
+}
+
+.sheet-block:last-child {
+  border-block-end: 0;
+}
+
+.sheet-block--spotlight-cultural {
+  background: linear-gradient(180deg, #FDF6EC 0%, #FFFFFF 100%);
+}
+
+.sheet-block--evidence-natural {
+  background: linear-gradient(180deg, #F5FBFA 0%, #FFFFFF 100%);
+}
+
+.sheet-block--evidence-cultural {
+  background: linear-gradient(180deg, #FBF6EE 0%, #FFFFFF 100%);
+}
+
+.block-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.65rem;
+  font-size: 1.24rem;
+  margin-block-end: 1.4rem;
+  padding-block-end: 0.68rem;
+  border-block-end: 2px solid var(--border-subtle);
+}
+
+.technical-sheet--natural .block-heading {
+  color: var(--water-deep);
+  border-block-end-color: var(--water-border);
+}
+
+.technical-sheet--cultural .block-heading {
+  color: var(--cultural-deep);
+  border-block-end-color: var(--cultural-border);
+}
+
+.block-index {
+  font-family: var(--font-sans);
+  font-size: 0.74rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  padding: 0.25rem 0.7rem;
+  border-radius: var(--radius-pill);
+  color: #FFFFFF;
+}
+
+.technical-sheet--natural .block-index {
+  background: linear-gradient(135deg, var(--water-bright), var(--natural));
+}
+
+.technical-sheet--cultural .block-index {
+  background: linear-gradient(135deg, var(--cultural), var(--cultural-clay));
+}
+
+/* Campos 1–11 */
+.fields-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+}
+
+@media (min-width: 48rem) {
+  .fields-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.fields-stack {
+  display: grid;
+  gap: 1.15rem;
+}
+
+.field-item {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 1.2rem 1.3rem;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.field-item--natural {
+  border-color: #D5ECE9;
+}
+
+.field-item--water-accent {
+  border-inline-start: 4px solid var(--water-bright);
+  background: linear-gradient(90deg, #F2FCFC 0%, #FFFFFF 35%);
+}
+
+.field-item--cultural {
+  border-color: #EFE0CC;
+}
+
+.field-item--full {
+  grid-column: 1 / -1;
+}
+
+.field-item--spotlight {
+  border-inline-start: 4px solid var(--cultural);
+  background: linear-gradient(90deg, #FEF9F0 0%, #FFFFFF 35%);
+  box-shadow: var(--shadow-xs);
+}
+
+.field-item--fieldlog-natural {
+  background: #ECFAFB;
+  border-color: var(--water-border);
+}
+
+.field-item--fieldlog-cultural {
+  background: #FDF5E8;
+  border-color: var(--cultural-border);
+}
+
+.field-label {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.55rem;
+  font-family: var(--font-sans);
+  font-size: 0.92rem;
+  font-weight: 700;
+  margin-block-end: 0.68rem;
+}
+
+.technical-sheet--natural .field-label {
+  color: var(--water-deep);
+}
+
+.technical-sheet--cultural .field-label {
+  color: var(--cultural-deep);
+}
+
+.field-num {
+  display: inline-grid;
+  place-items: center;
+  inline-size: 1.6rem;
+  block-size: 1.6rem;
+  border-radius: 50%;
+  font-size: 0.78rem;
+  font-weight: 800;
+  flex-shrink: 0;
+}
+
+.technical-sheet--natural .field-num {
+  background: var(--water-soft);
+  color: var(--water-deep);
+}
+
+.technical-sheet--cultural .field-num {
+  background: var(--cultural-soft);
+  color: var(--cultural-deep);
+}
+
+.field-content {
+  color: var(--text-secondary);
+  font-size: 0.97rem;
+}
+
+.lead-editorial {
+  font-size: 1.03rem;
+  color: var(--text-primary);
+}
+
+.field-inline-note {
+  margin-block-start: 0.85rem;
+  padding: 0.88rem 1.05rem;
+  border-radius: var(--radius-sm);
+  display: grid;
+  gap: 0.45rem;
+  justify-items: start;
+}
+
+.field-inline-note--cultural {
+  background: #FFF9EE;
+  border: 1px solid var(--cultural-border);
+}
+
+/* Subtarjetas de Valor Patrimonial con identidad de cada mundo */
+.value-cards-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.95rem;
+}
+
+@media (min-width: 52rem) {
+  .value-cards-grid--3 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .value-cards-grid--2 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.value-subcard {
+  padding: 1.1rem 1.15rem;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-subtle);
+  display: flex;
+  flex-direction: column;
+  gap: 0.42rem;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.value-subcard:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-sm);
+}
+
+.subcard-icon {
+  inline-size: 2.25rem;
+  block-size: 2.25rem;
+  border-radius: 0.65rem;
+  display: grid;
+  place-items: center;
+  margin-block-end: 0.15rem;
+}
+
+.value-subcard--water {
+  background: #E8F8FA;
+  border-color: var(--water-border);
+}
+
+.value-subcard--water .subcard-icon {
+  background: var(--water-bright);
+  color: #FFFFFF;
+}
+
+.value-subcard--water h5 {
+  color: var(--water-deep);
+}
+
+.value-subcard--leaf {
+  background: var(--natural-soft);
+  border-color: var(--natural-border);
+}
+
+.value-subcard--leaf .subcard-icon {
+  background: var(--natural);
+  color: #FFFFFF;
+}
+
+.value-subcard--leaf h5 {
+  color: var(--natural-dark);
+}
+
+.value-subcard--earth {
+  background: var(--earth-soft);
+  border-color: var(--earth-border);
+}
+
+.value-subcard--earth .subcard-icon {
+  background: var(--earth-warm);
+  color: #FFFFFF;
+}
+
+.value-subcard--earth h5 {
+  color: #4E342E;
+}
+
+.value-subcard--clay {
+  background: var(--cultural-soft);
+  border-color: var(--cultural-border);
+}
+
+.value-subcard--clay .subcard-icon {
+  background: var(--cultural-clay);
+  color: #FFFFFF;
+}
+
+.value-subcard--clay h5 {
+  color: var(--cultural-deep);
+}
+
+.value-subcard--bronze {
+  background: #FEF8EA;
+  border-color: #F3D19C;
+}
+
+.value-subcard--bronze .subcard-icon {
+  background: var(--cultural-gold);
+  color: #FFFFFF;
+}
+
+.value-subcard--bronze h5 {
+  color: #854D0E;
+}
+
+.value-subcard h5,
+.value-subcard h3 {
+  font-family: var(--font-sans);
+  font-size: 0.94rem;
+  font-weight: 700;
+  margin: 0;
+}
+
+.value-subcard--water h3 { color: var(--water-deep); }
+.value-subcard--leaf h3 { color: var(--natural-dark); }
+.value-subcard--earth h3 { color: #4E342E; }
+.value-subcard--clay h3 { color: var(--cultural-deep); }
+.value-subcard--bronze h3 { color: #854D0E; }
+
+.value-subcard p {
+  font-size: 0.92rem;
+  color: var(--text-secondary);
+}
+
+/* Estado actual y amenazas */
+.status-split {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+}
+
+@media (min-width: 52rem) {
+  .status-split {
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  }
+}
+
+.status-box {
+  padding: 1.1rem 1.2rem;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-subtle);
+}
+
+.status-box--ok {
+  background: var(--ok-bg);
+  border-color: var(--ok-border);
+}
+
+.status-box--risk {
+  background: var(--risk-bg);
+  border-color: var(--risk-border);
+}
+
+.status-box__header,
+.callout-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-block-end: 0.65rem;
+}
+
+.status-box h5,
+.status-box h3,
+.info-callout h5,
+.info-callout h3 {
+  font-family: var(--font-sans);
+  font-size: 0.94rem;
+  font-weight: 700;
+  margin: 0;
+}
+
+.status-box--ok h5,
+.status-box--ok h3 {
+  color: var(--ok-text);
+}
+
+.status-box--risk h5,
+.status-box--risk h3 {
+  color: var(--risk-text);
+}
+
+.conservation-types-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+}
+
+@media (min-width: 52rem) {
+  .conservation-types-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.info-callout {
+  padding: 1.1rem 1.2rem;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-page);
+}
+
+.info-callout--water {
+  background: #ECFAFB;
+  border-color: var(--water-border);
+}
+
+.info-callout--cultural {
+  background: #FFF9EF;
+  border-color: var(--cultural-border);
+}
+
+/* Actores */
+.actors-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.9rem;
+}
+
+@media (min-width: 52rem) {
+  .actors-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .actors-grid--2 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.actor-card {
+  padding: 1rem 1.1rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-subtle);
+}
+
+.actor-card--natural {
+  background: #F4FBF9;
+  border-color: #D2EBE7;
+}
+
+.actor-card--natural h5,
+.actor-card--natural h3 {
+  color: var(--water-deep);
+}
+
+.actor-card--cultural {
+  background: #FDF7EE;
+  border-color: #EFDAC0;
+}
+
+.actor-card--cultural h5,
+.actor-card--cultural h3 {
+  color: var(--cultural-deep);
+}
+
+.actor-card h5,
+.actor-card h3 {
+  font-family: var(--font-sans);
+  font-size: 0.9rem;
+  font-weight: 700;
+  margin-block-end: 0.35rem;
+}
+
+.actor-card p {
+  font-size: 0.91rem;
+}
+
+.interaction-note {
+  margin-block-start: 0.95rem;
+  padding: 0.85rem 1.05rem;
+  border-radius: var(--radius-sm);
+  font-size: 0.93rem;
+}
+
+.interaction-note--natural {
+  background: var(--water-soft);
+  border-inline-start: 3px solid var(--water-bright);
+  color: var(--cave-stone);
+}
+
+/* ==========================================================================
+   GALERÍA NATURAL + GALERÍA CURATORIAL TEMÁTICA DEL MUSEO (CAMPO 10)
+   ========================================================================== */
+
+.evidence-figure {
+  margin: 0;
+}
+
+.evidence-gallery {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.85rem;
+  margin-block-end: 1rem;
+}
+
+@media (min-width: 48rem) {
+  .evidence-gallery--3 {
+    grid-template-columns: 1.5fr 1fr 1fr;
+  }
+
+  .evidence-gallery--4-nat {
+    grid-template-columns: 1.5fr 1fr 1fr 1fr;
+  }
+}
+
+.gallery-card--natural {
+  border-color: var(--water-border);
+}
+
+.gallery-card__overlay--natural {
+  background: linear-gradient(180deg, transparent 0%, rgba(11, 56, 66, 0.9) 100%);
+}
+
+.gallery-card__overlay--natural .gallery-card__tag {
+  color: #C7DFDA;
+}
+
+.keyword-chip {
+  display: inline-block;
+  font-size: 0.82rem;
+  font-weight: 600;
+  padding: 0.32rem 0.78rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-strong);
+}
+
+.keyword-chip--natural {
+  border-color: var(--water-border);
+  background: var(--water-soft);
+  color: var(--water-deep);
+}
+
+.keyword-chip--cultural {
+  border-color: var(--cultural-border);
+  background: var(--cultural-soft);
+  color: var(--cultural-deep);
+}
+
+/* Filtros temáticos por contenido en la galería del Museo */
+.gallery-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  flex-wrap: balance;
+  gap: 0.45rem;
+  margin-block-end: 1rem;
+}
+
+.gallery-tab {
+  padding: 0.42rem 0.9rem;
+  border-radius: var(--radius-pill);
+  border: 1.5px solid var(--cultural-border);
+  background: #FFFFFF;
+  color: var(--cultural-deep);
+  font-family: var(--font-sans);
+  font-size: 0.82rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease, transform 0.15s ease;
+}
+
+.gallery-tab:hover {
+  background: var(--cultural-soft);
+  transform: translateY(-1px);
+}
+
+.gallery-tab.is-active {
+  background: linear-gradient(135deg, var(--cultural), var(--cultural-clay));
+  border-color: var(--cultural-clay);
+  color: #FFFFFF;
+}
+
+.curated-museum-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 14.5rem), 1fr));
+  gap: 0.9rem;
+  margin-block-end: 1rem;
+}
+
+.gallery-item {
+  position: relative;
+  padding: 0;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  background: var(--bg-tinted);
+  aspect-ratio: 4 / 3;
+  cursor: pointer;
+  text-align: start;
+}
+
+.gallery-card {
+  border-color: var(--cultural-border);
+  box-shadow: var(--shadow-xs);
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease;
+}
+
+.gallery-card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-md);
+}
+
+.gallery-card.is-gallery-hidden {
+  display: none;
+}
+
+.gallery-item--main {
+  grid-column: 1 / -1;
+  aspect-ratio: 16 / 10;
+}
+
+@media (min-width: 48rem) {
+  .gallery-item--main {
+    grid-column: auto;
+    aspect-ratio: 4 / 3;
+  }
+}
+
+.gallery-item img {
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.gallery-item:hover img {
+  transform: scale(1.07);
+}
+
+.gallery-card__overlay {
+  position: absolute;
+  inset-block-end: 0;
+  inset-inline: 0;
+  padding: 1.5rem 0.78rem 0.65rem;
+  background: linear-gradient(180deg, transparent 0%, rgba(28, 25, 23, 0.88) 100%);
+  color: #FFFFFF;
+  display: flex;
+  flex-direction: column;
+  gap: 0.12rem;
+}
+
+.gallery-card__tag {
+  font-size: 0.68rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #DFC9A3;
+}
+
+.gallery-card__title {
+  font-size: 0.84rem;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.gallery-zoom-hint {
+  position: absolute;
+  inset-block-end: 0.6rem;
+  inset-inline-end: 0.6rem;
+  background: rgba(15, 23, 42, 0.78);
+  color: #FFFFFF;
+  font-size: 0.74rem;
+  font-weight: 600;
+  padding: 0.24rem 0.62rem;
+  border-radius: var(--radius-pill);
+}
+
+.gallery-item.is-placeholder {
+  cursor: default;
+}
+
+.gallery-item.is-placeholder .gallery-zoom-hint {
+  display: none;
+}
+
+/* Marcador editorial elegante para fotos pendientes en img/natural/ */
+.img-placeholder {
+  inline-size: 100%;
+  block-size: 100%;
+  padding: 1.15rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 0.45rem;
+  background: linear-gradient(145deg, #F1F5F9 0%, #E2E8F0 100%);
+  color: var(--primary);
+}
+
+.img-placeholder--natural {
+  background:
+    linear-gradient(145deg, rgba(11, 79, 108, 0.82) 0%, rgba(27, 94, 32, 0.82) 100%),
+    url("img/fondos/cuevas-moncagua-ambiente.jpg") center / cover no-repeat;
+  color: #FFFFFF;
+}
+
+.img-placeholder--cultural {
+  background:
+    linear-gradient(145deg, rgba(124, 45, 18, 0.84) 0%, rgba(28, 25, 23, 0.84) 100%),
+    url("img/fondos/museo-oriente-ambiente.jpg") center / cover no-repeat;
+  color: #FFFFFF;
+}
+
+.img-placeholder__icon {
+  inline-size: 2.5rem;
+  block-size: 2.5rem;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.2);
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  backdrop-filter: blur(6px);
+  display: grid;
+  place-items: center;
+}
+
+.img-placeholder__title {
+  font-family: var(--font-display);
+  font-size: 0.94rem;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.img-placeholder__file {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.72rem;
+  padding: 0.16rem 0.52rem;
+  border-radius: 0.35rem;
+  background: rgba(15, 23, 42, 0.62);
+  color: #FFFFFF;
+  max-inline-size: 100%;
+  overflow-wrap: anywhere;
+}
+
+.evidence-figcaption {
+  padding: 0.9rem 1.05rem;
+  background: var(--bg-page);
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-subtle);
+  font-size: 0.88rem;
+  color: var(--text-secondary);
+}
+
+.credit-line {
+  margin-block-start: 0.35rem;
+  color: var(--text-muted);
+}
+
+.license-pill {
+  display: inline-block;
+  font-weight: 700;
+  color: var(--primary);
+  background: var(--primary-soft);
+  padding: 0.06rem 0.45rem;
+  border-radius: 0.3rem;
+}
+
+/* Referencias APA y etiquetas */
+.apa-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.75rem;
+}
+
+.apa-list li {
+  padding-inline-start: 1.75rem;
+  text-indent: -1.75rem;
+  font-size: 0.93rem;
+  overflow-wrap: anywhere;
+}
+
+.apa-list cite {
+  font-style: italic;
+}
+
+.fieldlog-list {
+  margin: 0;
+  padding-inline-start: 1.15rem;
+  display: grid;
+  gap: 0.55rem;
+}
+
+.keyword-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  flex-wrap: balance;
+  gap: 0.45rem;
+}
+
+.keyword-tag {
+  border: 1px solid var(--border-strong);
+  background: var(--bg-page);
+  color: var(--primary);
+  font-family: var(--font-sans);
+  font-size: 0.82rem;
+  font-weight: 600;
+  padding: 0.32rem 0.78rem;
+  border-radius: var(--radius-pill);
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.15s ease;
+}
+
+.keyword-tag:hover {
+  transform: translateY(-1px);
+}
+
+.keyword-tag--natural {
+  border-color: var(--water-border);
+  background: var(--water-soft);
+  color: var(--water-deep);
+}
+
+.keyword-tag--natural:hover {
+  background: var(--water-bright);
+  border-color: var(--water-bright);
+  color: #FFFFFF;
+}
+
+.keyword-tag--cultural {
+  border-color: var(--cultural-border);
+  background: var(--cultural-soft);
+  color: var(--cultural-deep);
+}
+
+.keyword-tag--cultural:hover {
+  background: var(--cultural);
+  border-color: var(--cultural);
+  color: #FFFFFF;
+}
+
+/* ==========================================================================
+   SECCIÓN 3: HALLAZGOS CLAVE CON FONDOS CARACTERÍSTICOS POR SITIO
+   ========================================================================== */
+
+.section--findings {
+  background: var(--bg-page);
+}
+
+.comparison-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.75rem;
+}
+
+@media (min-width: 54rem) {
+  .comparison-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.finding-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-md);
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.finding-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-lg);
+}
+
+.finding-card__banner {
+  position: relative;
+  padding: 1.6rem 1.65rem;
+  background-size: cover;
+  background-position: center;
+  color: #FFFFFF;
+}
+
+.finding-card__banner--natural {
+  background-image: url("img/fondos/cuevas-moncagua-ambiente.jpg");
+}
+
+.finding-card__banner--cultural {
+  background-image: url("img/fondos/museo-oriente-ambiente.jpg");
+}
+
+.finding-card__banner-scrim {
+  position: absolute;
+  inset: 0;
+}
+
+.finding-card__banner--natural .finding-card__banner-scrim {
+  background: linear-gradient(135deg, rgba(11, 56, 66, 0.88) 0%, rgba(22, 74, 42, 0.78) 100%);
+}
+
+.finding-card__banner--cultural .finding-card__banner-scrim {
+  background: linear-gradient(135deg, rgba(67, 29, 14, 0.9) 0%, rgba(28, 25, 23, 0.8) 100%);
+}
+
+.finding-card__banner-content {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.55rem;
+}
+
+.finding-card__banner h3 {
+  color: #FFFFFF;
+  font-size: 1.4rem;
+  margin: 0;
+}
+
+.finding-card__banner h3 small {
+  font-family: var(--font-sans);
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.84);
+}
+
+.finding-card__body {
+  padding: 1.5rem 1.65rem 1.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.15rem;
+}
+
+.finding-summary {
+  font-size: 0.98rem;
+  color: var(--text-primary);
+  padding: 1rem 1.1rem;
+  border-radius: var(--radius-sm);
+  margin: 0;
+}
+
+.finding-summary--natural {
+  background: #F0FAFB;
+  border: 1px solid var(--water-border);
+}
+
+.finding-summary--cultural {
+  background: #FDF6EC;
+  border: 1px solid var(--cultural-border);
+}
+
+.finding-points {
+  margin: 0;
+  display: grid;
+  gap: 0.75rem;
+}
+
+.finding-points > div {
+  padding-block-start: 0.68rem;
+  border-block-start: 1px solid var(--border-subtle);
+}
+
+.finding-points dt {
+  font-size: 0.78rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--primary);
+  margin-block-end: 0.2rem;
+}
+
+.finding-points dd {
+  margin: 0;
+  font-size: 0.93rem;
+  color: var(--text-secondary);
+}
+
+/* Acordeón nativo <details> */
+.field-accordion-wrap {
+  margin-block-start: 2rem;
+}
+
+.editorial-details {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-xs);
+  overflow: hidden;
+}
+
+.editorial-details > summary {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 1.1rem 1.4rem;
+  font-weight: 700;
+  color: var(--primary);
+  cursor: pointer;
+  background: var(--bg-surface);
+  transition: background-color 0.2s ease;
+}
+
+.editorial-details > summary::-webkit-details-marker {
+  display: none;
+}
+
+.editorial-details > summary:hover {
+  background: var(--primary-soft);
+}
+
+.editorial-details > summary::before {
+  content: "";
+  inline-size: 1.05rem;
+  block-size: 1.05rem;
+  flex-shrink: 0;
+  background-color: currentColor;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E") no-repeat center / contain;
+  rotate: -90deg;
+}
+
+.editorial-details[open] > summary::before {
+  rotate: 0deg;
+}
+
+.editorial-details::details-content {
+  interpolate-size: allow-keywords;
+  overflow: clip;
+  contain: layout;
+}
+
+.editorial-details:not([open])::details-content {
+  block-size: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .editorial-details > summary::before {
+    transition: rotate 0.24s ease;
+  }
+
+  .editorial-details::details-content {
+    transition: block-size, content-visibility, display;
+    transition-duration: 0.3s;
+    transition-timing-function: ease-in-out;
+    transition-behavior: allow-discrete;
+  }
+}
+
+.details-body {
+  padding: 1.3rem 1.45rem 1.5rem;
+  border-block-start: 1px solid var(--border-subtle);
+  background: #FAFBFD;
+}
+
+.bitacora-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.3rem;
+}
+
+@media (min-width: 48rem) {
+  .bitacora-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.bitacora-grid h4 {
+  font-family: var(--font-sans);
+  font-size: 0.96rem;
+  font-weight: 700;
+  color: var(--primary);
+  margin-block-end: 0.45rem;
+}
+
+.bitacora-grid p {
+  font-size: 0.93rem;
+  color: var(--text-secondary);
+}
+
+/* ==========================================================================
+   SECCIÓN 4: CONSERVACIÓN Y PROPUESTAS CON FONDOS CARACTERÍSTICOS
+   ========================================================================== */
+
+.subsection {
+  margin-block-end: 2.85rem;
+}
+
+.subsection:last-child {
+  margin-block-end: 0;
+}
+
+.subsection-title {
+  font-size: 1.38rem;
+  color: var(--primary);
+  margin-block-end: 1.3rem;
+}
+
+.actions-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15.5rem), 1fr));
+  gap: 1rem;
+}
+
+.action-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 1.3rem;
+  box-shadow: var(--shadow-xs);
+  display: flex;
+  flex-direction: column;
+  gap: 0.62rem;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.action-card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-md);
+}
+
+.action-icon {
+  inline-size: 2.8rem;
+  block-size: 2.8rem;
+  border-radius: 0.78rem;
+  display: grid;
+  place-items: center;
+}
+
+.action-icon--natural {
+  background: var(--water-soft);
+  color: var(--water-deep);
+}
+
+.action-icon--cultural {
+  background: var(--cultural-soft);
+  color: var(--cultural-deep);
+}
+
+.action-icon--primary {
+  background: var(--primary-soft);
+  color: var(--primary);
+}
+
+.action-num {
+  font-size: 0.74rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--text-muted);
+}
+
+.action-card p {
+  font-size: 0.94rem;
+  color: var(--text-secondary);
+}
+
+/* Propuestas concretas con encabezados fotográficos temáticos */
+.proposals-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.75rem;
+}
+
+@media (min-width: 54rem) {
+  .proposals-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.proposal-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-md);
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.proposal-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-lg);
+}
+
+.proposal-card__header {
+  position: relative;
+  padding: 1.65rem 1.65rem 1.45rem;
+  background-size: cover;
+  background-position: center;
+  color: #FFFFFF;
+}
+
+.proposal-card__header--natural {
+  background-image: url("img/fondos/cuevas-moncagua-ambiente.jpg");
+}
+
+.proposal-card__header--cultural {
+  background-image: url("img/fondos/museo-oriente-ambiente.jpg");
+}
+
+.proposal-card__scrim {
+  position: absolute;
+  inset: 0;
+}
+
+.proposal-card__header--natural .proposal-card__scrim {
+  background: linear-gradient(135deg, rgba(11, 56, 66, 0.9) 0%, rgba(27, 94, 32, 0.8) 100%);
+}
+
+.proposal-card__header--cultural .proposal-card__scrim {
+  background: linear-gradient(135deg, rgba(78, 30, 12, 0.92) 0%, rgba(28, 25, 23, 0.82) 100%);
+}
+
+.proposal-card__header-inner {
+  position: relative;
+  z-index: 2;
+}
+
+.proposal-target {
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: rgba(255, 255, 255, 0.84);
+  margin-block: 0.7rem 0.25rem;
+}
+
+.proposal-card__header h4 {
+  font-family: var(--font-display);
+  font-size: 1.28rem;
+  margin: 0;
+  color: #FFFFFF;
+}
+
+.proposal-card__body {
+  padding: 1.45rem 1.65rem 1.65rem;
+  display: grid;
+  gap: 1.1rem;
+  flex: 1 1 auto;
+}
+
+.proposal-section h5 {
+  font-family: var(--font-sans);
+  font-size: 0.8rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: var(--primary);
+  margin-block-end: 0.4rem;
+}
+
+.proposal-section p {
+  font-size: 0.94rem;
+  color: var(--text-secondary);
+}
+
+.proposal-steps {
+  margin: 0;
+  padding-inline-start: 1.25rem;
+  display: grid;
+  gap: 0.55rem;
+  color: var(--text-secondary);
+  font-size: 0.94rem;
+}
+
+.proposal-actors {
+  padding: 0.95rem 1.05rem;
+  border-radius: var(--radius-sm);
+}
+
+.proposal-actors--natural {
+  background: var(--water-soft);
+  border: 1px solid var(--water-border);
+}
+
+.proposal-actors--cultural {
+  background: var(--cultural-soft);
+  border: 1px solid var(--cultural-border);
+}
+
+/* ==========================================================================
+   SECCIÓN 5: FUENTES, CRÉDITOS Y EQUIPO
+   ========================================================================== */
+
+.references-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.35rem;
+  margin-block-end: 1.85rem;
+}
+
+@media (min-width: 56rem) {
+  .references-grid {
+    grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.25fr);
+  }
+}
+
+.reference-panel {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 1.5rem;
+  box-shadow: var(--shadow-xs);
+}
+
+.reference-panel__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+  margin-block-end: 1rem;
+  padding-block-end: 0.7rem;
+  border-block-end: 1px solid var(--border-subtle);
+}
+
+.reference-panel h3 {
+  font-size: 1.15rem;
+  color: var(--primary);
+  margin: 0;
+}
+
+.license-banner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 1.15rem;
+  background: var(--primary-soft);
+  border: 1px solid var(--primary-border);
+  border-radius: var(--radius-md);
+  padding: 1.4rem 1.55rem;
+  margin-block-end: 2.25rem;
+}
+
+@media (min-width: 44rem) {
+  .license-banner {
+    flex-wrap: nowrap;
+  }
+}
+
+.license-banner__icon {
+  inline-size: 3.25rem;
+  block-size: 3.25rem;
+  border-radius: var(--radius-sm);
+  background: var(--primary);
+  color: #FFFFFF;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.license-banner h3 {
+  font-size: 1.15rem;
+  color: var(--primary);
+  margin-block-end: 0.4rem;
+}
+
+.license-banner p {
+  font-size: 0.95rem;
+  color: var(--text-secondary);
+}
+
+.team-section {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  padding: clamp(1.4rem, 3vw, 2.25rem);
+  box-shadow: var(--shadow-sm);
+}
+
+.team-section__header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 0.85rem;
+  margin-block-end: 1.5rem;
+}
+
+.team-section__header h3 {
+  font-size: 1.42rem;
+  color: var(--primary);
+  margin: 0;
+}
+
+.course-chip {
+  padding: 0.36rem 0.9rem;
+  border-radius: var(--radius-pill);
+  background: var(--bg-tinted);
+  border: 1px solid var(--border-strong);
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--primary);
+}
+
+.team-grid {
+  list-style: none;
+  margin: 0 0 2rem;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15.5rem), 1fr));
+  gap: 0.95rem;
+}
+
+@media (min-width: 56rem) {
+  .team-grid--6 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.team-member {
+  background: var(--bg-page);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 1.1rem 1.15rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.32rem;
+  transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+}
+
+.team-member:hover {
+  transform: translateY(-2px);
+  border-color: var(--primary-border);
+  box-shadow: var(--shadow-sm);
+}
+
+.member-badge {
+  inline-size: fit-content;
+  font-size: 0.72rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: var(--primary);
+  background: var(--primary-soft);
+  padding: 0.16rem 0.58rem;
+  border-radius: var(--radius-pill);
+}
+
+.member-name {
+  font-size: 1rem;
+  color: var(--text-primary);
+}
+
+.member-role {
+  font-size: 0.84rem;
+  color: var(--text-muted);
+  line-height: 1.45;
+}
+
+.closing-reflection {
+  margin: 0;
+  padding: 1.65rem 1.85rem;
+  border-radius: var(--radius-md);
+  background: linear-gradient(120deg, var(--primary-dark) 0%, #143B46 52%, #5A2A14 100%);
+  color: #FFFFFF;
+}
+
+.closing-reflection p {
+  font-family: var(--font-serif);
+  font-size: clamp(0.98rem, 1.3vw, 1.08rem);
+  font-style: italic;
+  line-height: 1.74;
+  margin-block-end: 0.85rem;
+}
+
+.closing-reflection footer {
+  font-family: var(--font-sans);
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+/* ==========================================================================
+   CENTRO DE ENTREGABLES POR ETAPA + VISOR MODAL PDF / DOCX
+   ========================================================================== */
+
+.deliverables-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.25rem;
+}
+
+@media (min-width: 52rem) {
+  .deliverables-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .deliverable-card--wide {
+    grid-column: span 2;
+  }
+
+  .deliverable-card--full {
+    grid-column: 1 / -1;
+  }
+}
+
+.deliverable-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  padding: 1.4rem 1.5rem;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  gap: 0.78rem;
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+.deliverable-card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-md);
+  border-color: var(--primary-border);
+}
+
+.deliverable-card--web {
+  border-block-start: 4px solid var(--primary);
+  background: linear-gradient(180deg, #F4F8FD 0%, #FFFFFF 45%);
+}
+
+.deliverable-card__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.stage-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.24rem 0.7rem;
+  border-radius: var(--radius-pill);
+  background: var(--primary-soft);
+  color: var(--primary);
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.stage-pill--done {
+  background: #DCFCE7;
+  color: #166534;
+}
+
+.points-pill {
+  font-size: 0.78rem;
+  font-weight: 800;
+  color: var(--text-muted);
+  background: var(--bg-tinted);
+  padding: 0.2rem 0.58rem;
+  border-radius: var(--radius-pill);
+}
+
+.deliverable-card h3 {
+  font-size: 1.2rem;
+  color: var(--primary);
+  margin: 0;
+}
+
+.deliverable-desc {
+  font-size: 0.92rem;
+  color: var(--text-secondary);
+  margin: 0;
+}
+
+.deliverable-path {
+  margin: 0;
+  font-size: 0.78rem;
+  overflow-wrap: anywhere;
+}
+
+.deliverable-actions {
+  margin-block-start: auto;
+  padding-block-start: 0.35rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+}
+
+.individual-docs-grid {
+  list-style: none;
+  margin: 0.35rem 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.75rem;
+}
+
+@media (min-width: 52rem) {
+  .individual-docs-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.individual-doc-item {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.9rem 1.05rem;
+  border-radius: var(--radius-md);
+  background: var(--bg-page);
+  border: 1px solid var(--border-subtle);
+}
+
+.individual-doc-name {
+  display: block;
+  font-size: 0.94rem;
+  color: var(--text-primary);
+  margin-block-end: 0.18rem;
+}
+
+.individual-doc-file {
+  display: inline-block;
+  font-size: 0.74rem;
+  overflow-wrap: anywhere;
+}
+
+.individual-doc-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+/* Modal Visor Exacto de Documentos PDF y Word (.docx) */
+.doc-viewer-dialog {
+  padding: 0;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  inline-size: min(96dvw, 72rem);
+  block-size: min(92dvh, 58rem);
+  max-block-size: 92dvh;
+  box-shadow: var(--shadow-lg);
+  overflow: hidden;
+}
+
+.doc-viewer-dialog[open] {
+  display: flex;
+  flex-direction: column;
+}
+
+.doc-viewer-dialog:modal {
+  overscroll-behavior: contain;
+}
+
+.doc-viewer-dialog::backdrop {
+  background: rgba(15, 23, 42, 0.8);
+  backdrop-filter: blur(6px);
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+
+.doc-viewer-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.85rem;
+  padding: 0.9rem 1.25rem;
+  background: var(--bg-surface);
+  border-block-end: 1px solid var(--border-subtle);
+  flex-shrink: 0;
+}
+
+.doc-viewer-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem;
+  min-inline-size: 0;
+}
+
+.doc-viewer-title {
+  font-size: 1.05rem;
+  margin: 0;
+  color: var(--primary);
+}
+
+.doc-viewer-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.doc-viewer-body {
+  position: relative;
+  flex: 1 1 auto;
+  min-block-size: 0;
+  background: #E2E8F0;
+  overflow: auto;
+}
+
+.doc-viewer-iframe {
+  inline-size: 100%;
+  block-size: 100%;
+  border: 0;
+  display: block;
+  background: #FFFFFF;
+}
+
+.doc-viewer-iframe[hidden] {
+  display: none;
+}
+
+.doc-viewer-docx {
+  padding: 1.25rem;
+  min-block-size: 100%;
+}
+
+.doc-viewer-docx .docx-wrapper {
+  background: transparent;
+  padding: 0;
+}
+
+.doc-viewer-docx .docx-wrapper > section.docx {
+  box-shadow: var(--shadow-md);
+  margin-block-end: 1.25rem;
+  max-inline-size: 100%;
+}
+
+.doc-viewer-state {
+  min-block-size: 100%;
+  display: grid;
+  place-items: center;
+  padding: 2rem;
+}
+
+.doc-viewer-state[hidden] {
+  display: none;
+}
+
+.doc-empty-card {
+  max-inline-size: 36rem;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  padding: 2rem;
+  text-align: center;
+  box-shadow: var(--shadow-md);
+}
+
+.doc-empty-title {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--primary);
+  margin-block-end: 0.6rem;
+}
+
+.doc-empty-desc {
+  font-size: 0.94rem;
+  color: var(--text-secondary);
+}
+
+.doc-empty-hint {
+  font-size: 0.86rem;
+  color: var(--text-muted);
+  margin-block-end: 1.25rem;
+}
+
+.doc-local-picker {
+  cursor: pointer;
+}
+
+/* ==========================================================================
+   VIDEO DOCUMENTAL DESTACADO (PATRIMONIO NATURAL — CUEVAS DE MONCAGUA)
+   ========================================================================== */
+
+.field-item--video-showcase {
+  padding: clamp(1.35rem, 2.8vw, 2rem);
+  border-radius: var(--radius-lg);
+  border: 1px solid rgba(173, 204, 198, 0.36);
+  background:
+    radial-gradient(circle at 90% 10%, rgba(126, 168, 161, 0.18), transparent 44%),
+    radial-gradient(circle at 10% 90%, rgba(46, 107, 62, 0.2), transparent 45%),
+    linear-gradient(135deg, #132625 0%, #1B3634 52%, #1A3025 100%);
+  color: #FFFFFF;
+  box-shadow: var(--shadow-lg);
+  display: grid;
+  gap: 1.25rem;
+}
+
+.video-showcase__header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.video-showcase__badges {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.55rem;
+  margin-block-end: 0.65rem;
+}
+
+.video-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.28rem 0.78rem;
+  border-radius: var(--radius-pill);
+  background: #CFE3DF;
+  color: #142D2B;
+  font-size: 0.75rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.video-showcase__title {
+  font-family: var(--font-display);
+  font-size: clamp(1.28rem, 2.2vw, 1.65rem);
+  color: #FFFFFF;
+  margin-block-end: 0.45rem;
+}
+
+.video-showcase__desc {
+  color: rgba(235, 244, 242, 0.9);
+  font-size: 0.94rem;
+  max-inline-size: 46rem;
+  margin: 0;
+}
+
+.video-showcase__frame {
+  position: relative;
+  inline-size: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  border: 1.5px solid rgba(182, 209, 203, 0.36);
+  background: #0C1817;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.38);
+}
+
+.video-showcase__frame iframe,
+.video-showcase__frame video {
+  inline-size: 100%;
+  block-size: 100%;
+  border: 0;
+  display: block;
+}
+
+.video-showcase__credit {
+  font-size: 0.84rem;
+  color: rgba(236, 254, 255, 0.82);
+  margin: 0;
+}
+
+.video-showcase__credit .license-pill {
+  background: rgba(255, 255, 255, 0.16);
+  color: #FFFFFF;
+}
+
+/* ==========================================================================
+   GALERÍAS SIN RECORTE (NATURAL Y MUSEO — SIN BOTÓN AMPLIAR)
+   ========================================================================== */
+
+.natural-showcase {
+  display: grid;
+  gap: 1.15rem;
+  margin-block-end: 1rem;
+}
+
+.natural-vertical-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+  align-items: start;
+}
+
+@media (min-width: 48rem) {
+  .natural-vertical-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.museum-showcase-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.1rem;
+  align-items: start;
+  margin-block-end: 1rem;
+}
+
+@media (min-width: 46rem) {
+  .museum-showcase-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.photo-card {
+  margin: 0;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.photo-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+}
+
+.photo-card--natural {
+  border-color: var(--water-border);
+}
+
+.photo-card--cultural {
+  border-color: var(--cultural-border);
+}
+
+/* Mostrar cada fotografía 100 % completa en su proporción natural sin recortes */
+.photo-card img {
+  inline-size: 100%;
+  block-size: auto;
+  display: block;
+  object-fit: contain;
+  background: #0F172A;
+}
+
+.photo-card__caption {
+  padding: 0.82rem 1rem 0.92rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.22rem;
+  background: var(--bg-surface);
+  border-block-start: 1px solid var(--border-subtle);
+}
+
+.photo-card__caption strong {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  line-height: 1.38;
+}
+
+.photo-card__tag {
+  inline-size: fit-content;
+  font-size: 0.7rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  padding: 0.14rem 0.52rem;
+  border-radius: var(--radius-pill);
+}
+
+.photo-card__tag--natural {
+  background: var(--water-soft);
+  color: var(--water-deep);
+}
+
+.photo-card__tag--cultural {
+  background: var(--cultural-soft);
+  color: var(--cultural-deep);
+}
+
+.gallery-card.is-gallery-hidden {
+  display: none;
+}
+
+/* ==========================================================================
+   ENTREGABLES EN UNA SOLA COLUMNA CON VISOR INLINE DIRECTO (PDF / DOCX)
+   ========================================================================== */
+
+.stage-jump-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-block-start: 1.25rem;
+}
+
+.stage-jump-bar a {
+  color: #FFFFFF;
+  background: rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  text-decoration: none;
+  font-size: 0.8rem;
+  font-weight: 600;
+  padding: 0.36rem 0.8rem;
+  border-radius: var(--radius-pill);
+  transition: background-color 0.2s ease, transform 0.15s ease;
+}
+
+.stage-jump-bar a:hover {
+  background: rgba(255, 255, 255, 0.26);
+  transform: translateY(-1px);
+}
+
+.deliverables-stack {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2rem;
+  max-inline-size: 62rem;
+  margin-inline: auto;
+}
+
+.stage-doc-section {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  padding: clamp(1.35rem, 2.8vw, 2.1rem);
+  box-shadow: var(--shadow-md);
+  display: grid;
+  gap: 1.25rem;
+}
+
+.stage-doc-section--web {
+  border-block-start: 5px solid var(--primary);
+}
+
+.stage-doc-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-block-end: 1.05rem;
+  border-block-end: 1px solid var(--border-subtle);
+}
+
+.stage-doc-info {
+  flex: 1 1 24rem;
+  min-inline-size: 0;
+}
+
+.stage-meta-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin-block-end: 0.55rem;
+}
+
+.stage-doc-info h2 {
+  font-size: clamp(1.32rem, 2.2vw, 1.65rem);
+  color: var(--primary);
+  margin-block-end: 0.45rem;
+}
+
+.stage-doc-info p {
+  font-size: 0.94rem;
+  color: var(--text-secondary);
+}
+
+.stage-doc-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  flex-shrink: 0;
+}
+
+/* Visor embebido directo en la columna */
+.inline-doc-viewer {
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-md);
+  background: #E9EEF5;
+  overflow: hidden;
+  min-block-size: 11rem;
+}
+
+.inline-doc-viewer.is-loaded {
+  block-size: clamp(28rem, 66vh, 44rem);
+}
+
+.inline-doc-viewer--compact.is-loaded {
+  block-size: clamp(24rem, 56vh, 36rem);
+}
+
+.inline-doc-iframe {
+  inline-size: 100%;
+  block-size: 100%;
+  border: 0;
+  display: block;
+  background: #FFFFFF;
+}
+
+.inline-doc-docx {
+  inline-size: 100%;
+  block-size: 100%;
+  overflow: auto;
+  padding: 1rem;
+}
+
+.inline-doc-docx .docx-wrapper {
+  background: transparent;
+  padding: 0;
+}
+
+.inline-doc-docx .docx-wrapper > section.docx {
+  box-shadow: var(--shadow-sm);
+  margin-block-end: 1rem;
+  max-inline-size: 100%;
+}
+
+.inline-doc-status {
+  padding: 1.6rem 1.4rem;
+  text-align: center;
+  color: var(--text-muted);
+  font-size: 0.9rem;
+}
+
+.inline-doc-empty {
+  padding: 1.6rem 1.5rem;
+  background: var(--bg-page);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.inline-doc-empty__text {
+  flex: 1 1 20rem;
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+}
+
+.inline-doc-empty__text strong {
+  display: block;
+  color: var(--primary);
+  margin-block-end: 0.25rem;
+}
+
+.inline-doc-empty__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+/* Columna vertical para los 6 análisis de la Etapa 5 */
+.individual-stack {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+}
+
+.individual-doc-block {
+  background: var(--bg-page);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 1.15rem 1.25rem;
+  display: grid;
+  gap: 0.95rem;
+}
+
+.individual-doc-block__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.8rem;
+}
+
+.individual-doc-block__head h3 {
+  font-size: 1.12rem;
+  color: var(--primary);
+  margin: 0.25rem 0 0.2rem;
+}
+
+.self-eval-panel--embedded {
+  margin-block-start: 0.5rem;
+  box-shadow: none;
+  background: var(--bg-page);
+}
+
+.link-slot-card {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.15rem 1.35rem;
+  border-radius: var(--radius-md);
+  background: var(--primary-soft);
+  border: 1.5px solid var(--primary-border);
+}
+
+.link-slot-card__info {
+  flex: 1 1 20rem;
+  min-inline-size: 0;
+}
+
+.link-slot-card__label {
+  display: block;
+  font-size: 0.76rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--primary);
+  margin-block-end: 0.3rem;
+}
+
+.link-slot-card__url {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+/* ==========================================================================
+   COMPONENTES MULTIPÁGINA (CABECERAS DE SUBPÁGINA, RECORRIDO Y AUTOEVALUACIÓN)
+   ========================================================================== */
+
+.breadcrumb {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.8);
+  margin-block-end: 0.95rem;
+}
+
+.breadcrumb a {
+  color: #FFFFFF;
+  text-decoration: none;
+}
+
+.breadcrumb a:hover {
+  text-decoration: underline;
+}
+
+.page-hero {
+  position: relative;
+  color: #FFFFFF;
+  overflow: hidden;
+  padding-block: clamp(2.8rem, 5vw, 4.25rem) clamp(4.2rem, 6vw, 5.4rem);
+}
+
+.page-hero--natural .sheet-hero__bg {
+  background-image: url("img/fondos/cuevas-moncagua-ambiente.jpg");
+}
+
+.page-hero--cultural .sheet-hero__bg {
+  background-image: url("img/fondos/museo-oriente-ambiente.jpg");
+}
+
+.page-hero__inner {
+  position: relative;
+  z-index: 2;
+}
+
+.section-divider--natural {
+  color: #E7F5F4;
+}
+
+.ceramic-frieze--bottom {
+  inset-block-start: auto;
+  inset-block-end: 0;
+  z-index: 3;
+}
+
+.world-band--page {
+  padding-block: clamp(2.5rem, 4.5vw, 3.75rem) clamp(3.5rem, 5.5vw, 5rem);
+}
+
+.subpage-banner {
+  position: relative;
+  color: #FFFFFF;
+  overflow: hidden;
+  padding-block: clamp(2.75rem, 5vw, 4rem);
+}
+
+.subpage-banner--institutional {
+  background: linear-gradient(125deg, var(--primary-dark) 0%, var(--primary) 55%, #164E63 100%);
+}
+
+.subpage-banner__inner {
+  position: relative;
+  z-index: 2;
+  max-inline-size: 56rem;
+}
+
+.subpage-banner h1 {
+  color: #FFFFFF;
+  font-size: clamp(1.9rem, 3.4vw, 2.75rem);
+  margin-block-end: 0.75rem;
+}
+
+.subpage-lead {
+  color: rgba(248, 250, 252, 0.9);
+  font-size: 1.04rem;
+  margin: 0;
+}
+
+/* Tarjetas de acceso al recorrido en index.html */
+.route-cards-grid {
+  margin-block-start: 2.25rem;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15.5rem), 1fr));
+  gap: 1rem;
+}
+
+.route-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 1.25rem;
+  text-decoration: none;
+  color: var(--text-primary);
+  box-shadow: var(--shadow-xs);
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+.route-card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-md);
+  border-color: var(--primary-border);
+}
+
+.route-card--accent {
+  background: linear-gradient(135deg, var(--primary-soft) 0%, #FFFFFF 100%);
+  border-color: var(--primary-border);
+}
+
+.route-card__kicker {
+  font-size: 0.72rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--primary);
+}
+
+.route-card strong {
+  font-family: var(--font-display);
+  font-size: 1.12rem;
+  color: var(--primary);
+}
+
+.route-card span:last-child {
+  font-size: 0.87rem;
+  color: var(--text-secondary);
+}
+
+/* Paginador anterior / siguiente al final de cada página */
+.page-pager {
+  margin-block-start: 2.5rem;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+}
+
+@media (min-width: 44rem) {
+  .page-pager {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.pager-link {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 1.15rem 1.35rem;
+  text-decoration: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  box-shadow: var(--shadow-xs);
+  transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+}
+
+.pager-link:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+  border-color: var(--primary-border);
+}
+
+.pager-link--natural {
+  border-inline-start: 4px solid var(--water-bright);
+}
+
+.pager-link--cultural {
+  border-inline-start: 4px solid var(--cultural);
+}
+
+.pager-label {
+  font-size: 0.76rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-muted);
+}
+
+.pager-link strong {
+  font-family: var(--font-display);
+  font-size: 1.08rem;
+  color: var(--primary);
+}
+
+/* Tabla de autoevaluación del equipo (Etapa 6) */
+.self-eval-panel {
+  margin-block-start: 2.25rem;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  padding: clamp(1.35rem, 2.8vw, 2.1rem);
+  box-shadow: var(--shadow-sm);
+}
+
+.self-eval-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-block-end: 1.35rem;
+}
+
+.self-eval-header h2 {
+  font-size: 1.45rem;
+  color: var(--primary);
+  margin-block-end: 0.35rem;
+}
+
+.self-eval-sub {
+  font-size: 0.92rem;
+  color: var(--text-secondary);
+  max-inline-size: 46rem;
+  margin: 0;
+}
+
+.table-scroll {
+  overflow-x: auto;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  margin-block-end: 1.35rem;
+}
+
+.eval-table {
+  inline-size: 100%;
+  border-collapse: collapse;
+  font-size: 0.92rem;
+}
+
+.eval-table th,
+.eval-table td {
+  padding: 0.85rem 1rem;
+  text-align: start;
+  border-block-end: 1px solid var(--border-subtle);
+}
+
+.eval-table thead th {
+  background: var(--primary);
+  color: #FFFFFF;
+  font-weight: 700;
+  font-size: 0.82rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.eval-table tbody tr:nth-child(even) {
+  background: var(--bg-page);
+}
+
+.pct-pill {
+  display: inline-block;
+  font-weight: 800;
+  font-size: 0.82rem;
+  padding: 0.18rem 0.6rem;
+  border-radius: var(--radius-pill);
+  background: #DCFCE7;
+  color: #166534;
+}
+
+.eval-reflection {
+  padding: 1.15rem 1.3rem;
+  border-radius: var(--radius-md);
+  background: var(--primary-soft);
+  border-inline-start: 4px solid var(--primary);
+}
+
+.eval-reflection h3 {
+  font-family: var(--font-sans);
+  font-size: 0.96rem;
+  font-weight: 700;
+  color: var(--primary);
+  margin-block-end: 0.45rem;
+}
+
+.eval-reflection p {
+  font-size: 0.94rem;
+  color: var(--text-secondary);
+}
+
+/* ==========================================================================
+   FOOTER Y LIGHTBOX NATIVO <dialog>
+   ========================================================================== */
+
+.site-footer {
+  background: var(--obsidian);
+  color: rgba(255, 255, 255, 0.82);
+  padding-block: 1.85rem;
+  font-size: 0.9rem;
+}
+
+.footer-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.site-footer strong {
+  color: #FFFFFF;
+}
+
+.back-to-top {
+  color: #FFFFFF;
+  font-weight: 600;
+  text-decoration: none;
+  padding: 0.44rem 0.95rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  transition: background-color 0.2s ease;
+}
+
+.back-to-top:hover {
+  background: rgba(255, 255, 255, 0.14);
+  color: #FFFFFF;
+}
+
+/* Modal nativo <dialog> con entrada suave */
+.lightbox-dialog {
+  padding: 0;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: var(--radius-lg);
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  inline-size: min(92dvw, 60rem);
+  max-block-size: 90dvh;
+  box-shadow: var(--shadow-lg);
+  overflow: auto;
+}
+
+.lightbox-dialog:modal {
+  overscroll-behavior: contain;
+}
+
+.lightbox-dialog::backdrop {
+  background: rgba(15, 23, 42, 0.78);
+  backdrop-filter: blur(6px);
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .lightbox-dialog[open] {
+    transition: opacity 0.24s ease, transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  @starting-style {
+    .lightbox-dialog[open] {
+      opacity: 0;
+      transform: scale(0.96) translateY(8px);
+    }
+  }
+}
+
+.lightbox-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.95rem 1.3rem;
+  border-block-end: 1px solid var(--border-subtle);
+}
+
+.lightbox-title {
+  font-size: 1.05rem;
+  margin: 0;
+  color: var(--primary);
+}
+
+.lightbox-close {
+  padding: 0.42rem 0.9rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-strong);
+  background: var(--bg-page);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  font-size: 0.85rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.lightbox-close:hover {
+  background: var(--primary-soft);
+  color: var(--primary);
+}
+
+.lightbox-figure {
+  margin: 0;
+  padding: 1.15rem 1.3rem 1.4rem;
+}
+
+.lightbox-figure img {
+  inline-size: 100%;
+  max-block-size: 67dvh;
+  object-fit: contain;
+  border-radius: var(--radius-sm);
+  background: #0F172A;
+}
+
+.lightbox-figure figcaption {
+  margin-block-start: 0.9rem;
+  font-size: 0.93rem;
+  color: var(--text-secondary);
+}
+
+.toast-status {
+  position: fixed;
+  inset-block-end: 1.25rem;
+  inset-inline-end: 1.25rem;
+  z-index: 1500;
+  background: var(--obsidian);
+  color: #FFFFFF;
+  padding: 0.72rem 1.15rem;
+  border-radius: var(--radius-pill);
+  font-size: 0.88rem;
+  font-weight: 600;
+  box-shadow: var(--shadow-lg);
+}
+
+[data-catalog-item].is-filtered-out {
+  display: none;
+}
+
+/* ==========================================================================
+   INMERSIÓN PROFUNDA POR MUNDO:
+   1) .page-natural  -> Balneario, Cuevas Volcánicas, Manantiales y Olas
+   2) .page-cultural -> Sala de Museo, Cerámica de Quelepa, Bronce y Vitrinas
+   ========================================================================== */
+
+/* --- Franja sensorial de 4 hitos debajo del Hero en ambas páginas --- */
+.sensory-strip {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14.5rem), 1fr));
+  gap: 1rem;
+  margin-block-end: 2.2rem;
+}
+
+.sensory-card {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  padding: 1.05rem 1.15rem;
+  border-radius: var(--radius-md);
+  backdrop-filter: blur(12px);
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease, border-color 0.3s ease;
+}
+
+.sensory-card:hover {
+  transform: translateY(-4px);
+}
+
+.sensory-card__icon {
+  inline-size: 2.85rem;
+  block-size: 2.85rem;
+  border-radius: 0.85rem;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.sensory-card strong {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 1.02rem;
+  line-height: 1.25;
+  margin-block-end: 0.15rem;
+}
+
+.sensory-card span:last-child {
+  display: block;
+  font-size: 0.8rem;
+  line-height: 1.35;
+}
+
+/* --------------------------------------------------------------------------
+   MUNDO 1: PATRIMONIO NATURAL — BALNEARIO / CUEVAS / MANANTIAL MINERAL
+   (Paleta orgánica de jade de río, basalto húmedo, musgo y piedra caliza)
+   -------------------------------------------------------------------------- */
+
+body.page-natural {
+  background-color: #122120;
+}
+
+body.page-natural .site-header {
+  background: rgba(17, 32, 31, 0.92);
+  border-block-end-color: rgba(168, 201, 195, 0.24);
+  box-shadow: 0 8px 28px rgba(5, 12, 12, 0.36);
+}
+
+body.page-natural .logo-emblem {
+  background: linear-gradient(135deg, #2B5E5A, #2E6B3E);
+  box-shadow: 0 4px 14px rgba(18, 42, 40, 0.45);
+}
+
+body.page-natural .logo-title {
+  color: #F2F7F5;
+}
+
+body.page-natural .logo-subtitle {
+  color: #A8C8C2;
+}
+
+body.page-natural .site-header.is-wide .nav-link {
+  color: rgba(238, 245, 243, 0.88);
+}
+
+body.page-natural .site-header.is-wide .nav-link:hover,
+body.page-natural .site-header.is-wide .nav-link[aria-current="page"],
+body.page-natural .site-header.is-wide .nav-link[aria-current="location"] {
+  background: rgba(143, 184, 176, 0.16);
+  color: #FFFFFF;
+  border-color: rgba(175, 207, 201, 0.42);
+}
+
+body.page-natural .menu-button {
+  background: rgba(43, 94, 90, 0.36);
+  color: #F2F7F5;
+  border-color: rgba(175, 207, 201, 0.38);
+}
+
+/* Rayos de sol natural filtrándose entre ceibas y boca de cueva */
+.grotto-sunbeams {
+  position: absolute;
+  inset: -25% -10%;
+  background:
+    repeating-linear-gradient(
+      118deg,
+      transparent 0%,
+      transparent 11%,
+      rgba(196, 220, 214, 0.08) 13%,
+      rgba(242, 236, 216, 0.07) 15%,
+      transparent 18%
+    );
+  pointer-events: none;
+  mix-blend-mode: screen;
+}
+
+/* Burbujas discretas y espaciadas de nacimiento de agua en el Hero */
+.spring-bubbles {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.spring-bubbles span {
+  position: absolute;
+  inset-block-end: -1.5rem;
+  border-radius: 50%;
+  background: radial-gradient(circle at 32% 32%, rgba(255, 255, 255, 0.68), rgba(168, 204, 198, 0.18) 62%, transparent);
+  border: 1px solid rgba(198, 222, 217, 0.34);
+  opacity: 0;
+}
+
+.spring-bubbles span:nth-child(1) { inset-inline-start: 14%; inline-size: 9px;  block-size: 9px;  --dur: 17s; --del: 1s; }
+.spring-bubbles span:nth-child(2) { inset-inline-start: 38%; inline-size: 11px; block-size: 11px; --dur: 22s; --del: 6s; }
+.spring-bubbles span:nth-child(3) { inset-inline-start: 67%; inline-size: 8px;  block-size: 8px;  --dur: 19s; --del: 3s; }
+.spring-bubbles span:nth-child(4) { inset-inline-start: 88%; inline-size: 10px; block-size: 10px; --dur: 24s; --del: 10s; }
+
+/* Olas multicapa en movimiento en la base del Hero Natural */
+.animated-waves {
+  position: absolute;
+  inset-block-end: -1px;
+  inset-inline: 0;
+  z-index: 3;
+  line-height: 0;
+  pointer-events: none;
+}
+
+.waves-svg {
+  inline-size: 100%;
+  block-size: clamp(3rem, 6.5vw, 5.2rem);
+}
+
+.wave-layer-1 { fill: rgba(168, 204, 198, 0.25); }
+.wave-layer-2 { fill: rgba(74, 124, 119, 0.48); }
+.wave-layer-3 { fill: #152827; }
+
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes sway-sunbeams {
+    0%, 100% { transform: translateX(-2%) rotate(-1deg); opacity: 0.72; }
+    50%      { transform: translateX(2%) rotate(1deg);   opacity: 1; }
+  }
+
+  @keyframes rise-bubble {
+    0%   { transform: translate3d(0, 0, 0) scale(0.7); opacity: 0; }
+    22%  { opacity: 0.36; }
+    78%  { opacity: 0.24; }
+    100% { transform: translate3d(14px, -380px, 0) scale(1.08); opacity: 0; }
+  }
+
+  @keyframes rise-ambient-bubble {
+    0%   { transform: translate3d(0, 0, 0) scale(0.75); opacity: 0; }
+    20%  { opacity: 0.28; }
+    80%  { opacity: 0.18; }
+    100% { transform: translate3d(16px, -78dvh, 0) scale(1.08); opacity: 0; }
+  }
+
+  @keyframes move-forever {
+    0%   { transform: translate3d(-90px, 0, 0); }
+    100% { transform: translate3d(85px, 0, 0); }
+  }
+
+  .grotto-sunbeams {
+    animation: sway-sunbeams 16s ease-in-out infinite;
+  }
+
+  .spring-bubbles span {
+    animation: rise-bubble var(--dur, 10s) ease-in infinite var(--del, 0s);
+  }
+
+  .waves-parallax > use {
+    animation: move-forever 14s cubic-bezier(0.55, 0.5, 0.45, 0.5) infinite;
+  }
+  .waves-parallax > .wave-layer-1 { animation-duration: 8s;  animation-delay: -2s; }
+  .waves-parallax > .wave-layer-2 { animation-duration: 13s; animation-delay: -4s; }
+  .waves-parallax > .wave-layer-3 { animation-duration: 20s; animation-delay: -5s; }
+}
+
+.page-hero--natural {
+  padding-block-end: clamp(5.2rem, 8vw, 7rem);
+}
+
+/* Fondo inmersivo tipo poza mineral y basalto húmedo */
+.page-natural .world-band--natural {
+  position: relative;
+  overflow: clip;
+  background:
+    radial-gradient(circle at 14% 12%, rgba(122, 165, 158, 0.16), transparent 38%),
+    radial-gradient(circle at 86% 38%, rgba(62, 114, 84, 0.15), transparent 42%),
+    radial-gradient(circle at 22% 76%, rgba(84, 134, 128, 0.16), transparent 44%),
+    linear-gradient(180deg, #152827 0%, #1B3331 35%, #19302B 70%, #11201F 100%);
+  padding-block-start: 1.75rem;
+}
+
+.world-band__content {
+  position: relative;
+  z-index: 2;
+}
+
+/* Capa ambiental discreta detrás de las tarjetas (nunca interfiere con la lectura) */
+.natural-spring-underlay {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.ambient-stream-ribbons {
+  position: absolute;
+  inset-block: 0;
+  inset-inline: -8%;
+  inline-size: 116%;
+  block-size: 100%;
+  color: rgba(168, 204, 198, 0.13);
+  transform: translate3d(calc(var(--stream-scroll-x, 0px) * 0.45), 0, 0);
+  will-change: transform;
+}
+
+.stream-ribbon--b {
+  stroke-dasharray: 14 18;
+  opacity: 0.75;
+}
+
+/* Burbujas muy ocasionales en los márgenes oscuros del nacimiento */
+.ambient-spring-bubbles {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.ambient-spring-bubbles span {
+  position: absolute;
+  inset-block-end: -1.5rem;
+  border-radius: 50%;
+  background: radial-gradient(circle at 32% 32%, rgba(242, 248, 246, 0.62), rgba(168, 204, 198, 0.15) 65%, transparent);
+  border: 1px solid rgba(188, 214, 208, 0.28);
+  opacity: 0;
+}
+
+.ambient-spring-bubbles span:nth-child(1) { inset-inline-start: 4.5%;  inline-size: 8px;  block-size: 8px;  --adur: 21s; --adel: 2s; }
+.ambient-spring-bubbles span:nth-child(2) { inset-inline-start: 9.5%;  inline-size: 10px; block-size: 10px; --adur: 27s; --adel: 11s; }
+.ambient-spring-bubbles span:nth-child(3) { inset-inline-start: 50%;   inline-size: 7px;  block-size: 7px;  --adur: 29s; --adel: 6s; }
+.ambient-spring-bubbles span:nth-child(4) { inset-inline-start: 90.5%; inline-size: 9px;  block-size: 9px;  --adur: 23s; --adel: 4s; }
+.ambient-spring-bubbles span:nth-child(5) { inset-inline-start: 95.5%; inline-size: 11px; block-size: 11px; --adur: 31s; --adel: 16s; }
+
+/* Corriente de agua sutil que fluye en la base de la pantalla al desplazarse */
+.natural-bottom-current {
+  position: fixed;
+  inset-block-end: 0;
+  inset-inline: 0;
+  z-index: 24;
+  line-height: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.55s ease;
+  mask-image: linear-gradient(to top, rgba(0, 0, 0, 0.85) 0%, rgba(0, 0, 0, 0.42) 56%, transparent 100%);
+}
+
+.natural-bottom-current.is-active {
+  opacity: 1;
+}
+
+.natural-bottom-current__track {
+  inline-size: 128%;
+  margin-inline-start: -14%;
+  transform: translate3d(var(--stream-scroll-x, 0px), 0, 0);
+  will-change: transform;
+}
+
+.bottom-current-svg {
+  inline-size: 100%;
+  block-size: clamp(1.75rem, 3vw, 2.45rem);
+}
+
+.current-wave-1 {
+  fill: rgba(168, 204, 198, 0.17);
+}
+
+.current-wave-2 {
+  fill: rgba(46, 100, 96, 0.3);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .ambient-spring-bubbles span {
+    animation: rise-ambient-bubble var(--adur, 24s) ease-in-out infinite var(--adel, 0s);
+  }
+
+  .current-waves-flow > .current-wave-1 {
+    animation: move-forever 18s linear infinite;
+  }
+
+  .current-waves-flow > .current-wave-2 {
+    animation: move-forever 26s linear infinite reverse;
+  }
+}
+
+.sensory-card--natural {
+  background: rgba(20, 39, 38, 0.78);
+  border: 1px solid rgba(168, 201, 195, 0.28);
+  color: #F0F6F4;
+  box-shadow: 0 14px 32px rgba(5, 14, 14, 0.32);
+}
+
+.sensory-card--natural:hover {
+  border-color: rgba(186, 214, 208, 0.58);
+  box-shadow: 0 18px 36px rgba(8, 20, 20, 0.42);
+}
+
+.sensory-card--natural .sensory-card__icon {
+  background: linear-gradient(135deg, rgba(61, 115, 109, 0.34), rgba(46, 107, 62, 0.3));
+  border: 1px solid rgba(173, 204, 198, 0.38);
+  color: #BDD8D2;
+}
+
+.sensory-card--natural strong {
+  color: #FFFFFF;
+}
+
+.sensory-card--natural span:last-child {
+  color: rgba(213, 230, 226, 0.86);
+}
+
+/* Separar la ficha natural en pabellones de piedra caliza clara y agua */
+.page-natural .technical-sheet--natural {
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+  overflow: visible;
+  display: grid;
+  gap: 2.15rem;
+}
+
+.page-natural .sheet-presentation-zone--natural-a,
+.page-natural .sheet-presentation-zone--natural-b,
+.page-natural #nat-bloque-4 {
+  background: linear-gradient(165deg, #FAF9F5 0%, #EFF4F2 100%);
+  border: 1.5px solid rgba(166, 196, 190, 0.54);
+  border-radius: 1.35rem;
+  box-shadow:
+    0 26px 58px rgba(5, 15, 15, 0.44),
+    inset 0 1px 0 rgba(255, 255, 255, 0.92);
+  overflow: hidden;
+}
+
+.page-natural .zone-banner--water {
+  background: linear-gradient(90deg, #214D4A 0%, #2D615A 100%);
+  border-block-end: 1px solid rgba(255, 255, 255, 0.18);
+}
+
+.page-natural .zone-banner--water .zone-pill--water,
+.page-natural .zone-banner--water .zone-hint {
+  color: #F4F8F7;
+}
+
+.page-natural .zone-banner--earth {
+  background: linear-gradient(90deg, #243D32 0%, #1F4742 100%);
+  border-block-end: 1px solid rgba(186, 214, 208, 0.2);
+}
+
+.page-natural .zone-banner--earth .zone-pill--earth {
+  color: #DFECE8;
+}
+
+/* Tarjetas de campo con reflejo mineral suave */
+.page-natural .field-item--natural {
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(420px circle at var(--mx, 50%) var(--my, 0%), rgba(92, 145, 138, 0.12), transparent 65%),
+    linear-gradient(145deg, #FDFCF9 0%, #F3F7F5 100%);
+  border: 1px solid #C6D8D4;
+  box-shadow: 0 6px 18px rgba(18, 44, 42, 0.06);
+  transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.26s ease, box-shadow 0.26s ease;
+}
+
+.page-natural .field-item--natural:hover {
+  transform: translateY(-3px);
+  border-color: #5C8E88;
+  box-shadow: 0 14px 28px rgba(24, 58, 55, 0.12);
+}
+
+.page-natural .technical-sheet--natural .field-num {
+  background: linear-gradient(135deg, #265955, #2E6B47);
+  color: #FFFFFF;
+  box-shadow: 0 4px 10px rgba(24, 58, 55, 0.26);
+}
+
+.page-natural .photo-card--natural {
+  border: 1.5px solid #9ABAB3;
+  box-shadow: 0 14px 30px rgba(12, 32, 30, 0.16);
+}
+
+.page-natural .photo-card--natural img {
+  background: #0F1D1C;
+}
+
+.page-natural .photo-card--natural .photo-card__caption {
+  background: linear-gradient(135deg, #172D2B 0%, #203D3A 100%);
+  border-block-start-color: rgba(168, 201, 195, 0.28);
+}
+
+.page-natural .photo-card--natural .photo-card__caption strong {
+  color: #F2F7F5;
+}
+
+.page-natural .photo-card__tag--natural {
+  background: rgba(143, 184, 176, 0.2);
+  color: #CDE2DD;
+  border: 1px solid rgba(173, 204, 198, 0.35);
+}
+
+.page-natural .pager-link {
+  background: rgba(19, 36, 35, 0.86);
+  border-color: rgba(168, 201, 195, 0.3);
+  backdrop-filter: blur(10px);
+}
+
+.page-natural .pager-link:hover {
+  border-color: #9EC0B9;
+  box-shadow: 0 16px 34px rgba(8, 20, 20, 0.36);
+}
+
+.page-natural .pager-label {
+  color: #A8C8C2;
+}
+
+.page-natural .pager-link strong {
+  color: #FFFFFF;
+}
+
+/* --------------------------------------------------------------------------
+   MUNDO 2: PATRIMONIO CULTURAL — MUSEO / RELOJERÍA DEL TIEMPO / ARQUEOLOGÍA
+   (Paleta orgánica de nogal oscuro, latón antiguo cepillado, arcilla y lino)
+   -------------------------------------------------------------------------- */
+
+body.page-cultural {
+  background-color: #171412;
+}
+
+body.page-cultural .site-header {
+  background: rgba(24, 20, 17, 0.93);
+  border-block-end-color: rgba(196, 170, 125, 0.28);
+  box-shadow: 0 8px 28px rgba(8, 6, 4, 0.48);
+}
+
+body.page-cultural .logo-emblem {
+  background: linear-gradient(135deg, #9A7B4F, #753B26);
+  box-shadow: 0 4px 14px rgba(20, 14, 10, 0.5);
+}
+
+body.page-cultural .logo-title {
+  color: #F4EFE6;
+}
+
+body.page-cultural .logo-subtitle {
+  color: #CBB38C;
+}
+
+body.page-cultural .site-header.is-wide .nav-link {
+  color: rgba(244, 239, 230, 0.86);
+}
+
+body.page-cultural .site-header.is-wide .nav-link:hover,
+body.page-cultural .site-header.is-wide .nav-link[aria-current="page"],
+body.page-cultural .site-header.is-wide .nav-link[aria-current="location"] {
+  background: rgba(184, 151, 98, 0.18);
+  color: #FFFFFF;
+  border-color: rgba(203, 179, 140, 0.46);
+}
+
+body.page-cultural .menu-button {
+  background: rgba(140, 74, 50, 0.32);
+  color: #F4EFE6;
+  border-color: rgba(203, 179, 140, 0.4);
+}
+
+.page-hero--cultural {
+  padding-block-end: clamp(5.6rem, 8.2vw, 7.2rem);
+}
+
+/* Mecanismo de relojería histórica (latón antiguo animado en el Hero Cultural) */
+.museum-horology {
+  position: absolute;
+  inset-block-start: 47%;
+  inset-inline-end: clamp(-4.5rem, 2.5vw, 3.5rem);
+  transform: translateY(-50%);
+  inline-size: clamp(19rem, 40vw, 31rem);
+  aspect-ratio: 1;
+  color: #D2BA91;
+  opacity: 0.22;
+  pointer-events: none;
+  z-index: 1;
+  filter: drop-shadow(0 0 22px rgba(196, 170, 125, 0.16));
+}
+
+@media (min-width: 58rem) {
+  .museum-horology {
+    opacity: 0.36;
+  }
+}
+
+.horology-dial-svg {
+  inline-size: 100%;
+  block-size: 100%;
+  overflow: visible;
+}
+
+.gear-spin-cw,
+.gear-spin-ccw,
+.balance-wheel {
+  transform-box: fill-box;
+  transform-origin: 50% 50%;
+}
+
+.clock-hand-hour,
+.clock-hand-minute,
+.clock-hand-second {
+  transform-box: view-box;
+  transform-origin: 50% 50%;
+}
+
+.clock-hand-hour {
+  transform: rotate(-54deg);
+}
+
+.clock-hand-minute {
+  transform: rotate(62deg);
+}
+
+/* Horizonte cronométrico en la base del Hero Cultural (contraparte de las olas) */
+.horology-horizon {
+  position: absolute;
+  inset-block-end: 0;
+  inset-inline: 0;
+  z-index: 3;
+  background: linear-gradient(180deg, rgba(22, 18, 15, 0.86) 0%, rgba(26, 21, 18, 0.96) 100%);
+  border-block-start: 1px solid rgba(196, 170, 125, 0.38);
+  border-block-end: 1px solid rgba(196, 170, 125, 0.2);
+  backdrop-filter: blur(8px);
+}
+
+/* Aguja central de lectura de cronómetro */
+.horology-horizon::before {
+  content: "";
+  position: absolute;
+  inset-block-start: -5px;
+  inset-inline-start: 50%;
+  transform: translateX(-50%) rotate(45deg);
+  inline-size: 9px;
+  block-size: 9px;
+  background: #D2BA91;
+  border: 1px solid #181411;
+  box-shadow: 0 0 10px rgba(210, 186, 145, 0.55);
+  z-index: 4;
+  pointer-events: none;
+}
+
+/* Escala graduada milimétrica de relojería */
+.horology-ticks {
+  block-size: 8px;
+  background-image:
+    repeating-linear-gradient(
+      90deg,
+      rgba(210, 186, 145, 0.65) 0 1.5px,
+      transparent 1.5px 60px
+    ),
+    repeating-linear-gradient(
+      90deg,
+      rgba(210, 186, 145, 0.28) 0 1px,
+      transparent 1px 12px
+    );
+  border-block-end: 1px solid rgba(196, 170, 125, 0.16);
+}
+
+.horology-marquee {
+  display: flex;
+  overflow: hidden;
+  user-select: none;
+  padding-block: 0.56rem;
+  mask-image: linear-gradient(90deg, transparent 0%, #000000 8%, #000000 92%, transparent 100%);
+}
+
+.horology-marquee__track {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+  white-space: nowrap;
+  font-size: 0.77rem;
+  letter-spacing: 0.045em;
+  text-transform: uppercase;
+  color: rgba(235, 226, 210, 0.88);
+}
+
+.horology-marquee__track strong {
+  color: #DFC9A3;
+  font-weight: 700;
+}
+
+.horology-sep {
+  color: #A88B5C;
+  margin-inline: 1.15rem;
+  font-size: 0.72rem;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes horology-cw {
+    from { transform: rotate(0deg); }
+    to   { transform: rotate(360deg); }
+  }
+
+  @keyframes horology-ccw {
+    from { transform: rotate(0deg); }
+    to   { transform: rotate(-360deg); }
+  }
+
+  @keyframes horology-balance {
+    0%, 100% { transform: rotate(-30deg); }
+    50%      { transform: rotate(30deg); }
+  }
+
+  @keyframes horology-hand-hour {
+    from { transform: rotate(-54deg); }
+    to   { transform: rotate(306deg); }
+  }
+
+  @keyframes horology-hand-minute {
+    from { transform: rotate(62deg); }
+    to   { transform: rotate(422deg); }
+  }
+
+  @keyframes horology-timeline {
+    from { transform: translate3d(0, 0, 0); }
+    to   { transform: translate3d(-100%, 0, 0); }
+  }
+
+  .gear-spin-cw {
+    animation: horology-cw 56s linear infinite;
+  }
+
+  .gear-spin-ccw {
+    animation: horology-ccw 31s linear infinite;
+  }
+
+  .balance-wheel {
+    animation: horology-balance 1.8s ease-in-out infinite;
+  }
+
+  .clock-hand-hour {
+    animation: horology-hand-hour 720s linear infinite;
+  }
+
+  .clock-hand-minute {
+    animation: horology-hand-minute 120s linear infinite;
+  }
+
+  /* Pulso mecánico de escape segundo a segundo */
+  .clock-hand-second {
+    animation: horology-cw 60s steps(60, end) infinite;
+  }
+
+  .horology-marquee__track {
+    animation: horology-timeline 46s linear infinite;
+  }
+
+  .horology-horizon:hover .horology-marquee__track {
+    animation-play-state: paused;
+  }
+}
+
+/* Corredor arquitectónico de museo con nogal oscuro y luz de galería */
+.page-cultural .world-band--cultural {
+  background:
+    radial-gradient(circle at 20% 10%, rgba(166, 134, 86, 0.13), transparent 38%),
+    radial-gradient(circle at 82% 42%, rgba(140, 74, 50, 0.14), transparent 42%),
+    radial-gradient(circle at 30% 80%, rgba(166, 134, 86, 0.1), transparent 44%),
+    linear-gradient(180deg, #1A1613 0%, #231D19 35%, #1E1915 70%, #151210 100%);
+  padding-block-start: 2rem;
+}
+
+.sensory-card--cultural {
+  background: rgba(34, 28, 24, 0.86);
+  border: 1px solid rgba(196, 170, 125, 0.32);
+  color: #F2ECE1;
+  box-shadow: 0 14px 32px rgba(8, 6, 4, 0.45);
+}
+
+.sensory-card--cultural:hover {
+  border-color: rgba(214, 190, 150, 0.62);
+  box-shadow: 0 18px 36px rgba(10, 8, 6, 0.55);
+}
+
+.sensory-card--cultural .sensory-card__icon {
+  background: linear-gradient(135deg, rgba(163, 132, 84, 0.28), rgba(117, 59, 38, 0.36));
+  border: 1px solid rgba(203, 179, 140, 0.42);
+  color: #DFC9A3;
+}
+
+.sensory-card--cultural strong {
+  color: #FAF6EE;
+}
+
+.sensory-card--cultural span:last-child {
+  color: rgba(226, 214, 193, 0.84);
+}
+
+/* Separar la ficha cultural en Salas de Exhibición con lino, terracota y herrajes de latón */
+.page-cultural .technical-sheet--cultural {
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+  overflow: visible;
+  display: grid;
+  gap: 2.25rem;
+}
+
+.page-cultural .technical-sheet--cultural > .sheet-block {
+  position: relative;
+  background-color: #FAF7F1;
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180' viewBox='0 0 180 180'%3E%3Cg fill='none' stroke='%239C7E50' stroke-opacity='0.09'%3E%3Ccircle cx='148' cy='32' r='56' stroke-width='1'/%3E%3Ccircle cx='148' cy='32' r='46' stroke-width='3' stroke-dasharray='4 6'/%3E%3Ccircle cx='148' cy='32' r='28' stroke-width='1'/%3E%3Cline x1='148' y1='-14' x2='148' y2='78' stroke-width='0.8'/%3E%3Cline x1='102' y1='32' x2='194' y2='32' stroke-width='0.8'/%3E%3C/g%3E%3C/svg%3E"),
+    radial-gradient(circle at 96% 4%, rgba(163, 132, 84, 0.08), transparent 34%),
+    linear-gradient(160deg, #FCFBF7 0%, #F3EDE2 100%);
+  background-repeat: no-repeat, no-repeat, no-repeat;
+  background-position: top right, center, center;
+  border: 1.5px solid #C6B294;
+  border-block-start: 6px solid #7A3E29;
+  border-radius: 1.15rem;
+  box-shadow:
+    0 28px 64px rgba(8, 6, 4, 0.56),
+    inset 0 0 0 5px rgba(163, 132, 84, 0.06);
+}
+
+/* Esquinas de latón antiguo estilo vitrina de museo */
+.page-cultural .technical-sheet--cultural > .sheet-block::before,
+.page-cultural .technical-sheet--cultural > .sheet-block::after {
+  content: "";
+  position: absolute;
+  inline-size: 18px;
+  block-size: 18px;
+  border-color: #9A7B4F;
+  border-style: solid;
+  pointer-events: none;
+  opacity: 0.65;
+}
+
+.page-cultural .technical-sheet--cultural > .sheet-block::before {
+  inset-block-start: 10px;
+  inset-inline-start: 10px;
+  border-width: 2px 0 0 2px;
+}
+
+.page-cultural .technical-sheet--cultural > .sheet-block::after {
+  inset-block-end: 10px;
+  inset-inline-end: 10px;
+  border-width: 0 2px 2px 0;
+}
+
+/* Placas curatoriales sobre papel algodón con reflejo cálido sutil */
+.page-cultural .field-item--cultural {
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(420px circle at var(--mx, 50%) var(--my, 0%), rgba(163, 132, 84, 0.12), transparent 65%),
+    linear-gradient(145deg, #FDFCF9 0%, #F5EFE5 100%);
+  border: 1px solid #D8CBB7;
+  box-shadow: 0 6px 18px rgba(42, 30, 20, 0.06);
+  transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.26s ease, box-shadow 0.26s ease;
+}
+
+.page-cultural .field-item--cultural:hover {
+  transform: translateY(-3px);
+  border-color: #9E7E50;
+  box-shadow: 0 14px 28px rgba(58, 40, 26, 0.13);
+}
+
+.page-cultural .technical-sheet--cultural .field-num {
+  background: linear-gradient(135deg, #8C4A32, #5C2E1E);
+  color: #F6F0E6;
+  box-shadow: 0 4px 10px rgba(72, 36, 22, 0.28);
+}
+
+/* Vitrinas y cédulas museográficas en carbón-nogal y latón mate */
+.page-cultural .photo-card--cultural {
+  border: 1.5px solid #A88D63;
+  background: #171411;
+  box-shadow: 0 16px 34px rgba(14, 11, 8, 0.24);
+}
+
+.page-cultural .photo-card--cultural img {
+  background: #13100E;
+}
+
+.page-cultural .photo-card--cultural .photo-card__caption {
+  background: linear-gradient(135deg, #211C18 0%, #2C241E 100%);
+  border-block-start: 1px solid rgba(196, 170, 125, 0.32);
+}
+
+.page-cultural .photo-card--cultural .photo-card__caption strong {
+  color: #F7F3EB;
+}
+
+.page-cultural .photo-card__tag--cultural {
+  background: rgba(163, 132, 84, 0.22);
+  color: #DFC9A3;
+  border: 1px solid rgba(203, 179, 140, 0.38);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes vitrine-reveal {
+    from {
+      opacity: 0;
+      transform: translateY(14px) scale(0.98);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+  }
+
+  .gallery-card.is-entering {
+    animation: vitrine-reveal 0.42s cubic-bezier(0.22, 1, 0.36, 1) both;
+    animation-delay: calc(var(--card-idx, 0) * 45ms);
+  }
+}
+
+.page-cultural .pager-link {
+  background: rgba(31, 26, 22, 0.88);
+  border-color: rgba(196, 170, 125, 0.34);
+  backdrop-filter: blur(10px);
+}
+
+.page-cultural .pager-link:hover {
+  border-color: #CBB38C;
+  box-shadow: 0 16px 36px rgba(10, 8, 6, 0.42);
+}
+
+.page-cultural .pager-label {
+  color: #CBB38C;
+}
+
+.page-cultural .pager-link strong {
+  color: #FAF6EE;
+}
+
+@media print {
+  .scroll-progress-track,
+  .site-header,
+  .catalog-search-bar,
+  .map-controls,
+  .sheet-switcher,
+  .sheet-subnav,
+  .gallery-tabs,
+  .qr-copy-btn,
+  .back-to-top,
+  .natural-bottom-current,
+  .natural-spring-underlay {
+    display: none !important;
+  }
+
+  body {
+    background: #FFFFFF;
+  }
+
+  .technical-sheet {
+    box-shadow: none;
+    break-inside: avoid-page;
+  }
+}

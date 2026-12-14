@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="es-SV">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Catálogo del Patrimonio Natural y Cultural de San Miguel Centro, El Salvador: inicio, contexto territorial, buscador y portales sensoriales.">
+  <title>Inicio | Patrimonio Natural y Cultural de San Miguel Centro</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Merriweather:ital,wght@0,400;0,700;0,900;1,400&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body data-ambient="inicio">
+  <a class="skip-link" href="#contenido-principal">Saltar al contenido principal</a>
+
+  <div class="scroll-progress-track" aria-hidden="true">
+    <div class="scroll-progress-bar" id="barra-progreso"></div>
+  </div>
+
+  <!-- Navegación fija superior multipágina -->
+  <header class="site-header" id="encabezado-sitio">
+    <div class="header-inner container">
+      <a class="site-logo" href="index.html" aria-label="Inicio — Patrimonio de San Miguel Centro">
+        <span class="logo-emblem" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2.5C8.5 7 5 10.5 5 14.5a7 7 0 0 0 14 0c0-4-3.5-7.5-7-12z"/>
+            <path d="M9.5 15.5c.6 1.2 1.8 2 3.2 2"/>
+          </svg>
+        </span>
+        <span class="logo-text">
+          <span class="logo-title">San Miguel Centro</span>
+          <span class="logo-subtitle">Catálogo Patrimonial</span>
+        </span>
+      </a>
+
+      <nav class="site-nav" aria-label="Navegación principal">
+        <button class="menu-button" type="button" popovertarget="site-menu" popovertargetaction="toggle" aria-controls="site-menu">
+          <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/>
+          </svg>
+          <span>Menú</span>
+        </button>
+
+        <ul id="site-menu" class="site-menu" popover="auto">
+          <li><a class="nav-link" href="index.html" aria-current="page">Inicio</a></li>
+          <li class="nav-dropdown">
+            <button class="dropdown-trigger nav-link" type="button" aria-expanded="false" aria-controls="patrimonio-menu" popovertarget="patrimonio-menu">
+              <span>Patrimonio</span>
+              <svg class="dropdown-chevron" aria-hidden="true" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+            </button>
+            <ul id="patrimonio-menu" class="dropdown-list">
+              <li><a class="dropdown-link" href="patrimonio-natural.html"><span class="dropdown-stage dropdown-stage--natural">Natural</span> Turicentro El Capulín (Cuevas)</a></li>
+              <li><a class="dropdown-link" href="patrimonio-cultural.html"><span class="dropdown-stage dropdown-stage--cultural">Cultural</span> Museo Regional de Oriente</a></li>
+            </ul>
+          </li>
+          <li><a class="nav-link" href="hallazgos.html">Hallazgos</a></li>
+          <li><a class="nav-link" href="conservacion.html">Conservación</a></li>
+          <li><a class="nav-link" href="fuentes.html">Fuentes</a></li>
+          <li class="nav-dropdown">
+            <button class="dropdown-trigger nav-link" type="button" aria-expanded="false" aria-controls="entregables-menu" popovertarget="entregables-menu">
+              <span>Entregables</span>
+              <svg class="dropdown-chevron" aria-hidden="true" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+            </button>
+            <ul id="entregables-menu" class="dropdown-list">
+              <li><a class="dropdown-link dropdown-link--all" href="entregables.html">Panel de Entregables (10 pts)</a></li>
+              <li><a class="dropdown-link" href="entregables.html#etapa-1"><span class="dropdown-stage">Etapa 1</span> Inventario del patrimonio</a></li>
+              <li><a class="dropdown-link" href="entregables.html#etapa-2"><span class="dropdown-stage">Etapa 2</span> Ficha técnica y diagrama</a></li>
+              <li><a class="dropdown-link" href="entregables.html#etapa-3"><span class="dropdown-stage">Etapa 3</span> Bitácora y trabajo de campo</a></li>
+              <li><a class="dropdown-link" href="entregables.html#etapa-4"><span class="dropdown-stage">Etapa 4</span> Sitio web y fuentes APA</a></li>
+              <li><a class="dropdown-link" href="entregables.html#etapa-5"><span class="dropdown-stage">Etapa 5</span> Análisis individuales (6)</a></li>
+              <li><a class="dropdown-link" href="entregables.html#etapa-6"><span class="dropdown-stage">Etapa 6</span> Video y autoevaluación</a></li>
+            </ul>
+          </li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenido-principal">
+    <!-- PORTADA INMERSIVA DE DOS MUNDOS -->
+    <section class="hero-stage" aria-labelledby="titulo-principal">
+      <div class="hero-backdrop" aria-hidden="true">
+        <div class="hero-backdrop__pane hero-backdrop__pane--natural"></div>
+        <div class="hero-backdrop__pane hero-backdrop__pane--cultural"></div>
+        <div class="hero-backdrop__scrim"></div>
+      </div>
+
+      <div class="container hero-stage__inner">
+        <div class="hero-grid">
+          <div class="hero-content reveal-item">
+            <p class="hero-eyebrow">
+              <span class="eyebrow-dot" aria-hidden="true"></span>
+              Sociología · San Miguel Centro, El Salvador · Diciembre 2026
+            </p>
+            <h1 id="titulo-principal">Catálogo del Patrimonio Natural y Cultural de San Miguel Centro</h1>
+            <p class="hero-lead">
+              Documentamos, valoramos y promovemos la conservación de <strong>dos mundos vivos del oriente salvadoreño</strong> mediante investigación documental y verificación directa en trabajo de campo: las aguas cristalinas de las <strong>Cuevas de Moncagua</strong> y el legado arqueológico e histórico del <strong>Museo Regional de Oriente</strong>.
+            </p>
+
+            <div class="hero-actions">
+              <a class="btn btn-hero-natural" href="patrimonio-natural.html">
+                <svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/></svg>
+                Ficha Natural · Cuevas
+              </a>
+              <a class="btn btn-hero-cultural" href="patrimonio-cultural.html">
+                <svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 20h12"/><path d="M8 20c0-3.5-2.5-5-2.5-8.5C5.5 8 7.5 6 9 5V3h6v2c1.5 1 3.5 3 3.5 6.5 0 3.5-2.5 5-2.5 8.5"/></svg>
+                Ficha Cultural · Museo
+              </a>
+              <a class="btn btn-hero-ghost" href="conservacion.html">
+                ¿Cómo Conservar?
+              </a>
+            </div>
+          </div>
+
+          <aside class="hero-metrics reveal-item" style="--stagger: 1" aria-label="Resumen del catálogo">
+            <div class="metric-glass">
+              <span class="metric-value">2 Bienes</span>
+              <span class="metric-label">Natural &amp; Cultural</span>
+              <span class="metric-detail">Moncagua · San Miguel</span>
+            </div>
+            <div class="metric-glass">
+              <span class="metric-value">11 Campos</span>
+              <span class="metric-label">Plantilla única</span>
+              <span class="metric-detail">4 bloques en orden exacto</span>
+            </div>
+            <div class="metric-glass">
+              <span class="metric-value">En Campo</span>
+              <span class="metric-label">Fuentes primarias</span>
+              <span class="metric-detail">10–12 de diciembre de 2026</span>
+            </div>
+            <div class="metric-glass">
+              <span class="metric-value">6 Etapas</span>
+              <span class="metric-label">Entregables integrados</span>
+              <span class="metric-detail">Vista previa PDF/Word</span>
+            </div>
+          </aside>
+        </div>
+      </div>
+
+      <div class="section-divider" aria-hidden="true">
+        <svg viewBox="0 0 1440 72" preserveAspectRatio="none">
+          <path d="M0,36 C240,74 480,4 720,38 C960,72 1200,12 1440,42 L1440,72 L0,72 Z" fill="currentColor"/>
+        </svg>
+      </div>
+    </section>
+
+    <!-- CONTEXTO TERRITORIAL, BUSCADOR Y PORTALES -->
+    <section class="overview-section" aria-label="Contexto y exploración de fichas">
+      <div class="container">
+        <div class="municipality-context reveal-item">
+          <div class="context-header">
+            <span class="section-kicker">Contexto territorial</span>
+            <h2>San Miguel Centro: riqueza hídrica, histórica y arqueológica</h2>
+          </div>
+          <div class="context-body">
+            <p>
+              El municipio de <strong>San Miguel Centro</strong>, en el departamento de San Miguel (zona oriental de El Salvador), integra distritos de profunda identidad natural e histórica como <strong>San Miguel</strong> y <strong>Moncagua</strong>. Su territorio combina nacimientos de agua cristalina, formaciones de cuevas y vegetación tropical junto con espacios museográficos que resguardan cerámica prehispánica de Quelepa, memoria comercial y patrimonio histórico migueleño.
+            </p>
+            <p>
+              Cada sección de este sitio está organizada en su propia página para facilitar la lectura, el contraste visual entre ambos bienes y la presentación grupal.
+            </p>
+          </div>
+        </div>
+
+        <!-- Buscador y filtros rápidos -->
+        <search class="catalog-search-bar reveal-item" aria-label="Filtrar fichas patrimoniales">
+          <div class="search-controls">
+            <div class="filter-group" role="group" aria-label="Filtrar por tipo de patrimonio">
+              <button type="button" class="filter-pill is-active" data-filter="todos" aria-pressed="true">
+                Todos <span class="pill-count">2</span>
+              </button>
+              <button type="button" class="filter-pill filter-pill--natural" data-filter="natural" aria-pressed="false">
+                Patrimonio Natural <span class="pill-count">1</span>
+              </button>
+              <button type="button" class="filter-pill filter-pill--cultural" data-filter="cultural" aria-pressed="false">
+                Patrimonio Cultural <span class="pill-count">1</span>
+              </button>
+            </div>
+
+            <div class="search-input-wrap">
+              <label for="buscador-fichas" class="sr-only">Buscar por palabra clave</label>
+              <svg class="search-icon" aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
+              </svg>
+              <input type="search" id="buscador-fichas" class="search-input" placeholder="Buscar por nombre, distrito o tema (ej. agua, Quelepa, armas, Moncagua)..." autocomplete="off">
+              <button type="button" id="limpiar-busqueda" class="clear-search-btn" hidden aria-label="Limpiar búsqueda">Limpiar</button>
+            </div>
+          </div>
+          <p id="estado-busqueda" class="search-status" aria-live="polite">
+            Mostrando 2 de 2 fichas patrimoniales de San Miguel Centro.
+          </p>
+        </search>
+
+        <!-- Portales hacia las dos páginas temáticas -->
+        <div class="portals-grid" id="tarjetas-resumen">
+          <article class="world-portal world-portal--natural reveal-item" data-catalog-item data-type="natural" data-keywords="patrimonio natural cuevas de moncagua turicentro el capulin piscinas nacimientos de agua conservacion preventiva recursos hidricos moncagua el salamar asa marn derrumbe jueves ceibas almendros piedra tierra">
+            <div class="world-portal__media">
+              <img
+                src="img/natural/capulin-principal.jpg"
+                data-ambient-fallback="img/fondos/cuevas-moncagua-ambiente.jpg"
+                data-theme="natural"
+                alt="Vista panorámica de la cueva natural, pared rocosa con vegetación y piscinas de agua cristalina en el Turicentro El Capulín, Moncagua"
+                width="1320"
+                height="564"
+                fetchpriority="high"
+              >
+              <div class="world-portal__overlay world-portal__overlay--natural" aria-hidden="true"></div>
+              <div class="world-portal__top">
+                <span class="portal-world-tag portal-world-tag--natural">
+                  <svg aria-hidden="true" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/></svg>
+                  Agua, Piedra y Tierra · Natural
+                </span>
+                <span class="card-code-chip">SMC-NAT-002</span>
+              </div>
+              <div class="world-portal__headline">
+                <span class="portal-location">Cantón El Salamar · Distrito de Moncagua</span>
+                <h3>Turicentro El Capulín</h3>
+                <p class="portal-alias">Cuevas de Moncagua / Piscinas de Moncagua</p>
+              </div>
+            </div>
+
+            <div class="world-portal__body">
+              <div class="portal-status-row">
+                <span class="field-badge field-badge--natural">
+                  <svg aria-hidden="true" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="m9 11 3 3L22 4"/></svg>
+                  Verificado en trabajo de campo
+                </span>
+                <span class="portal-depth">3 piscinas · 1.80 a 3 m</span>
+              </div>
+              <p>
+                Dos cuevas de formación natural de donde brota agua cristalina que alimenta tres piscinas naturales conectadas entre sí, rodeadas de ceibas, almendros y vida comunitaria.
+              </p>
+              <div class="world-portal__actions">
+                <a class="btn btn-natural btn-sm" href="patrimonio-natural.html">Abrir Ficha Natural →</a>
+                <a class="btn btn-ghost btn-sm" href="https://www.google.com/maps?q=13.5326,-88.2428" target="_blank" rel="noopener noreferrer">Ver ubicación ↗</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="world-portal world-portal--cultural reveal-item" style="--stagger: 1" data-catalog-item data-type="cultural" data-keywords="patrimonio cultural museo regional de oriente san miguel centro arqueologia quelepa charlaix henequen historia miguelena conservacion preventiva ministerio de cultura vitrinas embomisa 1947 armas ceramica litica yugo">
+            <div class="world-portal__media">
+              <img
+                src="img/cultural/museo-principal.jpg"
+                data-ambient-fallback="img/fondos/museo-oriente-ambiente.jpg"
+                data-theme="cultural"
+                alt="Sala de arqueología de Quelepa, vitrinas cerradas y climatización en el Museo Regional de Oriente"
+                width="1280"
+                height="960"
+                fetchpriority="high"
+              >
+              <div class="world-portal__overlay world-portal__overlay--cultural" aria-hidden="true"></div>
+              <div class="world-portal__top">
+                <span class="portal-world-tag portal-world-tag--cultural">
+                  <svg aria-hidden="true" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6 20h12"/><path d="M8 20c0-3.5-2.5-5-2.5-8.5C5.5 8 7.5 6 9 5V3h6v2c1.5 1 3.5 3 3.5 6.5 0 3.5-2.5 5-2.5 8.5"/></svg>
+                  Arqueología, Cerámica e Historia · Cultural
+                </span>
+                <span class="card-code-chip">SMC-CUL-001</span>
+              </div>
+              <div class="world-portal__headline">
+                <span class="portal-location">Centro de Gobierno, Edificio B · Distrito de San Miguel</span>
+                <h3>Museo Regional de Oriente</h3>
+                <p class="portal-alias">Museo de Oriente / Museo de San Miguel</p>
+              </div>
+            </div>
+
+            <div class="world-portal__body">
+              <div class="portal-status-row">
+                <span class="field-badge field-badge--cultural">
+                  <svg aria-hidden="true" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="m9 11 3 3L22 4"/></svg>
+                  Verificado en trabajo de campo
+                </span>
+                <span class="portal-depth">5 salas · Colección Quelepa</span>
+              </div>
+              <p>
+                Cinco salas dedicadas a la arqueología, etnografía e historia de Oriente: cerámica prehispánica de Quelepa, lítica ceremonial, armas y archivos históricos, henequén y memoria migueleña.
+              </p>
+              <div class="world-portal__actions">
+                <a class="btn btn-cultural btn-sm" href="patrimonio-cultural.html">Abrir Ficha Cultural →</a>
+                <a class="btn btn-ghost btn-sm" href="https://www.google.com/maps?q=13.473846,-88.171110" target="_blank" rel="noopener noreferrer">Ver ubicación ↗</a>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <div id="sin-resultados" class="empty-search-state" hidden>
+          <p>No se encontraron fichas que coincidan con los criterios ingresados.</p>
+          <button type="button" class="btn btn-outline btn-sm" id="restablecer-filtros">Mostrar todas las fichas</button>
+        </div>
+
+        <!-- Accesos directos al resto del recorrido -->
+        <nav class="route-cards-grid reveal-item" aria-label="Recorrido por las páginas del sitio">
+          <a class="route-card" href="hallazgos.html">
+            <span class="route-card__kicker">Trabajo de campo</span>
+            <strong>Hallazgos Clave</strong>
+            <span>Contraste comparativo entre El Capulín y el Museo Regional.</span>
+          </a>
+          <a class="route-card" href="conservacion.html">
+            <span class="route-card__kicker">Acción ciudadana</span>
+            <strong>¿Cómo Conservar?</strong>
+            <span>5 acciones comunitarias y 2 propuestas concretas de gestión.</span>
+          </a>
+          <a class="route-card" href="fuentes.html">
+            <span class="route-card__kicker">Respaldo académico</span>
+            <strong>Fuentes y Créditos</strong>
+            <span>Referencias APA, licencias CC BY-NC 4.0 y equipo de 6 estudiantes.</span>
+          </a>
+          <a class="route-card route-card--accent" href="entregables.html">
+            <span class="route-card__kicker">Repositorio 10 pts</span>
+            <strong>Entregables por Etapa</strong>
+            <span>Previsualización exacta PDF/Word y descarga de las 6 etapas.</span>
+          </a>
+        </nav>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>
+        <strong>Patrimonio Natural y Cultural de San Miguel Centro, El Salvador</strong> · Sociología (Parcial 3 — Diciembre 2026).
+      </p>
+      <a class="back-to-top" href="#contenido-principal">Volver arriba ↑</a>
+    </div>
+  </footer>
+
+  <div id="toast-status" class="toast-status" role="status" aria-live="polite" hidden></div>
+
+  <script src="app.js" defer></script>
+</body>
+</html>

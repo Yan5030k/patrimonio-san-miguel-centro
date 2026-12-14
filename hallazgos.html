@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="es-SV">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Hallazgos clave del trabajo de campo en San Miguel Centro: contraste entre el Turicentro El Capulín y el Museo Regional de Oriente.">
+  <title>Hallazgos de Campo | Patrimonio de San Miguel Centro</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Merriweather:ital,wght@0,400;0,700;0,900;1,400&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body data-ambient="inicio">
+  <a class="skip-link" href="#contenido-principal">Saltar al contenido principal</a>
+
+  <div class="scroll-progress-track" aria-hidden="true">
+    <div class="scroll-progress-bar" id="barra-progreso"></div>
+  </div>
+
+  <header class="site-header" id="encabezado-sitio">
+    <div class="header-inner container">
+      <a class="site-logo" href="index.html" aria-label="Inicio — Patrimonio de San Miguel Centro">
+        <span class="logo-emblem" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="m9 11 3 3L22 4"/></svg>
+        </span>
+        <span class="logo-text">
+          <span class="logo-title">San Miguel Centro</span>
+          <span class="logo-subtitle">Hallazgos de Campo</span>
+        </span>
+      </a>
+
+      <nav class="site-nav" aria-label="Navegación principal">
+        <button class="menu-button" type="button" popovertarget="site-menu" popovertargetaction="toggle" aria-controls="site-menu">
+          <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+          <span>Menú</span>
+        </button>
+
+        <ul id="site-menu" class="site-menu" popover="auto">
+          <li><a class="nav-link" href="index.html">Inicio</a></li>
+          <li class="nav-dropdown">
+            <button class="dropdown-trigger nav-link" type="button" aria-expanded="false" aria-controls="patrimonio-menu" popovertarget="patrimonio-menu">
+              <span>Patrimonio</span>
+              <svg class="dropdown-chevron" aria-hidden="true" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+            </button>
+            <ul id="patrimonio-menu" class="dropdown-list">
+              <li><a class="dropdown-link" href="patrimonio-natural.html"><span class="dropdown-stage dropdown-stage--natural">Natural</span> Turicentro El Capulín (Cuevas)</a></li>
+              <li><a class="dropdown-link" href="patrimonio-cultural.html"><span class="dropdown-stage dropdown-stage--cultural">Cultural</span> Museo Regional de Oriente</a></li>
+            </ul>
+          </li>
+          <li><a class="nav-link" href="hallazgos.html" aria-current="page">Hallazgos</a></li>
+          <li><a class="nav-link" href="conservacion.html">Conservación</a></li>
+          <li><a class="nav-link" href="fuentes.html">Fuentes</a></li>
+          <li class="nav-dropdown">
+            <button class="dropdown-trigger nav-link" type="button" aria-expanded="false" aria-controls="entregables-menu" popovertarget="entregables-menu">
+              <span>Entregables</span>
+              <svg class="dropdown-chevron" aria-hidden="true" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+            </button>
+            <ul id="entregables-menu" class="dropdown-list">
+              <li><a class="dropdown-link dropdown-link--all" href="entregables.html">Panel de Entregables (10 pts)</a></li>
+              <li><a class="dropdown-link" href="entregables.html#etapa-1"><span class="dropdown-stage">Etapa 1</span> Inventario del patrimonio</a></li>
+              <li><a class="dropdown-link" href="entregables.html#etapa-2"><span class="dropdown-stage">Etapa 2</span> Ficha técnica y diagrama</a></li>
+              <li><a class="dropdown-link" href="entregables.html#etapa-3"><span class="dropdown-stage">Etapa 3</span> Bitácora y trabajo de campo</a></li>
+              <li><a class="dropdown-link" href="entregables.html#etapa-4"><span class="dropdown-stage">Etapa 4</span> Sitio web y fuentes APA</a></li>
+              <li><a class="dropdown-link" href="entregables.html#etapa-5"><span class="dropdown-stage">Etapa 5</span> Análisis individuales (6)</a></li>
+              <li><a class="dropdown-link" href="entregables.html#etapa-6"><span class="dropdown-stage">Etapa 6</span> Video y autoevaluación</a></li>
+            </ul>
+          </li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenido-principal">
+    <!-- Cabecera editorial compacta -->
+    <section class="subpage-banner subpage-banner--split" aria-labelledby="titulo-hallazgos">
+      <div class="hero-backdrop" aria-hidden="true">
+        <div class="hero-backdrop__pane hero-backdrop__pane--natural"></div>
+        <div class="hero-backdrop__pane hero-backdrop__pane--cultural"></div>
+        <div class="hero-backdrop__scrim"></div>
+      </div>
+      <div class="container subpage-banner__inner">
+        <nav class="breadcrumb" aria-label="Ruta de navegación">
+          <a href="index.html">Inicio</a>
+          <span aria-hidden="true">/</span>
+          <span>Hallazgos de Campo</span>
+        </nav>
+        <div class="header-badge-row">
+          <span class="field-badge field-badge--glass">
+            <svg aria-hidden="true" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="m9 11 3 3L22 4"/></svg>
+            Verificado en trabajo de campo · 10–12 dic. 2026
+          </span>
+        </div>
+        <h1 id="titulo-hallazgos">Hallazgos Clave del Trabajo de Campo</h1>
+        <p class="subpage-lead">
+          Síntesis comparativa entre lo verificado mediante observación directa y entrevistas en sitio en el bien natural y en el bien cultural de San Miguel Centro.
+        </p>
+      </div>
+    </section>
+
+    <section class="section" aria-label="Comparativa de hallazgos">
+      <div class="container">
+        <div class="comparison-grid">
+          <article class="finding-card finding-card--natural reveal-item">
+            <header class="finding-card__banner finding-card__banner--natural">
+              <div class="finding-card__banner-scrim" aria-hidden="true"></div>
+              <div class="finding-card__banner-content">
+                <span class="card-type-badge badge-natural">Bien Natural · SMC-NAT-002</span>
+                <h2>Turicentro El Capulín <small>(Cuevas de Moncagua)</small></h2>
+                <span class="field-badge field-badge--glass">
+                  <svg aria-hidden="true" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="m9 11 3 3L22 4"/></svg>
+                  Verificado en trabajo de campo
+                </span>
+              </div>
+            </header>
+
+            <div class="finding-card__body">
+              <p class="finding-summary finding-summary--natural">
+                Se evidencia un marcado <strong>contraste entre el buen mantenimiento cotidiano</strong> (limpieza diaria dentro y fuera del agua y cierre programado los jueves) y una <strong>vulnerabilidad física real</strong> (restricción permanente de una cueva por riesgo de derrumbe) en un sitio que carece de declaratoria formal como Área Natural Protegida (ANP).
+              </p>
+
+              <dl class="finding-points">
+                <div>
+                  <dt>Fortaleza verificada</dt>
+                  <dd>Agua cristalina, limpieza constante de hojas y plásticos, prohibición de bebidas embriagantes y mantenimiento semanal los jueves.</dd>
+                </div>
+                <div>
+                  <dt>Vulnerabilidad crítica</dt>
+                  <dd>Sospecha de inestabilidad estructural y posibles derrumbes en una de las cuevas, sin estudio geológico formal visible.</dd>
+                </div>
+                <div>
+                  <dt>Vacío institucional</dt>
+                  <dd>Protegido solo bajo normativa hídrica y ambiental general (ASA y MARN), sin declaratoria específica de ANP.</dd>
+                </div>
+              </dl>
+
+              <a class="btn btn-natural-outline btn-sm" href="patrimonio-natural.html">Revisar Ficha Natural completa →</a>
+            </div>
+          </article>
+
+          <article class="finding-card finding-card--cultural reveal-item" style="--stagger: 1">
+            <header class="finding-card__banner finding-card__banner--cultural">
+              <div class="finding-card__banner-scrim" aria-hidden="true"></div>
+              <div class="finding-card__banner-content">
+                <span class="card-type-badge badge-cultural">Bien Cultural · SMC-CUL-001</span>
+                <h2>Museo Regional de Oriente <small>(San Miguel)</small></h2>
+                <span class="field-badge field-badge--glass">
+                  <svg aria-hidden="true" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="m9 11 3 3L22 4"/></svg>
+                  Verificado en trabajo de campo
+                </span>
+              </div>
+            </header>
+
+            <div class="finding-card__body">
+              <p class="finding-summary finding-summary--cultural">
+                Se comprobó la <strong>aplicación rigurosa de conservación preventiva visible en salas</strong> (vitrinas selladas, persianas, soportes de acrílico y fibra, y climatización), pero enfrentando <strong>presión climática extrema (37 °C–42 °C)</strong>, personal operativo reducido y baja afluencia ciudadana por desconocimiento del museo.
+              </p>
+
+              <dl class="finding-points">
+                <div>
+                  <dt>Fortaleza verificada</dt>
+                  <dd>Salas ordenadas, cédulas legibles, vitrinas cerradas, encierro acrílico para documentos de 1947 y prohibición de flash.</dd>
+                </div>
+                <div>
+                  <dt>Vulnerabilidad crítica</dt>
+                  <dd>Calor extremo y humedad estacional de San Miguel, desgaste natural del inmueble y ausencia de restauración in situ.</dd>
+                </div>
+                <div>
+                  <dt>Reto sociocultural</dt>
+                  <dd>Personal reducido, coordinación municipal puntual y escasa difusión local pese a ofrecer visitas guiadas gratuitas.</dd>
+                </div>
+              </dl>
+
+              <a class="btn btn-cultural-outline btn-sm" href="patrimonio-cultural.html">Revisar Ficha Cultural completa →</a>
+            </div>
+          </article>
+        </div>
+
+        <!-- Acordeón nativo: Bitácora y consentimiento informado -->
+        <div class="field-accordion-wrap reveal-item">
+          <details class="editorial-details" open>
+            <summary>Resumen de notas de bitácora y protocolo ético de consentimiento informado</summary>
+            <div class="details-body">
+              <div class="bitacora-grid">
+                <div>
+                  <h3>Bitácora · Turicentro El Capulín (11/12/2026)</h3>
+                  <p>Se efectuó observación directa en el cantón El Salamar (Moncagua), documentando fotográficamente las piscinas naturales, las cuevas y la vegetación. Asimismo, se dialogó en sitio con personal operativo y de vigilancia para corroborar el cierre de los jueves, la restricción preventiva de la cueva inestable y las normas de ingreso para visitantes.</p>
+                </div>
+                <div>
+                  <h3>Bitácora · Museo Regional de Oriente (10 y 12/12/2026)</h3>
+                  <p>Durante las visitas al Centro de Gobierno Departamental (Edificio B) se inspeccionaron las cinco salas de exhibición y se realizó una entrevista escrita con <strong>René Argueta</strong> (personal de apoyo operativo y mantenimiento), ante la ausencia del guía encargado. En estricto apego a la ética de investigación, <strong>se respetó plenamente su consentimiento informado y su solicitud de no grabar audio ni tomar fotografías de su persona</strong>.</p>
+                </div>
+              </div>
+            </div>
+          </details>
+        </div>
+
+        <nav class="page-pager" aria-label="Continuar recorrido">
+          <a class="pager-link pager-link--cultural" href="patrimonio-cultural.html">
+            <span class="pager-label">← Anterior</span>
+            <strong>Patrimonio Cultural · Museo Regional</strong>
+          </a>
+          <a class="pager-link" href="conservacion.html">
+            <span class="pager-label">Siguiente sección →</span>
+            <strong>¿Cómo Contribuir a la Conservación?</strong>
+          </a>
+        </nav>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p><strong>Patrimonio Natural y Cultural de San Miguel Centro, El Salvador</strong> · Hallazgos de Trabajo de Campo.</p>
+      <a class="back-to-top" href="#contenido-principal">Volver arriba ↑</a>
+    </div>
+  </footer>
+
+  <div id="toast-status" class="toast-status" role="status" aria-live="polite" hidden></div>
+  <script src="app.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="es-SV">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Cómo contribuir a la conservación del patrimonio natural y cultural de San Miguel Centro: acciones comunitarias y propuestas concretas.">
+  <title>Conservación | Patrimonio de San Miguel Centro</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Merriweather:ital,wght@0,400;0,700;0,900;1,400&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body data-ambient="inicio">
+  <a class="skip-link" href="#contenido-principal">Saltar al contenido principal</a>
+
+  <div class="scroll-progress-track" aria-hidden="true">
+    <div class="scroll-progress-bar" id="barra-progreso"></div>
+  </div>
+
+  <header class="site-header" id="encabezado-sitio">
+    <div class="header-inner container">
+      <a class="site-logo" href="index.html" aria-label="Inicio — Patrimonio de San Miguel Centro">
+        <span class="logo-emblem" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+        </span>
+        <span class="logo-text">
+          <span class="logo-title">San Miguel Centro</span>
+          <span class="logo-subtitle">Conservación y Propuestas</span>
+        </span>
+      </a>
+
+      <nav class="site-nav" aria-label="Navegación principal">
+        <button class="menu-button" type="button" popovertarget="site-menu" popovertargetaction="toggle" aria-controls="site-menu">
+          <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+          <span>Menú</span>
+        </button>
+
+        <ul id="site-menu" class="site-menu" popover="auto">
+          <li><a class="nav-link" href="index.html">Inicio</a></li>
+          <li class="nav-dropdown">
+            <button class="dropdown-trigger nav-link" type="button" aria-expanded="false" aria-controls="patrimonio-menu" popovertarget="patrimonio-menu">
+              <span>Patrimonio</span>
+              <svg class="dropdown-chevron" aria-hidden="true" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+            </button>
+            <ul id="patrimonio-menu" class="dropdown-list">
+              <li><a class="dropdown-link" href="patrimonio-natural.html"><span class="dropdown-stage dropdown-stage--natural">Natural</span> Turicentro El Capulín (Cuevas)</a></li>
+              <li><a class="dropdown-link" href="patrimonio-cultural.html"><span class="dropdown-stage dropdown-stage--cultural">Cultural</span> Museo Regional de Oriente</a></li>
+            </ul>
+          </li>
+          <li><a class="nav-link" href="hallazgos.html">Hallazgos</a></li>
+          <li><a class="nav-link" href="conservacion.html" aria-current="page">Conservación</a></li>
+          <li><a class="nav-link" href="fuentes.html">Fuentes</a></li>
+          <li class="nav-dropdown">
+            <button class="dropdown-trigger nav-link" type="button" aria-expanded="false" aria-controls="entregables-menu" popovertarget="entregables-menu">
+              <span>Entregables</span>
+              <svg class="dropdown-chevron" aria-hidden="true" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+            </button>
+            <ul id="entregables-menu" class="dropdown-list">
+              <li><a class="dropdown-link dropdown-link--all" href="entregables.html">Panel de Entregables (10 pts)</a></li>
+              <li><a class="dropdown-link" href="entregables.html#etapa-1"><span class="dropdown-stage">Etapa 1</span> Inventario del patrimonio</a></li>
+              <li><a class="dropdown-link" href="entregables.html#etapa-2"><span class="dropdown-stage">Etapa 2</span> Ficha técnica y diagrama</a></li>
+              <li><a class="dropdown-link" href="entregables.html#etapa-3"><span class="dropdown-stage">Etapa 3</span> Bitácora y trabajo de campo</a></li>
+              <li><a class="dropdown-link" href="entregables.html#etapa-4"><span class="dropdown-stage">Etapa 4</span> Sitio web y fuentes APA</a></li>
+              <li><a class="dropdown-link" href="entregables.html#etapa-5"><span class="dropdown-stage">Etapa 5</span> Análisis individuales (6)</a></li>
+              <li><a class="dropdown-link" href="entregables.html#etapa-6"><span class="dropdown-stage">Etapa 6</span> Video y autoevaluación</a></li>
+            </ul>
+          </li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenido-principal">
+    <section class="subpage-banner subpage-banner--split" aria-labelledby="titulo-conservacion">
+      <div class="hero-backdrop" aria-hidden="true">
+        <div class="hero-backdrop__pane hero-backdrop__pane--natural"></div>
+        <div class="hero-backdrop__pane hero-backdrop__pane--cultural"></div>
+        <div class="hero-backdrop__scrim"></div>
+      </div>
+      <div class="container subpage-banner__inner">
+        <nav class="breadcrumb" aria-label="Ruta de navegación">
+          <a href="index.html">Inicio</a>
+          <span aria-hidden="true">/</span>
+          <span>Conservación</span>
+        </nav>
+        <h1 id="titulo-conservacion">¿Cómo Contribuir a la Conservación?</h1>
+        <p class="subpage-lead">
+          Hábitos ciudadanos responsables y dos propuestas concretas de gestión territorial para resguardar los nacimientos de Moncagua y las colecciones del Museo Regional de Oriente.
+        </p>
+      </div>
+    </section>
+
+    <section class="section section--tinted" aria-label="Acciones y propuestas de conservación">
+      <div class="container">
+        <div class="subsection">
+          <h2 class="subsection-title reveal-item">A. Acciones concretas para la comunidad</h2>
+          <div class="actions-grid">
+            <article class="action-card reveal-item">
+              <div class="action-icon action-icon--natural" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/></svg>
+              </div>
+              <span class="action-num">Acción 01</span>
+              <p>No arrojar basura, plásticos ni residuos en nacimientos de agua ni áreas recreativas.</p>
+            </article>
+
+            <article class="action-card reveal-item" style="--stagger: 1">
+              <div class="action-icon action-icon--natural" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+              </div>
+              <span class="action-num">Acción 02</span>
+              <p>Respetar zonas restringidas (como la cueva cerrada por riesgo de derrumbe) y las normas de ingreso.</p>
+            </article>
+
+            <article class="action-card reveal-item" style="--stagger: 2">
+              <div class="action-icon action-icon--cultural" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 20h12"/><path d="M8 20c0-3.5-2.5-5-2.5-8.5C5.5 8 7.5 6 9 5V3h6v2c1.5 1 3.5 3 3.5 6.5 0 3.5-2.5 5-2.5 8.5"/></svg>
+              </div>
+              <span class="action-num">Acción 03</span>
+              <p>Visitar el Museo Regional de Oriente en familia o grupos estudiantiles, respetando la prohibición de flash y contacto con vitrinas.</p>
+            </article>
+
+            <article class="action-card reveal-item" style="--stagger: 3">
+              <div class="action-icon action-icon--primary" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+              </div>
+              <span class="action-num">Acción 04</span>
+              <p>Difundir el valor histórico y natural de San Miguel Centro en redes sociales y espacios educativos para combatir el desconocimiento.</p>
+            </article>
+
+            <article class="action-card reveal-item" style="--stagger: 4">
+              <div class="action-icon action-icon--primary" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M12 8v4"/><path d="M12 16h.01"/></svg>
+              </div>
+              <span class="action-num">Acción 05</span>
+              <p>Reportar daños, contaminación o deterioro ante la municipalidad, MARN, ASA o Ministerio de Cultura.</p>
+            </article>
+          </div>
+        </div>
+
+        <div class="subsection">
+          <h2 class="subsection-title reveal-item">B. Propuestas concretas de conservación</h2>
+          <div class="proposals-grid">
+            <article class="proposal-card proposal-card--natural reveal-item">
+              <header class="proposal-card__header proposal-card__header--natural">
+                <div class="proposal-card__scrim" aria-hidden="true"></div>
+                <div class="proposal-card__header-inner">
+                  <span class="card-type-badge badge-natural">Propuesta 1 · Patrimonio Natural</span>
+                  <p class="proposal-target">Turicentro El Capulín (Cuevas de Moncagua)</p>
+                  <h3>«Plan de Manejo Preventivo y Educación Ambiental: Cuidemos el Agua de Moncagua»</h3>
+                </div>
+              </header>
+
+              <div class="proposal-card__body">
+                <div class="proposal-section">
+                  <h4>Objetivo</h4>
+                  <p>Reducir el riesgo geológico y garantizar la sostenibilidad hídrica y recreativa del sitio.</p>
+                </div>
+
+                <div class="proposal-section">
+                  <h4>Acciones prioritarias</h4>
+                  <ol class="proposal-steps">
+                    <li>Gestionar una evaluación técnica geológica formal de la cueva con sospecha de derrumbe.</li>
+                    <li>Instalar señalización ambiental y de seguridad duradera en accesos y piscinas.</li>
+                    <li>Colocar estaciones de separación de residuos sólidos y realizar jornadas de sensibilización dirigidas a visitantes y comerciantes sobre la protección de nacimientos de agua.</li>
+                  </ol>
+                </div>
+
+                <div class="proposal-section proposal-actors proposal-actors--natural">
+                  <h4>Actores responsables</h4>
+                  <p>Administración del Turicentro, Alcaldía de San Miguel Centro (distrito de Moncagua), Protección Civil, MARN, ASA y comunidad del cantón El Salamar.</p>
+                </div>
+              </div>
+            </article>
+
+            <article class="proposal-card proposal-card--cultural reveal-item" style="--stagger: 1">
+              <header class="proposal-card__header proposal-card__header--cultural">
+                <div class="proposal-card__scrim" aria-hidden="true"></div>
+                <div class="proposal-card__header-inner">
+                  <span class="card-type-badge badge-cultural">Propuesta 2 · Patrimonio Cultural</span>
+                  <p class="proposal-target">Museo Regional de Oriente (San Miguel)</p>
+                  <h3>«Programa Juvenil de Difusión y Monitoreo Preventivo: Conoce y Cuida tu Museo»</h3>
+                </div>
+              </header>
+
+              <div class="proposal-card__body">
+                <div class="proposal-section">
+                  <h4>Objetivo</h4>
+                  <p>Aumentar la apropiación ciudadana y fortalecer la conservación preventiva frente al clima extremo de San Miguel.</p>
+                </div>
+
+                <div class="proposal-section">
+                  <h4>Acciones prioritarias</h4>
+                  <ol class="proposal-steps">
+                    <li>Crear convenios entre universidades locales, escuelas y el museo para visitas académicas programadas y servicio social en apoyo a guías.</li>
+                    <li>Implementar cédulas con códigos QR y campañas digitales juveniles que den a conocer las colecciones y la entrada gratuita para estudiantes.</li>
+                    <li>Establecer un calendario prioritario de mantenimiento preventivo para equipos de aire acondicionado y control de humedad en salas.</li>
+                  </ol>
+                </div>
+
+                <div class="proposal-section proposal-actors proposal-actors--cultural">
+                  <h4>Actores responsables</h4>
+                  <p>Ministerio de Cultura, universidades y centros educativos de San Miguel, Alcaldía de San Miguel Centro y comunidad local.</p>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <nav class="page-pager" aria-label="Continuar recorrido">
+          <a class="pager-link" href="hallazgos.html">
+            <span class="pager-label">← Anterior</span>
+            <strong>Hallazgos Clave del Trabajo de Campo</strong>
+          </a>
+          <a class="pager-link" href="fuentes.html">
+            <span class="pager-label">Siguiente sección →</span>
+            <strong>Fuentes APA, Créditos y Equipo</strong>
+          </a>
+        </nav>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p><strong>Patrimonio Natural y Cultural de San Miguel Centro, El Salvador</strong> · Conservación y Propuestas.</p>
+      <a class="back-to-top" href="#contenido-principal">Volver arriba ↑</a>
+    </div>
+  </footer>
+
+  <div id="toast-status" class="toast-status" role="status" aria-live="polite" hidden></div>
+  <script src="app.js" defer></script>
+</body>
+</html>
