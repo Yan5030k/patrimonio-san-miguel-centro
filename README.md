@@ -49,22 +49,22 @@ Todas las fotografías tomadas en el **Museo Regional de Oriente** ya fueron org
 - `img/cultural/museo-equipo.jpg` y `img/cultural/museo-collage.jpg` — Evidencia fotográfica complementaria accesible en el desplegable de la ficha.
 - `img/cultural/museo-04.jpg` a `img/cultural/museo-41.jpg` — Archivo fotográfico completo del museo debidamente respaldado y renombrado.
 
-## Dónde colocar los entregables por etapa (`entregables/`)
+## Entregables vinculados por etapa (`entregables/`)
 
-Cada entregable puede guardarse en **PDF (`.pdf`, recomendado)** o **Word (`.docx`)**; el sitio los previsualiza de forma exacta dentro de la web y permite descargarlos:
+Cada entregable se previsualiza de forma directa en columna vertical dentro de `entregables.html` y cuenta con opción de descarga:
 
-- **Etapa 1 (1.0 pts) — Inventario:** `entregables/etapa-1-inventario/inventario-patrimonio.pdf` *(o `.docx`)*
-- **Etapa 2 (1.5 pts) — Plantilla y diagrama:** `entregables/etapa-2-diseno/plantilla-ficha-y-diagrama.pdf` *(o `.docx`)*
-- **Etapa 3 (1.5 pts) — Bitácora y entrevistas:** `entregables/etapa-3-campo/bitacora-y-entrevistas.pdf` *(o `.docx`)*
-- **Etapa 4 (3.5 pts) — Documento de fuentes APA:** `entregables/etapa-4-web/documento-fuentes.pdf` *(o `.docx`)*
+- **Etapa 1 (1.0 pts) — Inventario:** `entregables/etapa-1-inventario/fichas-y-diagrama.pdf`
+- **Etapa 2 (1.5 pts) — Plantilla y diagrama:** `entregables/etapa-2-diseno/Etapa 2 - Plantilla de ficha tecnica y diagrama.pdf`
+- **Etapa 3 (1.5 pts) — Bitácora y entrevistas:** `entregables/etapa-3-campo/BITÁCORA DE CAMPO.docx`
+- **Etapa 4 (3.5 pts) — Sitio web publicado:** `https://yan5030k.github.io/patrimonio-san-miguel-centro/`
 - **Etapa 5 (1.5 pts) — Análisis sociológicos individuales (orden alfabético):**
-  - `entregables/etapa-5-analisis/analisis-dilcia-reyes.pdf` *(o `.docx`)*
-  - `entregables/etapa-5-analisis/analisis-genesis-moreira.pdf` *(o `.docx`)*
-  - `entregables/etapa-5-analisis/analisis-helen-cedillos.pdf` *(o `.docx`)*
-  - `entregables/etapa-5-analisis/analisis-jhoan-ortega.pdf` *(o `.docx`)*
-  - `entregables/etapa-5-analisis/analisis-josue-hernandez.pdf` *(o `.docx`)*
-  - `entregables/etapa-5-analisis/analisis-reina-quintanilla.pdf` *(o `.docx`)*
-- **Etapa 6 (1.0 pts) — Autoevaluación del equipo:** `entregables/etapa-6-cierre/autoevaluacion-equipo.pdf` *(o `.docx`)*
+  - `entregables/etapa-5-analisis/ANALISIS SOCIOLOGICO-DILCIA.pdf`
+  - `entregables/etapa-5-analisis/Genesis Moreira - Etapa 5 - Análisis sociológico.pdf`
+  - `entregables/etapa-5-analisis/ANÁLISIS SOCIOLÓGICO-HELEN.pdf`
+  - `entregables/etapa-5-analisis/Análisis sociológico-Jhoan.pdf`
+  - `entregables/etapa-5-analisis/Etapa 5 - Individual - Josue.pdf`
+  - `entregables/etapa-5-analisis/ANÁLISIS SOCIOLÓGICO-REINA.pdf`
+- **Etapa 6 (1.0 pts) — Video de cierre y autoevaluación del equipo:** enlace de video + tabla de autoevaluación imprimible integrada en `entregables.html`
 
 ## Cómo visualizar o publicar el sitio
 

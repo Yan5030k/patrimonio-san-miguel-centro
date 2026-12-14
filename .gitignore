@@ -5,5 +5,8 @@ Desktop.ini
 .DS_Store
 ~$*
 
-# Omitir borrador local de guion en Etapa 6 (solo va enlace de video y autoevaluación)
+# Omitir archivos locales de edición de video y guion en Etapa 6 (en la web va el enlace externo)
 entregables/etapa-6-cierre/Guion del video.pdf
+entregables/etapa-6-cierre/_video/
+entregables/etapa-6-cierre/*.ogg
+entregables/etapa-6-cierre/*.mp4
