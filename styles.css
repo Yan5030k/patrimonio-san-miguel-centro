@@ -2912,11 +2912,11 @@ body[data-ambient="cultural"] .site-header {
 }
 
 .finding-card__banner--natural .finding-card__banner-scrim {
-  background: linear-gradient(135deg, rgba(11, 56, 66, 0.88) 0%, rgba(22, 74, 42, 0.78) 100%);
+  background: linear-gradient(135deg, rgba(16, 36, 35, 0.92) 0%, rgba(28, 63, 52, 0.84) 100%);
 }
 
 .finding-card__banner--cultural .finding-card__banner-scrim {
-  background: linear-gradient(135deg, rgba(67, 29, 14, 0.9) 0%, rgba(28, 25, 23, 0.8) 100%);
+  background: linear-gradient(135deg, rgba(24, 19, 16, 0.93) 0%, rgba(74, 39, 26, 0.85) 100%);
 }
 
 .finding-card__banner-content {
@@ -2928,17 +2928,18 @@ body[data-ambient="cultural"] .site-header {
   gap: 0.55rem;
 }
 
-.finding-card__banner h3 {
+.finding-card__banner :is(h2, h3) {
   color: #FFFFFF;
-  font-size: 1.4rem;
+  font-size: 1.42rem;
   margin: 0;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.36);
 }
 
-.finding-card__banner h3 small {
+.finding-card__banner :is(h2, h3) small {
   font-family: var(--font-sans);
   font-size: 0.88rem;
   font-weight: 600;
-  color: rgba(255, 255, 255, 0.84);
+  color: rgba(244, 247, 245, 0.88);
 }
 
 .finding-card__body {
@@ -2957,12 +2958,12 @@ body[data-ambient="cultural"] .site-header {
 }
 
 .finding-summary--natural {
-  background: #F0FAFB;
+  background: var(--water-soft);
   border: 1px solid var(--water-border);
 }
 
 .finding-summary--cultural {
-  background: #FDF6EC;
+  background: var(--cultural-soft);
   border: 1px solid var(--cultural-border);
 }
 
@@ -3081,7 +3082,7 @@ body[data-ambient="cultural"] .site-header {
   }
 }
 
-.bitacora-grid h4 {
+.bitacora-grid :is(h3, h4) {
   font-family: var(--font-sans);
   font-size: 0.96rem;
   font-weight: 700;
@@ -3222,11 +3223,11 @@ body[data-ambient="cultural"] .site-header {
 }
 
 .proposal-card__header--natural .proposal-card__scrim {
-  background: linear-gradient(135deg, rgba(11, 56, 66, 0.9) 0%, rgba(27, 94, 32, 0.8) 100%);
+  background: linear-gradient(135deg, rgba(16, 36, 35, 0.92) 0%, rgba(28, 63, 52, 0.85) 100%);
 }
 
 .proposal-card__header--cultural .proposal-card__scrim {
-  background: linear-gradient(135deg, rgba(78, 30, 12, 0.92) 0%, rgba(28, 25, 23, 0.82) 100%);
+  background: linear-gradient(135deg, rgba(24, 19, 16, 0.94) 0%, rgba(74, 39, 26, 0.86) 100%);
 }
 
 .proposal-card__header-inner {
@@ -3237,15 +3238,17 @@ body[data-ambient="cultural"] .site-header {
 .proposal-target {
   font-size: 0.84rem;
   font-weight: 700;
-  color: rgba(255, 255, 255, 0.84);
+  color: rgba(244, 247, 245, 0.88);
   margin-block: 0.7rem 0.25rem;
 }
 
-.proposal-card__header h4 {
+.proposal-card__header :is(h2, h3, h4) {
   font-family: var(--font-display);
-  font-size: 1.28rem;
+  font-size: 1.3rem;
+  line-height: 1.28;
   margin: 0;
   color: #FFFFFF;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.38);
 }
 
 .proposal-card__body {
@@ -3255,7 +3258,7 @@ body[data-ambient="cultural"] .site-header {
   flex: 1 1 auto;
 }
 
-.proposal-section h5 {
+.proposal-section :is(h4, h5) {
   font-family: var(--font-sans);
   font-size: 0.8rem;
   font-weight: 800;
@@ -3330,7 +3333,7 @@ body[data-ambient="cultural"] .site-header {
   border-block-end: 1px solid var(--border-subtle);
 }
 
-.reference-panel h3 {
+.reference-panel :is(h2, h3) {
   font-size: 1.15rem;
   color: var(--primary);
   margin: 0;
@@ -3365,7 +3368,7 @@ body[data-ambient="cultural"] .site-header {
   flex-shrink: 0;
 }
 
-.license-banner h3 {
+.license-banner :is(h2, h3) {
   font-size: 1.15rem;
   color: var(--primary);
   margin-block-end: 0.4rem;
@@ -3393,7 +3396,7 @@ body[data-ambient="cultural"] .site-header {
   margin-block-end: 1.5rem;
 }
 
-.team-section__header h3 {
+.team-section__header :is(h2, h3) {
   font-size: 1.42rem;
   color: var(--primary);
   margin: 0;
